@@ -29,10 +29,16 @@ struct CatalogFile: Decodable {
     let archetypes: [ArchetypeEntry]
     let conditions: [ConditionEntry]
     let elderBanes: [ElderBaneEntry]
+    let tilts: [TiltEntry]
+    let weapons: [WeaponEntry]
+    let weaponTags: [WeaponTagEntry]
+    let armor: [ArmorEntry]
+    let equipment: [EquipmentEntry]
 
     enum CodingKeys: CodingKey {
         case format, version, book, disciplines, merits, banes, clans, bloodlines, covenants
         case rituals, devotions, mysteries, scales, archetypes, conditions, elderBanes
+        case tilts, weapons, weaponTags, armor, equipment
     }
 
     init(from decoder: Decoder) throws {
@@ -54,6 +60,11 @@ struct CatalogFile: Decodable {
         archetypes = try container.decode(.archetypes, default: [])
         conditions = try container.decode(.conditions, default: [])
         elderBanes = try container.decode(.elderBanes, default: [])
+        tilts = try container.decode(.tilts, default: [])
+        weapons = try container.decode(.weapons, default: [])
+        weaponTags = try container.decode(.weaponTags, default: [])
+        armor = try container.decode(.armor, default: [])
+        equipment = try container.decode(.equipment, default: [])
     }
 }
 

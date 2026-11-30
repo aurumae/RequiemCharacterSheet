@@ -213,6 +213,10 @@ A Condition entry may have `noteOptions`, set choices for its note, each `{ "id"
 `group` and `source`. The note saves the chosen option's name, and the card shows that option's `summary`. Added
 2026-11-16 for Werewolf's Siskur-Dah; no Requiem Condition uses it yet.
 
+The Chronicles of Darkness books every game shares, `cofd-core.json` and `hurt-locker.json`, are in this format too.
+`docs/shared-catalog-format.md` describes the kinds they add for every game: Tilts, weapons with their tags, armor
+and equipment, and a Merit's `styleTags`. Added 2026-11-30 with Hurt Locker; no sheet uses them yet.
+
 A `CatalogStore` loads the bundled files and any imported ones, and looks entries up by ID.
 
 ## 5. Importing full descriptions

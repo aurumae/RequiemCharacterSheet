@@ -18,13 +18,13 @@ struct CatalogTests {
     // MARK: - Bundled data
 
     @Test func bundledCatalogsLoad() {
-        #expect(Set(catalog.books.map(\.id)) == ["vtr2e-core", "cofd-core", "thousand-years-of-night", "dark-eras-companion", "dark-eras", "dark-eras-2", "secrets-of-the-covenants", "spilled-blood"])
+        #expect(Set(catalog.books.map(\.id)) == ["vtr2e-core", "cofd-core", "thousand-years-of-night", "dark-eras-companion", "dark-eras", "dark-eras-2", "secrets-of-the-covenants", "spilled-blood", "hurt-locker"])
         #expect(catalog.disciplines.all.count == 20)
         #expect(catalog.bloodlines.all.count == 12)
         // 85 from Vampire: The Requiem, 72 from Chronicles of Darkness that Requiem doesn't reprint,
-        // 60 from Secrets of the Covenants, 19 from A Thousand Years of Night, 2 from Dark Eras, 7 from Dark Eras 2
-        // and 5 from Spilled Blood
-        #expect(catalog.merits.all.count == 250)
+        // 60 from Secrets of the Covenants, 19 from A Thousand Years of Night, 2 from Dark Eras, 7 from Dark Eras 2,
+        // 5 from Spilled Blood and 139 from Hurt Locker
+        #expect(catalog.merits.all.count == 389)
         #expect(catalog.banes.all.count == 14)
         #expect(catalog.clans.all.count == 15)
         #expect(catalog.covenants.all.count == 16)
@@ -39,6 +39,97 @@ struct CatalogTests {
         // Fleet of Foot is in both books; the Requiem version wins
         #expect(catalog.merits.entry("fleet-of-foot")?.source.book == "vtr2e-core")
         #expect(catalog.merits.entry("defensive-combat")?.source == SourceReference(book: "cofd-core", page: 61))
+    }
+
+    // MARK: - Hurt Locker
+
+    @Test func hurtLockerAddsMeritsAndConditions() throws {
+        let fromBook = { (source: SourceReference) in source.book == "hurt-locker" }
+        #expect(catalog.book("hurt-locker")?.name == "Hurt Locker")
+        let merits = catalog.merits.all.filter { fromBook($0.source) }
+        #expect(merits.count == 139)
+        #expect(merits.filter { $0.category == .fighting }.count == 35)
+        // The Supernatural Merits, and those of the six minor templates, are for mortals
+        let supernatural = merits.filter { $0.category == .supernatural }
+        #expect(supernatural.count == 89 && supernatural.allSatisfy(\.unavailableToKindred))
+        #expect(merits.filter { $0.category != .supernatural }.allSatisfy { !$0.unavailableToKindred })
+        let evasion = try #require(catalog.merits.entry("telekinetic-evasion"))
+        #expect(Character().prerequisiteChecks(for: evasion).first?.isUnavailability == true)
+        // A Merit and a Condition may share an id: Scarred is both
+        #expect(catalog.merits.entry("scarred")?.source.book == "hurt-locker")
+        #expect(catalog.conditions.entry("scarred")?.source.book == "vtr2e-core")
+        // Lethargic and Hunted are in earlier books too, which keep them
+        let conditions = catalog.conditions.all.filter { fromBook($0.source) }
+        #expect(conditions.count == 16 && conditions.filter(\.persistent).count == 11)
+        #expect(catalog.conditions.entry("lethargic")?.source.book == "vtr2e-core")
+        #expect(catalog.conditions.entry("hunted")?.source.book == "dark-eras-2")
+        #expect(catalog.conditions.entry("reluctant-aggressor")?.source == SourceReference(book: "hurt-locker", page: 150))
+    }
+
+    @Test func hurtLockerHoldsWeaponsArmorEquipmentAndTilts() throws {
+        #expect(catalog.weapons.all.count == 65)
+        #expect(catalog.weapons.all.filter { $0.kind == .melee }.count == 33)
+        #expect(catalog.weapons.all.filter { $0.kind == .ranged }.count == 20)
+        #expect(catalog.weapons.all.filter { $0.kind == .explosive }.count == 12)
+        let rifle = try #require(catalog.weapons.entry("rifle-big-game"))
+        #expect(rifle.kind == .ranged && rifle.damage == 5 && rifle.range == .extreme && rifle.capacity == .low)
+        #expect(rifle.initiative == -5 && rifle.strength == 3 && rifle.size == 4 && rifle.availability == 5)
+        #expect(rifle.tags.map(\.id) == ["stun"] && rifle.effect != nil && rifle.example != nil)
+        // The revolvers follow the chart on p. 133; the copy on p. 152 has their columns out of step
+        let revolver = try #require(catalog.weapons.entry("light-revolver"))
+        #expect(revolver.range == .long && revolver.capacity == .low && revolver.initiative == 0 && revolver.size == 2)
+        // A trait the chart leaves out is absent, not zero
+        #expect(catalog.weapons.entry("stake")?.availability == nil)
+        #expect(catalog.weapons.entry("kusari-gama")?.damage == nil)
+        #expect(catalog.weapons.entry("flamethrower-military")?.damage == nil)
+        let thermite = try #require(catalog.weapons.entry("grenade-thermite"))
+        #expect(thermite.range == .thrown && thermite.blastArea == 5 && thermite.force == 4)
+        #expect(thermite.tags.first { $0.id == "piercing" }?.rating == 8)
+        #expect(thermite.tags.first { $0.id == "thrown" }?.detail == "aerodynamic")
+        #expect(catalog.weapons.entry("knife-hunting")?.tags.first?.detail == "Crafts or Survival")
+        // Every tag a weapon has is explained
+        #expect(catalog.weaponTags.all.count == 20)
+        #expect(catalog.weapons.all.flatMap(\.tags).allSatisfy { catalog.weaponTags.entry($0.id) != nil })
+
+        #expect(catalog.armor.all.count == 12)
+        let vest = try #require(catalog.armor.entry("kevlar-vest"))
+        #expect(vest.general == 1 && vest.ballistic == 3 && vest.strength == 1 && vest.defense == 0 && vest.speed == 0)
+        #expect(vest.era == "modern" && vest.coverage == ["torso"] && vest.availability == 1)
+        #expect(catalog.armor.entry("bomb-suit")?.defense == -5)
+        // A helmet has no ratings of its own
+        let helmets = catalog.armor.all.filter { $0.coverage == ["head"] }
+        #expect(helmets.count == 2 && helmets.allSatisfy { $0.general == nil && $0.ballistic == nil })
+
+        #expect(catalog.equipment.all.count == 30)
+        #expect(Set(catalog.equipment.all.compactMap(\.category)) == ["firearms-accessory", "surveillance", "survival"])
+        let suit = try #require(catalog.equipment.entry("nbc-suit"))
+        #expect(suit.dieBonus == 5 && suit.durability == 1 && suit.size == 5 && suit.structure == 6 && suit.availability == 2)
+        #expect(catalog.equipment.entry("spyware")?.durability == nil)
+
+        #expect(catalog.tilts.all.map(\.name) == ["Anticipated Blow", "Bleeding", "Burning", "Pierced Armor", "Pinned"])
+        #expect(catalog.tilts.all.allSatisfy { $0.kind == .personal && !$0.cause.isEmpty && !$0.ending.isEmpty })
+
+        let books = Set(catalog.books.map(\.id))
+        let sources = catalog.weapons.all.map(\.source) + catalog.weaponTags.all.map(\.source) + catalog.armor.all.map(\.source)
+            + catalog.equipment.all.map(\.source) + catalog.tilts.all.map(\.source)
+        #expect(sources.allSatisfy { books.contains($0.book) && $0.page != nil })
+    }
+
+    @Test func fightingMeritsCarryTheirStyleTags() throws {
+        let chin = try #require(catalog.merits.entry("iron-chin"))
+        #expect(chin.ratings == [2, 4] && chin.styleTags == ["Attitude (Determined)", "Striking", "Tactical (Street)"])
+        #expect(catalog.merits.entry("boxing")?.styleTags == ["Striking"])
+        // Only Hurt Locker prints them, and only on Fighting Merits and its two other Styles
+        let tagged = catalog.merits.all.filter { !$0.styleTags.isEmpty }
+        #expect(tagged.count == 32 && tagged.allSatisfy { $0.source.book == "hurt-locker" })
+        // Its extra maneuvers for a core Style are an entry of their own with the Style's name, and may have two at a dot
+        let grappling = try #require(catalog.merits.entry("grappling-hurt-locker"))
+        #expect(grappling.name == "Grappling" && grappling.ratings == [1, 2, 3, 4, 5])
+        #expect(grappling.styleManeuvers.map(\.dots) == [1, 2, 3, 4, 4, 5, 5])
+        #expect(catalog.merits.entry("martial-arts-hurt-locker")?.styleManeuvers.count == 5)
+        // The name alone still means the core book's
+        #expect(catalog.merits.entry(named: "Grappling")?.id == "grappling")
+        #expect(catalog.merits.entry(named: "Martial Arts")?.id == "martial-arts")
     }
 
     @Test func everyClanBaneStartsAtHumanitySix() {

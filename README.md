@@ -34,13 +34,13 @@ Both apps are one player character's sheet, laid out like the game's official sh
 **Requiem** adds clans, bloodlines and covenants, Disciplines, Devotions, blood sorcery, Coils and Scales, Blood
 Potency and Vitae, Humanity and Touchstones, and Banes. Its books are *Vampire: The Requiem Second Edition*,
 *Secrets of the Covenants*, *A Thousand Years of Night*, *Night Horrors: Spilled Blood*, *Dark Eras*, *Dark Eras
-Companion*, *Dark Eras 2* and the Merits and Conditions of *Chronicles of Darkness*.
+Companion*, *Dark Eras 2*, and the Merits and Conditions of *Chronicles of Darkness* and *Hurt Locker*.
 
 **Forsaken** adds auspices, tribes and lodges, the five forms with their own traits, Renown, Gifts and Facets, rites,
 fetishes, the pack totem, Primal Urge and Essence, Harmony and Kuruth triggers. It covers the Forsaken, Ghost Wolves
 and the Pure. Its books are *Werewolf: The Forsaken Second Edition*, *The Pack*, *Night Horrors: Shunned by the
-Moon*, *Dark Eras*, *Dark Eras Companion*, *Dark Eras 2* and *Chronicles of Darkness*. The unofficial *Giver of
-Gifts* articles are behind a switch on each character, off by default.
+Moon*, *Dark Eras*, *Dark Eras Companion*, *Dark Eras 2*, *Chronicles of Darkness* and *Hurt Locker*. The unofficial
+*Giver of Gifts* articles are behind a switch on each character, off by default.
 
 [Design decisions](docs/design-decisions.md) records the product decisions both platforms follow.
 
@@ -142,6 +142,8 @@ Current:
 - [Design decisions](docs/design-decisions.md): product rulings for both platforms.
 - [Handoff](docs/handoff.md): the running log between iOS and Android.
 - [Multi-game plan](docs/multi-game-plan.md): what is shared between the games and what isn't.
+- [Shared catalogs](docs/shared-catalog-format.md): the Chronicles of Darkness books every game reads, and the kinds
+  they add.
 - [Maintaining iOS-first compatibility](docs/ci-contract-policy.md): the contract, and adding an iOS feature before
   its Android port.
 - Forsaken: [save format](docs/forsaken-save-format.md), [catalog format](docs/forsaken-catalog-format.md),

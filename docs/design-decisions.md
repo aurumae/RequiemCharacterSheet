@@ -354,3 +354,26 @@ The Android application ID is **`com.omccolgan.ForsakenCharacterSheet`**, matchi
 iOS. No Forsaken Play listing exists yet. Development starts with the approved
 save-protection/shared-foundation work; listing and release preparation come later
 and do not depend on Requiem's Play release.
+
+## Chronicles of Darkness books are shared by every game (2026-11-30)
+
+Hurt Locker is a Chronicles of Darkness "blue book": its content is open to nearly every kind of character. The user
+asked for it in both apps now, set up so that a later app for mortals, and other games, can use the same material.
+
+- **One file, every game.** A shared book is a single catalog file that every app reads, listed in each picker under
+  its own name like any other book. `docs/shared-catalog-format.md` describes it.
+- **Material for mortals goes in, marked.** The Supernatural Merits, and the Merits and Conditions of Hurt Locker's six
+  minor templates (the Atariya, the Dreamers, the Infected, the Plain, the Lost Boys and psychic vampires), are in the
+  catalog. A vampire's sheet marks them "Not available to Kindred" and a werewolf's "Only for mortals", as a warning:
+  outside guided creation they can still be put on the sheet, since the book lets a Storyteller allow them.
+- **Weapons, armor, equipment and Tilts are in the catalog**, with every number from the book's charts. The sheets
+  don't use them yet; they wait for the combat tools, as Tilts already did.
+- **Extra maneuvers for a core Style** (Hurt Locker's for Grappling and Martial Arts) are an entry of their own under
+  Hurt Locker, with the Style's name, as with a lodge that two books describe.
+
+Where the book misprints a chart, the catalog follows the reading below until the user rules otherwise:
+- The revolvers follow the Ranged Weapons chart on p. 133; its copy on p. 152 has their columns out of step.
+- Smoke, thermite and white phosphorous grenades have Initiative 0: their rows on p. 135 are missing the number, which
+  pushes the others one column left.
+- The sword's effect is the fuller one on p. 154, "+1 Durability (katana) or +1 Initiative (long sword)".
+- "AP" in the explosives charts is the Piercing tag.

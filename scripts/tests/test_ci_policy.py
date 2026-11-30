@@ -77,7 +77,8 @@ class ContractTests(unittest.TestCase):
         self.m["platforms"]["android"]["pending"][cap] = {"owner": "Android", "handoff": "docs/handoff.md"}
         policy.validate_manifest(policy.ROOT, self.m)
         policy.validate_catalogs(policy.ROOT, self.m, self.catalog)
-        self.assertEqual({"android": {cap: self.m["platforms"]["android"]["pending"][cap]}}, policy.select(self.m)["pending"])
+        # main may already carry other pending ports, so look only for this one
+        self.assertEqual(self.m["platforms"]["android"]["pending"][cap], policy.select(self.m)["pending"]["android"][cap])
         with self.assertRaisesRegex(ValueError, "pending capabilities"): policy.select(self.m, True)
 
     def test_ios_first_schema_is_selected_locally_and_refused_by_older_android(self):
@@ -125,6 +126,12 @@ class ContractTests(unittest.TestCase):
     def catalog_snapshot(self, directory):
         root = Path(directory)
         shutil.copytree(policy.ROOT / "RequiemCharacterSheet/Catalogs", root / "RequiemCharacterSheet/Catalogs")
+        # While a port is pending, its fallback's test is looked up under the same root
+        for capability in self.m["capabilities"].values():
+            for fallback in capability.get("fallbacks", {}).values():
+                target = root / fallback["test"]["file"]
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(policy.ROOT / fallback["test"]["file"], target)
         return root
 
     def test_additive_book_is_accepted_but_new_fields_and_broken_references_fail(self):

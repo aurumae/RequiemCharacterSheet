@@ -637,8 +637,14 @@ extension ForsakenCharacter {
         return groups
     }
 
+    /// Merits a werewolf can't take: the ones for humans, and the Supernatural Merits, which a character keeps only
+    /// while they remain an ordinary mortal (Chronicles of Darkness, p. 56; Hurt Locker, p. 71).
     func meritUnavailableReason(_ entry: MeritEntry) -> String? {
-        entry.category == .human ? "Only for humans" : nil
+        switch entry.category {
+        case .human: "Only for humans"
+        case .supernatural: "Only for mortals"
+        default: nil
+        }
     }
 
     func meritCategoryTitle(_ category: MeritEntry.Category) -> String {
@@ -656,13 +662,17 @@ extension ForsakenCharacter {
     }
 
     /// The shared prerequisites, and Forsaken's: Renown, Primal Urge, Harmony, tribe and auspice. A Merit a lodge
-    /// teaches also asks for the lodge, though a werewolf outside it can learn it at three times the cost.
+    /// teaches also asks for the lodge, though a werewolf outside it can learn it at three times the cost. A Merit
+    /// werewolves can't take says so first, as a warning: it can still be put on the sheet.
     func prerequisiteChecks(for entry: MeritEntry) -> [PrerequisiteCheck] {
         let catalog = Catalog.bundled
+        let unavailable = meritUnavailableReason(entry).map {
+            [PrerequisiteCheck(description: $0, isMet: false, isUnavailability: true)]
+        } ?? []
         let lodges = catalog.lodges(teachingMerit: entry.id)
         let lodgeCheck = lodges.isEmpty ? [] : [PrerequisiteCheck(
             description: "\(Self.lodgeRequirement(lodges)) (three times the cost otherwise)", isMet: isAdherent(ofAny: lodges))]
-        return lodgeCheck + prerequisiteChecks(entry.prerequisites, anyOf: entry.prerequisitesAnyOf) { prerequisite in
+        return unavailable + lodgeCheck + prerequisiteChecks(entry.prerequisites, anyOf: entry.prerequisitesAnyOf) { prerequisite in
             if let common = commonCheck(prerequisite, merits: catalog.merits) {
                 return common
             }

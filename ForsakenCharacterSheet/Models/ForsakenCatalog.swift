@@ -2,8 +2,8 @@
 //  ForsakenCatalog.swift
 //  ForsakenCharacterSheet
 //
-//  Forsaken's catalog: the Werewolf books' entries, and the Chronicles of Darkness core Merits and Conditions shared
-//  with Requiem. The shared sheet sections look entries up through `Catalog.bundled`,
+//  Forsaken's catalog: the Werewolf books' entries, and the Chronicles of Darkness books every game shares (the core
+//  rulebook and Hurt Locker), which are kept with Requiem's catalogs. The shared sheet sections look entries up through `Catalog.bundled`,
 //  `merit.entry` and `merit.name`, the Condition conveniences below and `citation()`, which each app defines for its
 //  own catalog.
 //
@@ -14,7 +14,8 @@ import ChroniclesCore
 #endif
 
 /// Reference data for auspices, tribes, lodges, Blood and Bone, Gifts, Rites, Merits, Conditions, fetishes and Tilts,
-/// merged from every catalog file bundled with the app.
+/// merged from every catalog file bundled with the app. Weapons, armor and equipment are held with the Tilts for the
+/// combat tools to come; the sheet doesn't use them yet.
 struct Catalog {
     let books: [Book]
     let auspices: CatalogIndex<AuspiceEntry>
@@ -28,6 +29,10 @@ struct Catalog {
     let fetishes: CatalogIndex<FetishEntry>
     let kuruthTriggers: CatalogIndex<KuruthTriggerSetEntry>
     let tilts: CatalogIndex<TiltEntry>
+    let weapons: CatalogIndex<WeaponEntry>
+    let weaponTags: CatalogIndex<WeaponTagEntry>
+    let armor: CatalogIndex<ArmorEntry>
+    let equipment: CatalogIndex<EquipmentEntry>
 
     /// Merges files in order; if two files use the same id for the same kind of entry, the first wins.
     init(files: [File]) {
@@ -43,6 +48,10 @@ struct Catalog {
         fetishes = CatalogIndex(files.flatMap(\.fetishes))
         kuruthTriggers = CatalogIndex(files.flatMap(\.kuruthTriggers))
         tilts = CatalogIndex(files.flatMap(\.tilts))
+        weapons = CatalogIndex(files.flatMap(\.weapons))
+        weaponTags = CatalogIndex(files.flatMap(\.weaponTags))
+        armor = CatalogIndex(files.flatMap(\.armor))
+        equipment = CatalogIndex(files.flatMap(\.equipment))
     }
 
     func book(_ id: String) -> Book? {
@@ -68,13 +77,17 @@ struct Catalog {
         return nil
     }
 
+    /// The Chronicles of Darkness books every game shares, by file name. They are in Requiem's catalog folder, in its
+    /// format; the Forsaken app bundles the same files.
+    static let sharedBooks = ["cofd-core", "hurt-locker"]
+
     #if SWIFT_PACKAGE
     // The host package can't bundle a file from another target's folder, so its tests read the shared Chronicles of
-    // Darkness core where it is in the checkout
-    static let bundled = Catalog(files: bundledFiles(in: .module, with: [
+    // Darkness books where they are in the checkout
+    static let bundled = Catalog(files: bundledFiles(in: .module, with: sharedBooks.map { name in
         URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("RequiemCharacterSheet/Catalogs/cofd-core.json"),
-    ]))
+            .appendingPathComponent("RequiemCharacterSheet/Catalogs/\(name).json")
+    }))
     #else
     static let bundled = Catalog(files: bundledFiles(in: .main))
     #endif
@@ -104,8 +117,8 @@ struct Catalog {
         return files.filter(\.book.official) + files.filter { !$0.book.official }
     }
 
-    /// A catalog file: Forsaken's own format, or the shared core's in Requiem's format, of which only the Merits and
-    /// Conditions are used.
+    /// A catalog file: Forsaken's own format, or a shared book's in Requiem's format, of which only the kinds every
+    /// game has are used: Merits, Conditions, Tilts, weapons, armor and equipment.
     struct File: Decodable {
         static let formats: Set<String> = ["forsaken-catalog", "requiem-catalog"]
         static let supportedVersion = 1
@@ -124,10 +137,14 @@ struct Catalog {
         let fetishes: [FetishEntry]
         let kuruthTriggers: [KuruthTriggerSetEntry]
         let tilts: [TiltEntry]
+        let weapons: [WeaponEntry]
+        let weaponTags: [WeaponTagEntry]
+        let armor: [ArmorEntry]
+        let equipment: [EquipmentEntry]
 
         enum CodingKeys: CodingKey {
             case format, version, book, auspices, tribes, lodges, archetypes, gifts, rites, merits, conditions, fetishes
-            case kuruthTriggers, tilts
+            case kuruthTriggers, tilts, weapons, weaponTags, armor, equipment
         }
 
         init(from decoder: Decoder) throws {
@@ -147,7 +164,11 @@ struct Catalog {
             conditions = try container.decode(.conditions, default: [])
             fetishes = isForsaken ? try container.decode(.fetishes, default: []) : []
             kuruthTriggers = isForsaken ? try container.decode(.kuruthTriggers, default: []) : []
-            tilts = isForsaken ? try container.decode(.tilts, default: []) : []
+            tilts = try container.decode(.tilts, default: [])
+            weapons = try container.decode(.weapons, default: [])
+            weaponTags = try container.decode(.weaponTags, default: [])
+            armor = try container.decode(.armor, default: [])
+            equipment = try container.decode(.equipment, default: [])
         }
     }
 }

@@ -118,6 +118,8 @@
 		BCA1AE1C30A410C7001317CA /* dark-eras.json in Resources */ = {isa = PBXBuildFile; fileRef = BCA1AE1B30A410C7001317CA /* dark-eras.json */; };
 		BCA1AE1E30A41B00001317CA /* dark-eras-2.json in Resources */ = {isa = PBXBuildFile; fileRef = BCA1AE1D30A41B00001317CA /* dark-eras-2.json */; };
 		BCA1AE2030A433D0001317CA /* spilled-blood.json in Resources */ = {isa = PBXBuildFile; fileRef = BCA1AE1F30A433D0001317CA /* spilled-blood.json */; };
+		BCA1AE2230A5F00000720F0C /* hurt-locker.json in Resources */ = {isa = PBXBuildFile; fileRef = BCA1AE2130A5F00000720F0C /* hurt-locker.json */; };
+		BCA1AE2330A5F00000720F0C /* hurt-locker.json in Resources */ = {isa = PBXBuildFile; fileRef = BCA1AE2130A5F00000720F0C /* hurt-locker.json */; };
 		BCAD98F730A6722B007FDB6D /* TraitLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCAD98F630A6722B007FDB6D /* TraitLog.swift */; };
 		BCAD98F930A672AC007FDB6D /* CatalogCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCAD98F830A672AC007FDB6D /* CatalogCore.swift */; };
 		BCAD98FB30A673A6007FDB6D /* Merit.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCAD98FA30A673A6007FDB6D /* Merit.swift */; };
@@ -325,6 +327,7 @@
 		BCA1AE1B30A410C7001317CA /* dark-eras.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "dark-eras.json"; sourceTree = "<group>"; };
 		BCA1AE1D30A41B00001317CA /* dark-eras-2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "dark-eras-2.json"; sourceTree = "<group>"; };
 		BCA1AE1F30A433D0001317CA /* spilled-blood.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "spilled-blood.json"; sourceTree = "<group>"; };
+		BCA1AE2130A5F00000720F0C /* hurt-locker.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "hurt-locker.json"; sourceTree = "<group>"; };
 		BCAD98F630A6722B007FDB6D /* TraitLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TraitLog.swift; sourceTree = "<group>"; };
 		BCAD98F830A672AC007FDB6D /* CatalogCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogCore.swift; sourceTree = "<group>"; };
 		BCAD98FA30A673A6007FDB6D /* Merit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Merit.swift; sourceTree = "<group>"; };
@@ -480,6 +483,7 @@
 				BCA1AE1B30A410C7001317CA /* dark-eras.json */,
 				BCA1AE1D30A41B00001317CA /* dark-eras-2.json */,
 				BCA1AE1F30A433D0001317CA /* spilled-blood.json */,
+				BCA1AE2130A5F00000720F0C /* hurt-locker.json */,
 			);
 			path = Catalogs;
 			sourceTree = "<group>";
@@ -852,6 +856,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F14A54345D7400E4533299E4 /* cofd-core.json in Resources */,
+				BCA1AE2330A5F00000720F0C /* hurt-locker.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -877,6 +882,7 @@
 				BC2B4440309A30A600720F0C /* thousand-years-of-night.json in Resources */,
 				BC2B443E309A30A500720F0C /* vtr2e-core.json in Resources */,
 				BCA1AE2030A433D0001317CA /* spilled-blood.json in Resources */,
+				BCA1AE2230A5F00000720F0C /* hurt-locker.json in Resources */,
 				BC2B4494309CCD2C00720F0C /* Cinzel-Medium.ttf in Resources */,
 				BC2B4490309CC46200720F0C /* IMFellEnglish-Regular.ttf in Resources */,
 				BC2B4496309CCD2D00720F0C /* Cinzel-OFL.txt in Resources */,

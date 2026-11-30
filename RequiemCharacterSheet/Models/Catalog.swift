@@ -9,7 +9,8 @@ import ChroniclesCore
 #endif
 
 /// Reference data for Disciplines, Merits, Banes, Clans, Bloodlines, Covenants, rituals, Devotions, Mysteries, Scales,
-/// archetypes, Conditions and elder clan banes, merged from every catalog file.
+/// archetypes, Conditions and elder clan banes, merged from every catalog file. Tilts, weapons, armor and equipment
+/// are held for the combat tools to come; the sheet doesn't use them yet.
 struct Catalog {
     let books: [Book]
     let disciplines: CatalogIndex<DisciplineEntry>
@@ -25,6 +26,11 @@ struct Catalog {
     let archetypes: CatalogIndex<ArchetypeEntry>
     let conditions: CatalogIndex<ConditionEntry>
     let elderBanes: CatalogIndex<ElderBaneEntry>
+    let tilts: CatalogIndex<TiltEntry>
+    let weapons: CatalogIndex<WeaponEntry>
+    let weaponTags: CatalogIndex<WeaponTagEntry>
+    let armor: CatalogIndex<ArmorEntry>
+    let equipment: CatalogIndex<EquipmentEntry>
 
     /// Merges files in order; if two files use the same id for the same kind of entry, the first wins.
     init(files: [CatalogFile]) {
@@ -42,6 +48,11 @@ struct Catalog {
         archetypes = CatalogIndex(files.flatMap(\.archetypes))
         conditions = CatalogIndex(files.flatMap(\.conditions))
         elderBanes = CatalogIndex(files.flatMap(\.elderBanes))
+        tilts = CatalogIndex(files.flatMap(\.tilts))
+        weapons = CatalogIndex(files.flatMap(\.weapons))
+        weaponTags = CatalogIndex(files.flatMap(\.weaponTags))
+        armor = CatalogIndex(files.flatMap(\.armor))
+        equipment = CatalogIndex(files.flatMap(\.equipment))
     }
 
     func book(_ id: String) -> Book? {

@@ -16,7 +16,12 @@
         "scales",
         "archetypes",
         "conditions",
-        "elderBanes"
+        "elderBanes",
+        "tilts",
+        "weapons",
+        "weaponTags",
+        "armor",
+        "equipment"
       ],
       "capabilities": [
         "catalog.base",
@@ -33,7 +38,9 @@
         "rules.bloodline-creation",
         "rules.ritual-teachers",
         "rules.any-coil",
-        "ui.book-sections"
+        "ui.book-sections",
+        "catalog.combat-reference",
+        "catalog.style-tags"
       ],
       "pending": {},
       "writers": {
@@ -79,7 +86,16 @@
         "rules.any-coil",
         "ui.book-sections"
       ],
-      "pending": {},
+      "pending": {
+        "catalog.combat-reference": {
+          "owner": "Android",
+          "handoff": "docs/handoff.md#2026-11-30-0030-utc--claude-ios--hurt-locker-a-book-both-games-share-with-weapons-armor-and-tilts"
+        },
+        "catalog.style-tags": {
+          "owner": "Android",
+          "handoff": "docs/handoff.md#2026-11-30-0030-utc--claude-ios--hurt-locker-a-book-both-games-share-with-weapons-armor-and-tilts"
+        }
+      },
       "writers": {
         "plain": 10,
         "conditions": 11,
@@ -268,6 +284,40 @@
         "android": {
           "file": "android/requiem/src/test/kotlin/ie/requiem/rules/Beta3RulesTest.kt",
           "name": "requiredQualifiersAndBookSectionsRemainValidUnderSearch"
+        }
+      }
+    },
+    "catalog.combat-reference": {
+      "tests": {
+        "ios": {
+          "file": "RequiemCharacterSheetTests/CatalogTests.swift",
+          "name": "hurtLockerHoldsWeaponsArmorEquipmentAndTilts"
+        }
+      },
+      "fallbacks": {
+        "android": {
+          "behavior": "advisory-text",
+          "test": {
+            "file": "android/requiem/src/test/kotlin/ie/requiem/rules/CatalogFallbackTest.kt",
+            "name": "unknownCatalogFieldsAndRuleValuesRemainAdvisoryText"
+          }
+        }
+      }
+    },
+    "catalog.style-tags": {
+      "tests": {
+        "ios": {
+          "file": "RequiemCharacterSheetTests/CatalogTests.swift",
+          "name": "fightingMeritsCarryTheirStyleTags"
+        }
+      },
+      "fallbacks": {
+        "android": {
+          "behavior": "advisory-text",
+          "test": {
+            "file": "android/requiem/src/test/kotlin/ie/requiem/rules/CatalogFallbackTest.kt",
+            "name": "unknownCatalogFieldsAndRuleValuesRemainAdvisoryText"
+          }
         }
       }
     }

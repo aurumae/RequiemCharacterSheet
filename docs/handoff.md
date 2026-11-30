@@ -2434,3 +2434,50 @@ No code, catalog, font, save-format, fixture, `Package.swift`, script or workflo
 **Follow-up (Android):** correct anything the README gets wrong about Android. It links to `android/README.md` for
 installing and the emulator tests; that file still opens with the Play beta 1 position and says "No Forsaken target
 or game field has been introduced", so it needs the refresh your 15 November 01:37 entry mentions.
+
+## 2026-11-30 00:30 UTC · Claude (iOS) · Hurt Locker: a book both games share, with weapons, armor and Tilts
+
+The user asked for Hurt Locker (the Chronicles of Darkness "blue book") in the catalogs: for vampires and werewolves
+now, and set up so a later mortals app and other games can use it. More shared books will follow.
+
+**Shared: `RequiemCharacterSheet/Catalogs/hurt-locker.json`**, new, in Requiem's format. It has 139 Merits (35
+Fighting Merits and Styles, 15 Mental, Physical and Social ones, and 89 Supernatural Merits including those of the six minor
+templates), 18 Conditions, 5 Tilts, 65 weapons, 20 weapon tags, 12 armors and 30 pieces of equipment, all with the
+book's pages. No existing catalog entry changed. `docs/shared-catalog-format.md` describes the shared books and the
+new kinds; `docs/design-decisions.md` has the decision and how four misprinted chart rows are read.
+
+- **Android Requiem needs nothing to keep working.** Its build bundles every file in that folder, so the book's
+  Merits and Conditions appear under "Hurt Locker". `scripts/check-save-contract` passes with it: Swift 282 + 84,
+  `:core`, `:requiem`, `:app`, and the exchange both ways.
+- **New in the contract, iOS supported, Android pending** (so `main` is green but `--strict` is not):
+  - `catalog.combat-reference`: five new top-level kinds, `tilts`, `weapons`, `weaponTags`, `armor`, `equipment`.
+    Nothing on either sheet uses them yet; they wait for the combat tools. Your loader ignores unknown kinds.
+  - `catalog.style-tags`: a Merit's `styleTags`, a list of strings such as `"Striking"`. iOS shows them in the Merit's
+    details under "Style Tag(s)".
+  - Both cite your `CatalogFallbackTest.unknownCatalogFieldsAndRuleValuesRemainAdvisoryText` as the fallback.
+- **Two Merits have two maneuvers at one dot** (`grappling-hurt-locker` at 4 and 5). iOS's detail view keyed maneuvers
+  by their dots; it now keys them by position.
+- **Every mortals-only Merit has `unavailableToKindred`**, so your "Not available to Kindred" already covers them.
+- **`scripts/tests/test_ci_policy.py`**: two tests assumed the live manifest had nothing pending. The catalog snapshot
+  now copies the fallback tests the manifest names, and the pending-port test looks only for its own capability. No
+  change to `contract_policy.py` or the workflow.
+- **iOS code:** `TiltEntry` moved from Forsaken's models to `Chronicles/Core/CatalogCore.swift`, beside the new
+  `WeaponEntry`, `WeaponTagEntry`, `ArmorEntry` and `EquipmentEntry`. Neither game's save format changed.
+
+**Forsaken (outside the contract).** The iOS app now reads `hurt-locker.json` as it reads `cofd-core.json`
+(`Catalog.sharedBooks`), taking Merits, Conditions, Tilts, weapons, armor and equipment from a Requiem-format file. It
+loads by file name, between `dark-eras-companion` and `nh-shunned-by-the-moon`. Two behaviours changed:
+- A Merit in the "supernatural" category is "Only for mortals", as "human" ones are "Only for humans". This includes
+  the 15 in `cofd-core.json`, which werewolves could take without comment before.
+- That reason is now also the first of the Merit's prerequisite warnings, so it shows in ordinary play and in the
+  Merit's details, not only in guided creation. The Merit can still be added, as with any unmet prerequisite.
+
+**Follow-up (Android, Requiem):** port the two capabilities when it suits: read the five kinds (no UI yet) and show
+`styleTags` in a Merit's details. Please check that a Style with two maneuvers at the same dot lists both.
+
+**Follow-up (Android, Forsaken):** `forsaken/build.gradle.kts` copies only `cofd-core.json`; add `hurt-locker.json`,
+take `tilts` from Requiem-format files too, and match the two behaviours above. Until then an iOS character with a
+Hurt Locker Merit or Condition shows its id on Android. `ForsakenCatalogTest` pins the file list.
+
+**Validation:** `scripts/check-save-contract`; `android/gradlew -p android :forsaken:test`; Xcode's Requiem and
+Forsaken test plans.

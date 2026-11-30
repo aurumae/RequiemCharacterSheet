@@ -60,9 +60,17 @@ struct MeritDetailView<C: SheetCharacter>: View {
                     }
                 }
 
+                if !entry.styleTags.isEmpty {
+                    Section(header: Text(entry.styleTags.count == 1 ? "Style Tag" : "Style Tags").themedText(.subsectionHeader)) {
+                        Text(entry.styleTags.joined(separator: ", "))
+                            .themedText(.body)
+                    }
+                }
+
                 if !entry.styleManeuvers.isEmpty {
                     Section(header: Text("Maneuvers").themedText(.subsectionHeader)) {
-                        ForEach(entry.styleManeuvers, id: \.dots) { maneuver in
+                        // By position: a Style with alternative maneuvers has two at the same dot
+                        ForEach(Array(entry.styleManeuvers.enumerated()), id: \.offset) { _, maneuver in
                             VStack(alignment: .leading, spacing: 4) {
                                 HStack(alignment: .firstTextBaseline) {
                                     Text(maneuver.name)

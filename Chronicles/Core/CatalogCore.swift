@@ -2,7 +2,8 @@
 //  CatalogCore.swift
 //  ChroniclesCore
 //
-//  Catalog types every game shares: entries, books, the lookup index, Merits, Conditions and their effects.
+//  Catalog types every game shares: entries, books, the lookup index, Merits, Conditions and their effects, Tilts,
+//  weapons, armor and equipment.
 //  Each game's app owns its bundled catalog and passes it in where these need one.
 //
 
@@ -141,8 +142,12 @@ package struct MeritEntry: CatalogEntry {
     package let prerequisites: [Prerequisite]
     /// Alternative sets of prerequisites, any one of which is enough.
     package let prerequisitesAnyOf: [[Prerequisite]]
-    /// For Fighting Styles: the maneuver each dot grants.
+    /// For Fighting Styles: the maneuvers its dots grant, in order. A Style with alternatives has more than one at a
+    /// dot, e.g. Hurt Locker's Grappling.
     package let styleManeuvers: [StyleManeuver]
+    /// The Style Tags a Fighting Merit is printed with, e.g. "Striking" or "Tactical (Street)" (Hurt Locker,
+    /// pp. 44–45). Merit dots under a tag let its maneuvers be bought out of order.
+    package let styleTags: [String]
     package let summary: String
     /// Always-on effects on the sheet, e.g. Fleet of Foot adding to Speed.
     package let effects: [Effect]
@@ -170,7 +175,7 @@ package struct MeritEntry: CatalogEntry {
 
     package enum CodingKeys: CodingKey {
         case id, name, category, source, ratings, qualifier, repeatable
-        case prerequisites, prerequisitesAnyOf, styleManeuvers, summary, effects, unavailableToKindred, group
+        case prerequisites, prerequisitesAnyOf, styleManeuvers, styleTags, summary, effects, unavailableToKindred, group
     }
 
     package init(from decoder: Decoder) throws {
@@ -185,6 +190,7 @@ package struct MeritEntry: CatalogEntry {
         prerequisites = try container.decode(.prerequisites, default: [])
         prerequisitesAnyOf = try container.decode(.prerequisitesAnyOf, default: [])
         styleManeuvers = try container.decode(.styleManeuvers, default: [])
+        styleTags = try container.decode(.styleTags, default: [])
         summary = try container.decode(String.self, forKey: .summary)
         effects = try container.decodeEffects(.effects)
         unavailableToKindred = try container.decode(.unavailableToKindred, default: false)
@@ -364,6 +370,207 @@ package enum ConditionTarget: Equatable, Hashable {
             return nil
         }
     }
+}
+
+// MARK: - Tilts
+
+/// A Tilt: a passing effect in a fight, on one character or on the whole scene. The sheets don't track Tilts yet;
+/// the catalogs hold them for the combat tools to come.
+package struct TiltEntry: CatalogEntry {
+    package enum Kind: String, Decodable {
+        case personal, environmental
+    }
+
+    package let id: CatalogEntryID
+    package let name: String
+    package let source: SourceReference
+    /// What the Tilt does.
+    package let summary: String
+    package let kind: Kind
+    /// How it's inflicted.
+    package let cause: String
+    /// How it ends.
+    package let ending: String
+}
+
+// MARK: - Weapons, armor and equipment
+
+/// A weapon's traits, as the books' charts give them. A trait the chart leaves blank or marks "n/a" or "Special" is
+/// `nil`. The sheets don't use weapons yet; the catalogs hold them for the combat tools to come.
+package struct WeaponEntry: CatalogEntry {
+    package enum Kind: String, Decodable {
+        /// Wielded in close combat.
+        case melee
+        /// Fired or sprayed at a target: guns, bows, launchers and flamethrowers.
+        case ranged
+        /// Detonates over an area: grenades, and the rounds a launcher fires.
+        case explosive
+    }
+
+    package let id: CatalogEntryID
+    package let name: String
+    package let source: SourceReference
+    package let summary: String
+    package let kind: Kind
+    /// The chart's own heading for it, e.g. "bladed", "improvised" or "grenade".
+    package let group: String?
+    /// Bonus successes on a successful attack.
+    package let damage: Int?
+    /// The modifier to Initiative while it's wielded.
+    package let initiative: Int?
+    /// The Strength needed to use it without penalty.
+    package let strength: Int?
+    package let size: Int?
+    /// Dots of Resources, or of a fitting Social Merit, needed to get one.
+    package let availability: Int?
+    /// The furthest it reaches without penalty. An explosive's is how it's delivered.
+    package let range: WeaponRange?
+    /// How much use a ranged weapon gives in a scene.
+    package let capacity: WeaponCapacity?
+    /// An explosive's primary blast area, across, in meters.
+    package let blastArea: Int?
+    /// An explosive's Force: the dice rolled against everyone it catches.
+    package let force: Int?
+    package let tags: [WeaponTag]
+    /// The chart's Effects column: rules particular to this weapon.
+    package let effect: String?
+    /// A real weapon of this type, e.g. "Glock 17 (9mm)".
+    package let example: String?
+
+    package enum CodingKeys: CodingKey {
+        case id, name, source, summary, kind, group, damage, initiative, strength, size, availability, range, capacity
+        case blastArea, force, tags, effect, example
+    }
+
+    package init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        name = try container.decode(String.self, forKey: .name)
+        source = try container.decode(SourceReference.self, forKey: .source)
+        summary = try container.decode(String.self, forKey: .summary)
+        kind = try container.decode(Kind.self, forKey: .kind)
+        group = try container.decodeIfPresent(String.self, forKey: .group)
+        damage = try container.decodeIfPresent(Int.self, forKey: .damage)
+        initiative = try container.decodeIfPresent(Int.self, forKey: .initiative)
+        strength = try container.decodeIfPresent(Int.self, forKey: .strength)
+        size = try container.decodeIfPresent(Int.self, forKey: .size)
+        availability = try container.decodeIfPresent(Int.self, forKey: .availability)
+        range = try container.decodeIfPresent(WeaponRange.self, forKey: .range)
+        capacity = try container.decodeIfPresent(WeaponCapacity.self, forKey: .capacity)
+        blastArea = try container.decodeIfPresent(Int.self, forKey: .blastArea)
+        force = try container.decodeIfPresent(Int.self, forKey: .force)
+        tags = try container.decode(.tags, default: [])
+        effect = try container.decodeIfPresent(String.self, forKey: .effect)
+        example = try container.decodeIfPresent(String.self, forKey: .example)
+    }
+}
+
+/// How far a weapon reaches: a range band (Hurt Locker, pp. 129–130), or "thrown" for an explosive that goes as far
+/// as its thrower's Strength allows.
+package struct WeaponRange: RawRepresentable, Hashable, Decodable {
+    package let rawValue: String
+    package init(rawValue: String) { self.rawValue = rawValue }
+    package init(from decoder: Decoder) throws {
+        rawValue = try decoder.singleValueContainer().decode(String.self)
+    }
+
+    package static let close = WeaponRange(rawValue: "close")
+    package static let short = WeaponRange(rawValue: "short")
+    package static let medium = WeaponRange(rawValue: "medium")
+    package static let long = WeaponRange(rawValue: "long")
+    package static let extreme = WeaponRange(rawValue: "extreme")
+    package static let thrown = WeaponRange(rawValue: "thrown")
+}
+
+/// How often a ranged weapon can be used in a scene, and the bursts it can fire (Hurt Locker, p. 131).
+package struct WeaponCapacity: RawRepresentable, Hashable, Decodable {
+    package let rawValue: String
+    package init(rawValue: String) { self.rawValue = rawValue }
+    package init(from decoder: Decoder) throws {
+        rawValue = try decoder.singleValueContainer().decode(String.self)
+    }
+
+    package static let single = WeaponCapacity(rawValue: "single")
+    package static let low = WeaponCapacity(rawValue: "low")
+    package static let medium = WeaponCapacity(rawValue: "medium")
+    package static let high = WeaponCapacity(rawValue: "high")
+}
+
+/// One of a weapon's tags, e.g. Piercing 2, Thrown (aerodynamic) or Enhance (Crafts or Survival).
+package struct WeaponTag: Decodable, Hashable {
+    /// The id of its `WeaponTagEntry`, e.g. "piercing".
+    package let id: CatalogEntryID
+    /// The tag's number, if it has one, e.g. 2 for Piercing 2.
+    package let rating: Int?
+    /// What the tag is taken for, e.g. "aerodynamic" for Thrown (A) or the Skills an Enhance tag helps.
+    package let detail: String?
+}
+
+/// What a weapon tag means, e.g. Knockdown or 9-again.
+package struct WeaponTagEntry: CatalogEntry {
+    package let id: CatalogEntryID
+    package let name: String
+    package let source: SourceReference
+    package let summary: String
+}
+
+/// A kind of armor. A helmet has no ratings of its own: it extends the armor worn with it.
+package struct ArmorEntry: CatalogEntry {
+    package let id: CatalogEntryID
+    package let name: String
+    package let source: SourceReference
+    package let summary: String
+    /// The chart's heading for it: "modern" or "archaic".
+    package let era: String?
+    /// General armor: taken off the damage of any attack.
+    package let general: Int?
+    /// Ballistic armor: the points of a firearm's damage turned from lethal to bashing.
+    package let ballistic: Int?
+    /// The Strength needed to wear it without penalty.
+    package let strength: Int?
+    /// The modifier to Defense while it's worn, e.g. −2.
+    package let defense: Int?
+    /// The modifier to Speed while it's worn.
+    package let speed: Int?
+    package let availability: Int?
+    /// The parts of the body it protects: "head", "torso", "arms" and "legs".
+    package let coverage: [String]
+
+    package enum CodingKeys: CodingKey {
+        case id, name, source, summary, era, general, ballistic, strength, defense, speed, availability, coverage
+    }
+
+    package init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        name = try container.decode(String.self, forKey: .name)
+        source = try container.decode(SourceReference.self, forKey: .source)
+        summary = try container.decode(String.self, forKey: .summary)
+        era = try container.decodeIfPresent(String.self, forKey: .era)
+        general = try container.decodeIfPresent(Int.self, forKey: .general)
+        ballistic = try container.decodeIfPresent(Int.self, forKey: .ballistic)
+        strength = try container.decodeIfPresent(Int.self, forKey: .strength)
+        defense = try container.decodeIfPresent(Int.self, forKey: .defense)
+        speed = try container.decodeIfPresent(Int.self, forKey: .speed)
+        availability = try container.decodeIfPresent(Int.self, forKey: .availability)
+        coverage = try container.decode(.coverage, default: [])
+    }
+}
+
+/// A piece of gear: a tool, an accessory or a kit. A trait the book doesn't give is `nil`.
+package struct EquipmentEntry: CatalogEntry {
+    package let id: CatalogEntryID
+    package let name: String
+    package let source: SourceReference
+    package let summary: String
+    /// The book's heading for it, e.g. "firearms-accessory", "surveillance" or "survival".
+    package let category: String?
+    /// The dice it adds to the rolls it helps.
+    package let dieBonus: Int?
+    package let durability: Int?
+    package let size: Int?
+    package let structure: Int?
+    package let availability: Int?
 }
 
 // MARK: - Effects

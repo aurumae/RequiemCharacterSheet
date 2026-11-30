@@ -50,6 +50,11 @@ Forsaken's: `ForsakenCharacterSheet/Catalogs/` and `Fonts/`, its save format and
 `shared/forsaken-headings/`.
 Changes to them need a handoff entry saying what Android must follow up.
 
+The Chronicles of Darkness books every game shares (`cofd-core.json`, `hurt-locker.json`) are in Requiem's catalog
+folder and inside the contract. Forsaken reads them too: a new one goes in `Catalog.sharedBooks`
+(`ForsakenCatalog.swift`) and in both targets' resources in the Xcode project. `docs/shared-catalog-format.md` has
+the format, and the kinds every game reads from them.
+
 `swift test` builds both apps' `Models/`, Requiem's `Persistence/`, `Chronicles/Core/` and the unit tests on macOS, so
 keep UIKit and SwiftUI out of those. Forsaken tests that need the app's views or artwork go in
 `ForsakenCharacterSheetTests/SheetSectionTests.swift`, which the package leaves out and only Xcode runs. Run
