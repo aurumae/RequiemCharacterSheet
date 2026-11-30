@@ -75,8 +75,9 @@ extension Character {
     /// Whether the character has the Status to learn rituals for this Discipline, in its covenant or in another that
     /// teaches it, e.g. the Ahl al-Mumit for Theban Sorcery.
     func hasRitualStatus(for entry: DisciplineEntry) -> Bool {
-        guard let rules = entry.ritualRules else { return true }
-        let covenants = [rules.covenant] + Self.otherCovenants(teaching: entry).map(\.id)
+        // One that no covenant keeps to itself is learned from a teacher, which the sheet can't check
+        guard let rules = entry.ritualRules, let covenant = rules.covenant else { return true }
+        let covenants = [covenant] + Self.otherCovenants(teaching: entry).map(\.id)
         // No Status needed, only membership, e.g. Belial's Brood's Triadic Evolution
         if rules.covenantStatusMinimum == 0 {
             return covenants.contains { covenantSource == .catalog($0) || statusStandIn(for: $0) != nil }
@@ -90,17 +91,17 @@ extension Character {
     }
 
     /// What learning a Ritual Discipline's rituals needs, e.g. "Lancea et Sanctum or Ahl al-Mumit Status 1", or
-    /// "membership of Belial's Brood".
+    /// "membership of Belial's Brood". Empty for one that no covenant keeps to itself.
     static func ritualRequirementText(for entry: DisciplineEntry) -> String {
-        guard let rules = entry.ritualRules else { return "" }
+        guard let rules = entry.ritualRules, rules.covenant != nil else { return "" }
         if rules.covenantStatusMinimum == 0 { return "membership of \(ritualCovenantsText(for: entry))" }
         return "\(ritualCovenantsText(for: entry)) Status \(rules.covenantStatusMinimum)"
     }
 
     /// The covenants that teach a Ritual Discipline, e.g. "Lancea et Sanctum or Ahl al-Mumit".
     static func ritualCovenantsText(for entry: DisciplineEntry) -> String {
-        guard let rules = entry.ritualRules else { return "" }
-        let own = Catalog.bundled.covenants.entry(rules.covenant)?.name ?? rules.covenant
+        guard let covenant = entry.ritualRules?.covenant else { return "" }
+        let own = Catalog.bundled.covenants.entry(covenant)?.name ?? covenant
         return ([own] + otherCovenants(teaching: entry).map(\.name)).joined(separator: " or ")
     }
 
@@ -133,6 +134,12 @@ extension Character {
     /// Whether the sheet shows the Coils of the Dragon section.
     var showsCoils: Bool {
         covenantSource == .catalog("ordo-dracul") || mysterySource != .custom("") || !coils.isEmpty || !scales.isEmpty
+            || Catalog.bundled.mysteries.all.contains { $0.bloodline.map(isOfBloodline) == true }
+    }
+
+    /// The bloodline that keeps this Coil's Mystery to itself, if one does.
+    func bloodlineKeeping(_ coil: Coil) -> CatalogEntryID? {
+        coil.mystery.catalogID.flatMap { Catalog.bundled.mysteries.entry($0) }?.bloodline
     }
 
     /// Follows a Mystery chosen from the list, adding its Coil to the sheet if it isn't there yet.
@@ -168,8 +175,14 @@ extension Character {
         covenantStatus("ordo-dracul")
     }
 
-    /// Coils outside the character's Mystery can't have more dots than their Ordo Dracul Status.
+    /// Coils outside the character's Mystery can't have more dots than their Ordo Dracul Status. A bloodline's own
+    /// Mystery answers to the bloodline, not the Order.
     func warning(for coil: Coil) -> String? {
+        if let bloodline = bloodlineKeeping(coil) {
+            guard !isOfBloodline(bloodline) else { return nil }
+            let name = Catalog.bundled.bloodlines.entry(bloodline)?.name ?? bloodline
+            return "Only the \(name) bloodline can learn this"
+        }
         guard !isMysteryCoil(coil), coil.rating > ordoDraculStatus else { return nil }
         // A non-breaking space keeps "Ordo Dracul" together when the warning wraps
         return "Outside your Mystery, limited to Ordo\u{00A0}Dracul Status (\(ordoDraculStatus))"
@@ -217,6 +230,8 @@ extension RitualRules.HumanityRule {
             return "No limit on Humanity."
         case .breakingPointAtSixMinusDots:
             return "Each ritual is a breaking point at Humanity 6 minus its dots or higher: 5+ for one dot, down to 1+ for five."
+        case .breakingPointAtSeven:
+            return "Casting a ritual is a breaking point at Humanity 7 or higher."
         }
     }
 }

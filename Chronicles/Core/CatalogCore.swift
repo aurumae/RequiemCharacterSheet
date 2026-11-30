@@ -88,24 +88,28 @@ package struct CatalogIndex<Entry: CatalogEntry> {
     private let byID: [CatalogEntryID: Entry]
     private let byName: [String: Entry]
 
-    package init(_ entries: [Entry]) {
+    /// `unofficialBooks` are the ids of books that aren't official. Their entries are found by id, and so by choosing
+    /// them from a list, but never by name: a name someone typed stays their own text and doesn't pick up an
+    /// unofficial entry's rules.
+    package init(_ entries: [Entry], unofficialBooks: Set<String> = []) {
         var seen = Set<CatalogEntryID>()
         all = entries.filter { seen.insert($0.id).inserted }
         byID = Dictionary(uniqueKeysWithValues: all.map { ($0.id, $0) })
-        byName = Dictionary(all.map { (Self.matchKey($0.name), $0) }, uniquingKeysWith: { first, _ in first })
+        byName = Dictionary(all.filter { !unofficialBooks.contains($0.source.book) }.map { (Self.matchKey($0.name), $0) },
+                            uniquingKeysWith: { first, _ in first })
     }
 
     package func entry(_ id: CatalogEntryID) -> Entry? {
         byID[id]
     }
 
-    /// The entry with this name, ignoring case, accents, curly apostrophes and a leading "The", but not spaces,
-    /// so a partly typed "Vigor B…" doesn't match Vigor.
+    /// The official entry with this name, ignoring case, accents, curly apostrophes and a leading "The", but not
+    /// spaces, so a partly typed "Vigor B…" doesn't match Vigor.
     package func entry(named name: String) -> Entry? {
         byName[Self.matchKey(name)]
     }
 
-    /// Links a name to its catalog entry if there is one, otherwise keeps it as custom text.
+    /// Links a name to its official catalog entry if there is one, otherwise keeps it as custom text.
     package func source(named name: String) -> TraitSource {
         entry(named: name).map { .catalog($0.id) } ?? .custom(name)
     }

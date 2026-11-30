@@ -34,7 +34,8 @@ Both apps are one player character's sheet, laid out like the game's official sh
 **Requiem** adds clans, bloodlines and covenants, Disciplines, Devotions, blood sorcery, Coils and Scales, Blood
 Potency and Vitae, Humanity and Touchstones, and Banes. Its books are *Vampire: The Requiem Second Edition*,
 *Secrets of the Covenants*, *A Thousand Years of Night*, *Night Horrors: Spilled Blood*, *Dark Eras*, *Dark Eras
-Companion*, *Dark Eras 2*, and the Merits and Conditions of *Chronicles of Darkness* and *Hurt Locker*.
+Companion*, *Dark Eras 2*, and the Merits and Conditions of *Chronicles of Darkness* and *Hurt Locker*. None More
+Dark Publishing's unofficial *Bloodlines: The Resurrected* is behind a switch on each character, off by default.
 
 **Forsaken** adds auspices, tribes and lodges, the five forms with their own traits, Renown, Gifts and Facets, rites,
 fetishes, the pack totem, Primal Urge and Essence, Harmony and Kuruth triggers. It covers the Forsaken, Ghost Wolves
@@ -99,9 +100,10 @@ to Kotlin and back through each app's real store. Add `--strict` to require that
 Characters are JSON. Moving one between devices is a manual export and import; nothing synchronises. Each app
 refuses a file from the other game, and a file from a newer version it can't read in full.
 
-**Requiem** files are `.vtrcharacter`. Both platforms read schemas 1–12 and write the lowest of 10, 11 or 12 that the
-character needs: 11 with Conditions or their history, 12 with an elder clan bane in effect. That lets an older app
-open any character it can show completely. `shared/fixtures/contracts.json` is the contract: it lists the
+**Requiem** files are `.vtrcharacter`. Each app writes the lowest schema from 10 that the character needs: 11 with
+Conditions or their history, 12 with an elder clan bane in effect, 13 with unofficial content switched on. That lets
+an older app open any character it can show completely. iOS reads schemas 1–13; Android reads 1–12 until it ports
+the switch. `shared/fixtures/contracts.json` is the contract: it lists the
 capabilities each platform supports, the example characters in `shared/fixtures/characters/` and the scripted
 sequences of play whose results both platforms must match. `shared/catalog-contract.json` does the same for catalog
 fields and rule values. See [Maintaining iOS-first compatibility](docs/ci-contract-policy.md) and the

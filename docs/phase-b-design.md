@@ -298,6 +298,32 @@ As with Merit prerequisites, broken rules show as warnings rather than being blo
 
 Scales show 1 or 2 Experiences depending on their prerequisite Coil. Name matching treats curly and straight apostrophes alike.
 
+## Unofficial books, bloodline gifts and Necromancy (2026-11-30)
+
+Added with Bloodlines: The Resurrected, the first third-party book. `docs/design-decisions.md` has the decisions.
+
+- **`book.official`** (`false` for an unofficial book; left out otherwise). Unofficial books load after every official
+  one, show in pickers only while the character's Unofficial Content switch is on, and are never matched by a typed
+  name: `CatalogIndex` leaves their entries out of its name lookup. The file is named `unofficial-<book id>.json`.
+- **Variants.** A book's own version of an entry from another book has the original's id with the book's name after
+  it, e.g. `crochan-bloodlines-the-resurrected`, and the same display name; where one book has two versions, the
+  second says what it is, e.g. `bron-dark-eras-2-revised`, "Bron (Dark Eras 2, revised)".
+- **`bloodlines.[].gift`** (`name`, `summary`, `page`): what members gain on joining besides their Disciplines. Shown
+  in the bloodline's details and named in the picker.
+- **`bloodlines.[].countsAs`**: the bloodline this is another book's version of. Its members meet `bloodline`
+  prerequisites that name the original, and may learn Disciplines whose `bloodline` is the original. Entries that
+  only one bloodline may learn always name the original, so both versions qualify.
+- **`bloodlines.[].clanDisciplinesExcept`**: when present, members keep their own clan's Disciplines as in-clan beside
+  the ones in `disciplines`, all but those listed. The Septemi list the five that belong to one clan each.
+- **`mysteries.[].bloodline`**: a Mystery a bloodline keeps to itself, e.g. Tezcatl. Its members see the Coils section
+  without the Ordo Dracul, and the Ordo Dracul Status limits don't apply to its Coil; anyone else gets a warning.
+- **`ritualRules.covenant` and `covenantStatusMinimum` may be left out**, for a Ritual Discipline no covenant keeps to
+  itself. Necromancy is the first: it is learned from a teacher, so there is no warning about Status.
+- **`ritualRules.humanity`: `breakingPointAtSeven`**. Casting is a breaking point at Humanity 7 or higher.
+- **`rituals.[].focus` and `sacrifice`**: a necromantic rite's material focus, which is kept, and its sacrifice, which
+  is lost. A rite with a focus costs 2 Vitae to cast, one with only a sacrifice 1.
+- **`prerequisites` of kind `other`** are now used by Devotions too, e.g. for a Devotion that needs another first.
+
 ## Experiences (X1)
 
 - **XP Mode** (`xpMode`, per character, off by default).

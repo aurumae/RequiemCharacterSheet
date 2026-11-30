@@ -61,7 +61,8 @@ struct ForsakenCharacterInfoView: View {
             tribeRow
             lodgeRow
             if Catalog.bundled.books.hasUnofficial {
-                UnofficialContentRow(isOn: $character.showsUnofficialContent)
+                UnofficialContentRow(isOn: $character.showsUnofficialContent,
+                                     detail: "Fan-made and preview material, e.g. from the publisher's blog.")
             }
         }
     }

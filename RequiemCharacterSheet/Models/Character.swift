@@ -31,11 +31,14 @@ final class Character: Codable {
     ///   as 11; others are still saved as 10, so apps that can't read Conditions can still open them.
     /// - 12: adds `elderBaneActive`, saved only when true. Only characters whose elder clan bane is in effect are
     ///   saved as 12.
-    static let currentSchemaVersion = 12
+    /// - 13: adds `showsUnofficialContent`, saved only when true. Only characters who have chosen to see unofficial
+    ///   content are saved as 13.
+    static let currentSchemaVersion = 13
 
-    /// The version this character needs: 12 with an elder clan bane in effect, 11 with Conditions, so that older
-    /// apps refuse such a file instead of opening it and dropping what they can't read.
+    /// The version this character needs: 13 with unofficial content shown, 12 with an elder clan bane in effect, 11
+    /// with Conditions, so that older apps refuse such a file instead of opening it and dropping what they can't read.
     var savedSchemaVersion: Int {
+        if showsUnofficialContent { return 13 }
         if elderBaneActive { return 12 }
         return !conditions.isEmpty || changeLog.contains { $0.trait.kind == .condition } ? 11 : 10
     }
@@ -158,6 +161,8 @@ final class Character: Codable {
     var creation: CreationState?
     /// Active Conditions, in the order they were added.
     var conditions: [CharacterCondition]
+    /// Whether pickers offer unofficial content, such as third-party books, as well as the official ones.
+    var showsUnofficialContent: Bool
 
     enum CodingKeys: CodingKey {
         case schemaVersion, id, createdAt, modifiedAt,
@@ -165,7 +170,7 @@ final class Character: Codable {
              name, player, chronicle, mask, dirge, concept, clan, bloodline, covenant,
              currentVitae, humanity, clanBaneActive, elderBaneActive, touchstones, disciplines, merits,
              rituals, devotions, mystery, coils, scales, aspirations, banes, size, armor, beats, experiences,
-             xpMode, changeLog, paidDots, creation, conditions
+             xpMode, changeLog, paidDots, creation, conditions, showsUnofficialContent
         // Read from saves before version 3 only
         case healthBoxes, willpowerBoxes
     }
@@ -229,6 +234,10 @@ final class Character: Codable {
         // Not written without Conditions, so such files are unchanged from version 10
         if !conditions.isEmpty {
             try container.encode(conditions, forKey: .conditions)
+        }
+        // Only written when true, so files without it stay readable by apps that only know schemas up to 12
+        if showsUnofficialContent {
+            try container.encode(true, forKey: .showsUnofficialContent)
         }
     }
 
@@ -310,6 +319,8 @@ final class Character: Codable {
         let savedConditions: [CharacterCondition] = try container.decode(.conditions, default: [])
         savedConditions.forEach { $0.relink(in: Catalog.bundled.conditions) }
         conditions = savedConditions
+        // Absent means off: it's only saved when true
+        showsUnofficialContent = try container.decode(.showsUnofficialContent, default: false)
 
         // Bring loaded values within the limits set by Blood Potency
         clampBaseRatings()
@@ -372,6 +383,7 @@ final class Character: Codable {
         paidDots = [:]
         creation = nil
         conditions = []
+        showsUnofficialContent = false
     }
 
     // MARK: - Defaults

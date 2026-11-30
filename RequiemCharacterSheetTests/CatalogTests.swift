@@ -18,20 +18,22 @@ struct CatalogTests {
     // MARK: - Bundled data
 
     @Test func bundledCatalogsLoad() {
-        #expect(Set(catalog.books.map(\.id)) == ["vtr2e-core", "cofd-core", "thousand-years-of-night", "dark-eras-companion", "dark-eras", "dark-eras-2", "secrets-of-the-covenants", "spilled-blood", "hurt-locker"])
-        #expect(catalog.disciplines.all.count == 20)
-        #expect(catalog.bloodlines.all.count == 12)
+        #expect(Set(catalog.books.map(\.id)) == ["vtr2e-core", "cofd-core", "thousand-years-of-night", "dark-eras-companion", "dark-eras", "dark-eras-2", "secrets-of-the-covenants", "spilled-blood", "hurt-locker",
+                                                  "nmd-bloodlines-the-resurrected"])
+        // The counts with Bloodlines: The Resurrected, an unofficial book, follow each "+"
+        #expect(catalog.disciplines.all.count == 20 + 5)
+        #expect(catalog.bloodlines.all.count == 12 + 53)
         // 85 from Vampire: The Requiem, 72 from Chronicles of Darkness that Requiem doesn't reprint,
         // 60 from Secrets of the Covenants, 19 from A Thousand Years of Night, 2 from Dark Eras, 7 from Dark Eras 2,
         // 5 from Spilled Blood and 139 from Hurt Locker
-        #expect(catalog.merits.all.count == 389)
+        #expect(catalog.merits.all.count == 389 + 25)
         #expect(catalog.banes.all.count == 14)
         #expect(catalog.clans.all.count == 15)
-        #expect(catalog.covenants.all.count == 16)
-        #expect(catalog.rituals.all.count == 85)
-        #expect(catalog.devotions.all.count == 59)
-        #expect(catalog.mysteries.all.count == 6)
-        #expect(catalog.scales.all.count == 20)
+        #expect(catalog.covenants.all.count == 16 + 1)
+        #expect(catalog.rituals.all.count == 85 + 63)
+        #expect(catalog.devotions.all.count == 59 + 28)
+        #expect(catalog.mysteries.all.count == 6 + 1)
+        #expect(catalog.scales.all.count == 20 + 5)
         #expect(catalog.elderBanes.all.count == 5)
     }
 
@@ -106,8 +108,9 @@ struct CatalogTests {
         #expect(suit.dieBonus == 5 && suit.durability == 1 && suit.size == 5 && suit.structure == 6 && suit.availability == 2)
         #expect(catalog.equipment.entry("spyware")?.durability == nil)
 
-        #expect(catalog.tilts.all.map(\.name) == ["Anticipated Blow", "Bleeding", "Burning", "Pierced Armor", "Pinned"])
-        #expect(catalog.tilts.all.allSatisfy { $0.kind == .personal && !$0.cause.isEmpty && !$0.ending.isEmpty })
+        let tilts = catalog.tilts.all.filter { $0.source.book == "hurt-locker" }
+        #expect(tilts.map(\.name) == ["Anticipated Blow", "Bleeding", "Burning", "Pierced Armor", "Pinned"])
+        #expect(tilts.allSatisfy { $0.kind == .personal && !$0.cause.isEmpty && !$0.ending.isEmpty })
 
         let books = Set(catalog.books.map(\.id))
         let sources = catalog.weapons.all.map(\.source) + catalog.weaponTags.all.map(\.source) + catalog.armor.all.map(\.source)
@@ -282,7 +285,8 @@ struct CatalogTests {
     }
 
     @Test func gallowsPostTakesCarthianMeritsWithItsOwnStatus() throws {
-        let laws = catalog.merits.all.filter { $0.group == "carthian-law" }.map(\.id)
+        // Not counting Bloodlines: The Resurrected's version of Denouncement, which that book makes a Law
+        let laws = catalog.merits.all.filter { $0.group == "carthian-law" && catalog.book($0.source.book)?.official == true }.map(\.id)
         #expect(laws.count == 12)
         #expect(laws.contains("stare-decisis") && laws.contains("lex-terrae"))
 
@@ -565,5 +569,202 @@ struct CatalogTests {
         #expect(character.disciplines.first?.name == "some-future-discipline")
         let reloaded = try JSONDecoder().decode(Character.self, from: JSONEncoder().encode(character))
         #expect(reloaded.disciplines.first?.source == .catalog("some-future-discipline"))
+    }
+
+    // MARK: - Unofficial content (Bloodlines: The Resurrected)
+
+    private let resurrected = "nmd-bloodlines-the-resurrected"
+
+    @Test func unofficialBooksLoadLastAndStayOutOfPickersUntilAsked() throws {
+        let book = try #require(catalog.books.last)
+        #expect(book.id == resurrected && !book.official && book.name == "Bloodlines: The Resurrected")
+        #expect(catalog.books.dropLast().allSatisfy { $0.official })
+        #expect(catalog.books.hasUnofficial)
+
+        let groups = [CatalogPickerGroup("", catalog.bloodlines.all)]
+        #expect(!CatalogBookSection.sections(groups).contains { $0.book.id == resurrected })
+        #expect(CatalogBookSection.sections(groups, includingUnofficial: true).last?.book.id == resurrected)
+        // Covenant Status isn't offered for an unofficial covenant either, unless it's the character's own
+        let status = try #require(catalog.merits.entry("covenant-status"))
+        let character = Character()
+        #expect(character.qualifierOptions(for: status)?.contains("Harbingers") == false)
+        character.covenantSource = .catalog("harbingers")
+        #expect(character.qualifierOptions(for: status)?.contains("Harbingers") == true)
+        character.covenantSource = .custom("")
+        character.showsUnofficialContent = true
+        #expect(character.qualifierOptions(for: status)?.contains("Harbingers") == true)
+        // A book with pages is cited by them, not by a web address
+        #expect(catalog.bloodlines.entry("alucinor")?.source.citation() == "Bloodlines: The Resurrected, p. 7")
+    }
+
+    @Test func aTypedNameNeverPicksUpAnUnofficialEntry() throws {
+        // Found by id, which is what choosing from a list saves
+        #expect(catalog.bloodlines.entry("sangiovanni")?.name == "Sangiovanni")
+        #expect(catalog.bloodlines.entry(named: "Sangiovanni") == nil)
+        // A name both kinds of book use is the official one's
+        #expect(catalog.bloodlines.entry(named: "Bron")?.id == "bron")
+        #expect(catalog.bloodlines.entry(named: "Morbus")?.source.book == "dark-eras-companion")
+
+        let character = Character()
+        character.bloodline = "Sangiovanni"
+        #expect(character.bloodlineSource == .custom("Sangiovanni") && character.bloodlineEntry == nil)
+        #expect(Discipline(name: "Necromancy", rating: 1).source == .custom("Necromancy"))
+        #expect(Merit(name: "Cauchemar's Kiss", rating: 1).source == .custom("Cauchemar's Kiss"))
+
+        // Nor is one picked up when an older save is opened
+        let saved = try JSONDecoder().decode(Character.self, from: Data("""
+        {"bloodline": {"custom": "Toreador"}, "covenant": {"custom": "Harbingers"},
+         "merits": [{"source": {"custom": "Family Crypt"}, "rating": 2}]}
+        """.utf8))
+        #expect(saved.bloodlineSource == .custom("Toreador"))
+        #expect(saved.covenantSource == .custom("Harbingers"))
+        #expect(saved.merits.first?.source == .custom("Family Crypt"))
+    }
+
+    @Test func unofficialContentIsSavedOnlyWhenOnAndNeedsVersion13() throws {
+        let character = Character()
+        func saved() throws -> [String: Any] {
+            try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(character)) as? [String: Any])
+        }
+        #expect(!character.showsUnofficialContent)
+        #expect(try saved()["showsUnofficialContent"] == nil)
+        #expect(try saved()["schemaVersion"] as? Int == 10)
+
+        character.showsUnofficialContent = true
+        character.bloodlineSource = .catalog("apollinaire")
+        #expect(try saved()["showsUnofficialContent"] as? Bool == true)
+        #expect(try saved()["schemaVersion"] as? Int == 13)
+        let reloaded = try JSONDecoder().decode(Character.self, from: JSONEncoder().encode(character))
+        #expect(reloaded.showsUnofficialContent && reloaded.bloodline == "Apollinaire")
+
+        // Switching it off hides the books again but takes nothing off the sheet
+        character.showsUnofficialContent = false
+        #expect(try saved()["showsUnofficialContent"] == nil)
+        #expect(try saved()["schemaVersion"] as? Int == 10)
+        #expect(character.bloodlineEntry?.id == "apollinaire")
+    }
+
+    @Test func theResurrectedsBloodlinesHaveTheirGifts() throws {
+        let bloodlines = catalog.bloodlines.all.filter { $0.source.book == resurrected }
+        // 12 written up in full, the Zelani's optional variant, 28 in brief, and its versions of 12 from other books
+        #expect(bloodlines.count == 12 + 1 + 28 + 12)
+        // Every one the book writes up itself has a gift; so do the others where its errata name one
+        #expect(bloodlines.filter { $0.countsAs == nil || $0.source.page ?? 0 < 82 }.allSatisfy { $0.gift != nil })
+        #expect(bloodlines.filter { $0.gift != nil }.count == 41 + 5)
+
+        let annunaku = try #require(catalog.bloodlines.entry("annunaku"))
+        #expect(annunaku.gift?.name == "Home Sweet Home" && annunaku.gift?.page == 14)
+        #expect(annunaku.parentClans == ["gangrel"] && annunaku.favoredAttributes == [.resolve, .stamina])
+        #expect(annunaku.disciplines == ["animalism", "auspex", "protean", "resilience"])
+        #expect(annunaku.bane.name == "The Feudal Curse")
+        #expect(catalog.bloodlines.entry("ankou-bloodlines-the-resurrected")?.gift?.name == "Fear the Reaper")
+        // Every reference from the book's entries resolves
+        for bloodline in bloodlines {
+            #expect(bloodline.disciplines.allSatisfy { catalog.disciplines.entry($0) != nil }, "\(bloodline.name)")
+            #expect(bloodline.parentClans.allSatisfy { catalog.clans.entry($0) != nil }, "\(bloodline.name)")
+            #expect(bloodline.countsAs.map { catalog.bloodlines.entry($0) != nil } ?? true, "\(bloodline.name)")
+        }
+    }
+
+    @Test func anotherBooksVersionOfABloodlineCountsAsTheOriginal() throws {
+        let character = Character()
+        character.clanSource = .catalog("daeva")
+        character.bloodlineSource = .catalog("liderc-bloodlines-the-resurrected")
+        #expect(character.isOfBloodline("liderc") && !character.isOfBloodline("nosoi"))
+        // The Lidérc's own Devotion from Spilled Blood, and this book's version of another
+        let giveAndTake = try #require(catalog.devotions.entry("the-give-and-take"))
+        #expect(character.prerequisiteChecks(for: giveAndTake).first { $0.description.hasPrefix("Bloodline") }?.isMet == true)
+        let revised = try #require(catalog.devotions.entry("the-one-that-got-away-bloodlines-the-resurrected"))
+        #expect(revised.prerequisites.contains { $0.kind == .discipline && $0.id == "majesty" && $0.minimum == 2 })
+        character.bloodlineSource = .catalog("liderc")
+        #expect(character.prerequisiteChecks(for: revised).first { $0.description.hasPrefix("Bloodline") }?.isMet == true)
+
+        // The rewritten Crochan belongs to every Bron, and to no one else
+        let crochan = try #require(catalog.disciplines.entry("crochan-bloodlines-the-resurrected"))
+        #expect(crochan.kind == .scaling && crochan.name == "Crochan")
+        #expect(character.reasonCantLearn(crochan) == "Only the Bron bloodline can learn Crochan")
+        for bron in ["bron", "bron-bloodlines-the-resurrected", "bron-dark-eras-2-revised"] {
+            character.bloodlineSource = .catalog(bron)
+            #expect(character.reasonCantLearn(crochan) == nil, "\(bron)")
+        }
+        #expect(catalog.bloodlines.entry("bron-dark-eras-2-revised")?.name == "Bron (Dark Eras 2, revised)")
+    }
+
+    @Test func theSeptemiKeepTheirClansSharedDisciplines() throws {
+        let septemi = try #require(catalog.bloodlines.entry("septemi"))
+        #expect(septemi.parentClans.isEmpty && septemi.disciplines == ["abjurism", "majesty"])
+        let character = Character()
+        character.bloodlineSource = .catalog("septemi")
+        let expected: [CatalogEntryID: Set<CatalogEntryID>] = [
+            "daeva": ["abjurism", "majesty", "celerity", "vigor"],
+            "mekhet": ["abjurism", "majesty", "celerity", "obfuscate"],
+            "gangrel": ["abjurism", "majesty", "animalism", "resilience"],
+            "nosferatu": ["abjurism", "majesty", "obfuscate", "vigor"],
+            "ventrue": ["abjurism", "majesty", "animalism", "resilience"],
+        ]
+        for (clan, disciplines) in expected {
+            character.clanSource = .catalog(clan)
+            #expect(character.inClanDisciplines == disciplines, "\(clan)")
+        }
+        // In-clan dots cost 3 Experiences, the clan's lost Discipline 4
+        character.clanSource = .catalog("mekhet")
+        character.disciplines = [Discipline(name: "Obfuscate", rating: 0), Discipline(name: "Auspex", rating: 0)]
+        #expect(character.experienceCost(of: TraitKey(.discipline, character.disciplines[0].id.uuidString), level: 1) == 3)
+        #expect(character.experienceCost(of: TraitKey(.discipline, character.disciplines[1].id.uuidString), level: 1) == 4)
+        // Other bloodlines' Disciplines replace the clan's, as before
+        character.bloodlineSource = .catalog("alucinor")
+        #expect(character.inClanDisciplines == ["auspex", "celerity", "nightmare", "obfuscate"])
+    }
+
+    @Test func tezcatlIsTheNahuallisOwnMystery() throws {
+        let tezcatl = try #require(catalog.mysteries.entry("tezcatl"))
+        #expect(tezcatl.bloodline == "nahualli" && tezcatl.tiers.map(\.dots) == [1, 2, 3, 4, 5])
+        #expect(catalog.scales.all.filter { $0.mystery == "tezcatl" }.count == 5)
+
+        let character = Character()
+        #expect(!character.showsCoils)
+        character.bloodlineSource = .catalog("nahualli")
+        // Offered to a Nahualli outside the Ordo Dracul, and learned as their Mystery
+        #expect(character.showsCoils)
+        character.chooseMystery(.catalog("tezcatl"))
+        let coil = try #require(character.coils.first)
+        coil.rating = 2
+        #expect(character.isMysteryCoil(coil) && character.warning(for: coil) == nil)
+        #expect(character.experienceCost(of: TraitKey(.coil, coil.id.uuidString), level: 3) == 3)
+
+        character.bloodlineSource = .custom("")
+        #expect(character.warning(for: coil) == "Only the Nahualli bloodline can learn this")
+    }
+
+    @Test func necromancyIsLearnedWithoutACovenant() throws {
+        let necromancy = try #require(catalog.disciplines.entry("necromancy"))
+        let rules = try #require(necromancy.ritualRules)
+        #expect(necromancy.kind == .ritual && rules.covenant == nil)
+        #expect(rules.humanity == .breakingPointAtSeven)
+        #expect(rules.castingPool.attribute == .resolve && rules.castingPool.skill == SkillID(rawValue: "occult"))
+
+        let character = Character()
+        character.disciplines = [Discipline(id: UUID(), source: .catalog("necromancy"), rating: 2)]
+        #expect(character.ritualLearningWarning(for: necromancy) == nil)
+        #expect(Character.ritualRequirementText(for: necromancy).isEmpty)
+        #expect(character.humanityCap == nil)
+        // Crúac still needs its covenant
+        let cruac = try #require(catalog.disciplines.entry("cruac"))
+        #expect(character.ritualLearningWarning(for: cruac) != nil)
+
+        let rites = catalog.rituals.all.filter { $0.discipline == "necromancy" }
+        #expect(rites.allSatisfy { $0.sacrament == nil })
+        let darkenedSoul = try #require(catalog.rituals.entry("darkened-soul"))
+        #expect(darkenedSoul.dots == 1 && darkenedSoul.targetSuccesses == 8 && darkenedSoul.sacrifice == "A candle")
+        #expect(darkenedSoul.focus == nil && darkenedSoul.source.page == 62)
+        let soulJar = try #require(catalog.rituals.entry("soul-jar"))
+        #expect(soulJar.dots == 2 && soulJar.focus != nil && soulJar.sacrifice == nil)
+        // An Advanced version is a rite of its own at the higher dots
+        #expect(catalog.rituals.entry("soul-jar-advanced")?.dots == 3)
+        #expect(rites.filter { $0.name.contains("(Advanced") }.count == 13)
+        #expect(character.warnings(for: Ritual(source: .catalog("soul-jar-advanced"))) == ["Requires Necromancy 3"])
+
+        #expect(catalog.covenants.entry("harbingers")?.source.page == 70)
+        #expect(catalog.tilts.entry("poor-light")?.kind == .environmental)
     }
 }

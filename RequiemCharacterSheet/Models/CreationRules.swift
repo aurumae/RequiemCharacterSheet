@@ -264,7 +264,9 @@ extension Character {
             disciplineDots += dots
             outOfClan += dots
             if !isMysteryCoil(coil) { report.problems.insert(.coilOutsideMystery) }
-            if ordoDraculStatus < 1 { report.problems.insert(.coilWithoutStatus) }
+            // A bloodline's own Mystery needs the bloodline, not the Order
+            let ownBloodlines = bloodlineKeeping(coil).map(isOfBloodline) == true
+            if ordoDraculStatus < 1, !ownBloodlines { report.problems.insert(.coilWithoutStatus) }
         }
         report.disciplines = CreationBudget(used: disciplineDots, allowed: CreationRules.disciplineDots)
         if disciplineDots > CreationRules.disciplineDots { report.problems.insert(.tooManyDisciplineDots) }

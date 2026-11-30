@@ -55,6 +55,11 @@ folder and inside the contract. Forsaken reads them too: a new one goes in `Cata
 (`ForsakenCatalog.swift`) and in both targets' resources in the Xcode project. `docs/shared-catalog-format.md` has
 the format, and the kinds every game reads from them.
 
+An unofficial book (`"official": false` in its `book`) is hidden until a character switches Unofficial Content on,
+and its entries are never matched by a typed name. Start its file name with `unofficial-`, so that it sorts after
+every official book by file name as well: Android still orders books that way. When it rewrites something from another
+book, add its version under a new id and leave the original alone (`docs/design-decisions.md`).
+
 `swift test` builds both apps' `Models/`, Requiem's `Persistence/`, `Chronicles/Core/` and the unit tests on macOS, so
 keep UIKit and SwiftUI out of those. Forsaken tests that need the app's views or artwork go in
 `ForsakenCharacterSheetTests/SheetSectionTests.swift`, which the package leaves out and only Xcode runs. Run

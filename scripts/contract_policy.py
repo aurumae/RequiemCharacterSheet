@@ -177,7 +177,8 @@ def validate_catalogs(root, manifest, contract):
                 reference("clans" if "meritAccess" in e else "covenants", rule["inPlaceOf"], id)
                 for merit in rule.get("merits", []): reference("merits", merit, id)
             for coil in e.get("prerequisiteCoils", []): reference("mysteries", coil["mystery"], id)
-            if "ritualRules" in e: reference("covenants", e["ritualRules"]["covenant"], id)
+            # A Ritual Discipline no covenant keeps to itself names none, e.g. Necromancy
+            if "covenant" in e.get("ritualRules", {}): reference("covenants", e["ritualRules"]["covenant"], id)
     return {"books": list(books), **{k: list(entries.get(k, {})) for k in kinds}}
 
 

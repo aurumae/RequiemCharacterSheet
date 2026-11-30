@@ -195,7 +195,7 @@ struct ClanBaneTests {
 
         character.humanity = 3
         #expect(try saved()["elderBaneActive"] as? Bool == true)
-        #expect(try saved()["schemaVersion"] as? Int == Character.currentSchemaVersion)
+        #expect(try saved()["schemaVersion"] as? Int == 12)
 
         let reloaded = try JSONDecoder().decode(Character.self, from: JSONEncoder().encode(character))
         #expect(reloaded.elderBaneActive)

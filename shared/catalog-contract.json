@@ -41,10 +41,17 @@
     "bloodlines.[].bane.name": {"types": ["string"], "capability": "catalog.base"},
     "bloodlines.[].bane.page": {"types": ["number"], "capability": "catalog.base"},
     "bloodlines.[].bane.summary": {"types": ["string"], "capability": "catalog.base"},
+    "bloodlines.[].clanDisciplinesExcept": {"types": ["array"], "capability": "rules.bloodline-lineage"},
+    "bloodlines.[].clanDisciplinesExcept.[]": {"types": ["string"], "capability": "rules.bloodline-lineage"},
+    "bloodlines.[].countsAs": {"types": ["string"], "capability": "rules.bloodline-lineage"},
     "bloodlines.[].disciplines": {"types": ["array"], "capability": "catalog.base"},
     "bloodlines.[].disciplines.[]": {"types": ["string"], "capability": "catalog.base"},
     "bloodlines.[].favoredAttributes": {"types": ["array"], "capability": "catalog.base"},
     "bloodlines.[].favoredAttributes.[]": {"types": ["string"], "capability": "rules.bloodline-creation"},
+    "bloodlines.[].gift": {"types": ["object"], "capability": "catalog.bloodline-gifts"},
+    "bloodlines.[].gift.name": {"types": ["string"], "capability": "catalog.bloodline-gifts"},
+    "bloodlines.[].gift.page": {"types": ["number"], "capability": "catalog.bloodline-gifts"},
+    "bloodlines.[].gift.summary": {"types": ["string"], "capability": "catalog.bloodline-gifts"},
     "bloodlines.[].id": {"types": ["string"], "capability": "catalog.base"},
     "bloodlines.[].meritAccess": {"types": ["array"], "capability": "rules.merit-access"},
     "bloodlines.[].meritAccess.[]": {"types": ["object"], "capability": "rules.merit-access"},
@@ -63,6 +70,7 @@
     "book": {"types": ["object"], "capability": "catalog.base"},
     "book.id": {"types": ["string"], "capability": "catalog.base"},
     "book.name": {"types": ["string"], "capability": "catalog.base"},
+    "book.official": {"types": ["boolean"], "capability": "catalog.unofficial-books"},
     "clans": {"types": ["array"], "capability": "catalog.base"},
     "clans.[]": {"types": ["object"], "capability": "catalog.base"},
     "clans.[].bane": {"types": ["object"], "capability": "catalog.base"},
@@ -152,6 +160,7 @@
     "devotions.[].prerequisites.[].id": {"types": ["string"], "capability": "catalog.base"},
     "devotions.[].prerequisites.[].kind": {"types": ["string"], "capability": "catalog.base"},
     "devotions.[].prerequisites.[].minimum": {"types": ["number"], "capability": "catalog.base"},
+    "devotions.[].prerequisites.[].text": {"types": ["string"], "capability": "catalog.base"},
     "devotions.[].prerequisitesAnyOf": {"types": ["array"], "capability": "catalog.base"},
     "devotions.[].prerequisitesAnyOf.[]": {"types": ["array"], "capability": "catalog.base"},
     "devotions.[].prerequisitesAnyOf.[].[]": {"types": ["object"], "capability": "catalog.base"},
@@ -267,6 +276,7 @@
     "merits.[].prerequisitesAnyOf.[].[].id": {"types": ["string"], "capability": "catalog.base"},
     "merits.[].prerequisitesAnyOf.[].[].kind": {"types": ["string"], "capability": "catalog.base"},
     "merits.[].prerequisitesAnyOf.[].[].minimum": {"types": ["number"], "capability": "catalog.base"},
+    "merits.[].prerequisitesAnyOf.[].[].text": {"types": ["string"], "capability": "catalog.base"},
     "merits.[].qualifier": {"types": ["object"], "capability": "catalog.base"},
     "merits.[].qualifier.fromCovenants": {"types": ["boolean"], "capability": "rules.status-aliases"},
     "merits.[].qualifier.fromSpecialties": {"types": ["boolean"], "capability": "rules.specialties"},
@@ -290,6 +300,7 @@
     "merits.[].unavailableToKindred": {"types": ["boolean"], "capability": "catalog.base"},
     "mysteries": {"types": ["array"], "capability": "catalog.base"},
     "mysteries.[]": {"types": ["object"], "capability": "catalog.base"},
+    "mysteries.[].bloodline": {"types": ["string"], "capability": "rules.bloodline-lineage"},
     "mysteries.[].coil": {"types": ["object"], "capability": "catalog.base"},
     "mysteries.[].coil.name": {"types": ["string"], "capability": "catalog.base"},
     "mysteries.[].coil.summary": {"types": ["string"], "capability": "catalog.base"},
@@ -313,10 +324,12 @@
     "rituals.[].contestedBy": {"types": ["string"], "capability": "catalog.base"},
     "rituals.[].discipline": {"types": ["string"], "capability": "catalog.base"},
     "rituals.[].dots": {"types": ["number"], "capability": "catalog.base"},
+    "rituals.[].focus": {"types": ["string"], "capability": "rules.necromancy"},
     "rituals.[].id": {"types": ["string"], "capability": "catalog.base"},
     "rituals.[].name": {"types": ["string"], "capability": "catalog.base"},
     "rituals.[].resistedBy": {"types": ["string"], "capability": "catalog.base"},
     "rituals.[].sacrament": {"types": ["string"], "capability": "catalog.base"},
+    "rituals.[].sacrifice": {"types": ["string"], "capability": "rules.necromancy"},
     "rituals.[].source": {"types": ["object"], "capability": "catalog.base"},
     "rituals.[].source.book": {"types": ["string"], "capability": "catalog.base"},
     "rituals.[].source.page": {"types": ["number"], "capability": "catalog.base"},
@@ -398,7 +411,8 @@
   "devotions.[].prerequisites.[].kind": {
     "discipline": "catalog.base",
     "bloodline": "catalog.base",
-    "merit": "catalog.base"
+    "merit": "catalog.base",
+    "other": "catalog.base"
   },
   "devotions.[].prerequisitesAnyOf.[].[].kind": {
     "discipline": "catalog.base"
@@ -418,7 +432,8 @@
     "none": "rules.ritual-teachers",
     "breakingPointAtSixMinusDots": "rules.ritual-teachers",
     "capAtTenMinusDots": "rules.ritual-teachers",
-    "atLeastRitualDots": "rules.ritual-teachers"
+    "atLeastRitualDots": "rules.ritual-teachers",
+    "breakingPointAtSeven": "rules.necromancy"
   },
   "merits.[].effects.[].type": {
     "initiative": "catalog.base",
@@ -444,7 +459,10 @@
     "attribute": "catalog.base",
     "skill": "catalog.base",
     "merit": "catalog.base",
-    "discipline": "catalog.base"
+    "discipline": "catalog.base",
+    "bloodline": "catalog.base",
+    "covenant": "catalog.base",
+    "other": "catalog.base"
   }
 }
 }

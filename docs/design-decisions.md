@@ -110,8 +110,8 @@ on that sheet leaves unofficial books out; while it's on, they appear after the 
 "(Unofficial)". Official books are always shown and still can't be switched off. Turning the switch off doesn't
 remove anything the character already took. An unofficial entry is cited by its URL if it has one.
 
-The switch appears once an app has unofficial content. Forsaken has it now; Requiem will show it when its first
-unofficial catalog is added, which needs a Requiem save-format key.
+The switch appears once an app has unofficial content. Both apps have it: Forsaken from the start, Requiem since
+Bloodlines: The Resurrected was added on 30 November 2026 (see below).
 
 ## Werewolf: Moon Gifts come with auspice Renown, and can be swapped (2026-11-16)
 
@@ -377,3 +377,43 @@ Where the book misprints a chart, the catalog follows the reading below until th
   pushes the others one column left.
 - The sword's effect is the fuller one on p. 154, "+1 Durability (katana) or +1 Initiative (long sword)".
 - "AP" in the explosives charts is the Piercing tag.
+
+## Third-party books are unofficial content, and every book's version is offered (2026-11-30)
+
+None More Dark Publishing continues Vampire: The Requiem on the Storytellers Vault; many of its writers worked on the
+official line. Its books go in the catalogs as **unofficial content**, behind the switch. Bloodlines: The Resurrected
+(Revised) is the first.
+
+- **Requiem has the Unofficial Content switch**, at the foot of the Character section as in Forsaken, off by default
+  and saved with the character. Its line of description is each game's own; Requiem's reads "Fan-made and third-party
+  books, e.g. from the Storytellers Vault."
+- **Every book's version is offered.** We don't know which books a group plays with, so when two books give
+  different versions of the same thing, both are in the lists, each under its own book, and the player picks. The
+  user's words: "we include all variants and mark which book they come from." This covers Hurt Locker's extra
+  maneuvers for a core Style, and it covers a third-party book's rewrites and errata of official material: the rewrite
+  is an entry of its own under that book, and the official entry is never changed.
+- **A book's version of a bloodline counts as the original** for everything only that bloodline may learn. Someone
+  who picks this book's Lidérc can still take Spilled Blood's Lidérc Devotions, and either book's Bron can learn
+  either book's Crochan.
+- **A typed name never picks up an unofficial entry.** Typing "Sangiovanni" as a bloodline, or opening an older
+  character with that typed in, leaves it as the player's own text. Unofficial entries are taken only by choosing
+  them from a list. Otherwise an update that adds a book would silently give existing characters its rules.
+- **A book with pages is cited by them**, e.g. "Bloodlines: The Resurrected, p. 17". Only a source read online is
+  cited by its address.
+
+How Bloodlines: The Resurrected is read, until the user rules otherwise:
+- **Its errata to official books are separate entries**, named as the originals: its versions of ten Spilled Blood
+  bloodlines, with the Merits, Devotions and rites it changes, and "Bron (Dark Eras 2, revised)" and "Morbus (Dark Eras
+  Companion, revised)" beside its own short write-ups of the Bron and the Morbus.
+- **An "Advanced" rite is a rite of its own** at the higher dots, as the book lets it be bought separately. Its target
+  successes are the basic rite's plus the extra the book asks for. Soul Jar has two.
+- **Tezcatl is a Mystery with Scales**, as the book says it is bought. A Nahualli sees the Coils section without being
+  in the Ordo Dracul.
+- **The Septemi's "two common clan Disciplines"** are the two their clan shares with other clans: its three less
+  Auspex, Dominate, Majesty, Nightmare or Protean.
+- **Necromancy needs no covenant.** The sheet counts a rite with each dot as free, as for Crúac, though the book gives
+  the free rite only to those with Status in a bloodline or faction that practises it, or a Mentor.
+- **Left out:** the "General Specialists" Jharana without the God-Machine (the book doesn't say what replaces Dead
+  Signal in its dice pools), the Parliamentarians as a concordat (needs another book), the Rossellini ghoul family,
+  and the choices the sheet can't hold: the Players' two chosen Disciplines and extra bane, and the Sangiovanni cadet
+  branches' Disciplines. Those are described in the entries' text.

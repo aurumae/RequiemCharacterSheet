@@ -23,9 +23,10 @@ extension Character {
             CatalogChoiceDetail(title: bloodline.name, summary: bloodline.summary, citation: bloodline.source.citation(), facts: [
                 DetailFact(label: "Parent clan", value: bloodline.parentClansText),
             ] + (bloodline.requiredCovenant.map { [DetailFact(label: "Covenant", value: Catalog.bundled.covenants.entry($0)?.name ?? $0)] } ?? []) + [
-                DetailFact(label: "Disciplines", value: disciplineNames(bloodline.disciplines)),
+                DetailFact(label: "Disciplines", value: disciplineNames(bloodline.inClanDisciplines(clan: clanEntry))),
                 DetailFact(label: "Bane", value: "\(bloodline.bane.name). \(bloodline.bane.summary)"),
-            ] + (bloodline.favoredAttributes.isEmpty ? [] : [
+            ] + (bloodline.gift.map { [DetailFact(label: "Gift", value: "\($0.name). \($0.summary)")] } ?? [])
+              + (bloodline.favoredAttributes.isEmpty ? [] : [
                 DetailFact(label: "Favoured Attributes", value: favoredAttributesDetail(bloodline.favoredAttributes)),
             ]))
         }
@@ -123,6 +124,7 @@ extension Character {
                 details: ["Parent clan: \(parents)"]
                     + (bloodline.requiredCovenant.map { ["Covenant: \(Catalog.bundled.covenants.entry($0)?.name ?? $0)"] } ?? [])
                     + ["Disciplines: \(disciplines)", "Bane: \(bloodline.bane.name)"]
+                    + (bloodline.gift.map { ["Gift: \($0.name)"] } ?? [])
                     + (bloodline.favoredAttributes.isEmpty ? [] : ["Favoured: \(bloodline.favoredAttributes.map(\.name).joined(separator: " or "))"]),
                 warning: fits ? covenantWarning : "A bloodline of the \(parents)",
                 citation: bloodline.source.citation(),

@@ -80,7 +80,7 @@ extension Character {
             return PrerequisiteCheck(description: "\(name) Status \(minimum)", isMet: covenantStatus(id) >= minimum)
         case .bloodline:
             let name = catalog.bloodlines.entry(id)?.name ?? id
-            return PrerequisiteCheck(description: "Bloodline: \(name)", isMet: bloodlineSource == .catalog(id))
+            return PrerequisiteCheck(description: "Bloodline: \(name)", isMet: isOfBloodline(id))
         case .notCovenant:
             let name = catalog.covenants.entry(id)?.name ?? id
             return PrerequisiteCheck(description: "Not a member of the \(name)", isMet: covenantSource != .catalog(id))

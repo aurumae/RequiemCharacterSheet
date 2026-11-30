@@ -30,7 +30,7 @@ struct SorceryTests {
         #expect(theban.ritualRules?.castingCost.willpower == .fixed(1))
 
         for rules in [cruac.ritualRules, theban.ritualRules].compactMap({ $0 }) {
-            #expect(catalog.covenants.entry(rules.covenant) != nil)
+            #expect(rules.covenant.flatMap { catalog.covenants.entry($0) } != nil)
         }
     }
 
@@ -41,9 +41,11 @@ struct SorceryTests {
             #expect(ritual.targetSuccesses > 0, "\(ritual.name)")
         }
         // 10 each from Vampire: The Requiem, 14 each from Secrets of the Covenants, 3 each from A Thousand Years of Night,
-        // one Theban miracle from Dark Eras 2, and 3 Crúac rites from Spilled Blood
-        #expect(catalog.rituals.all.filter { $0.discipline == "cruac" }.count == 30)
+        // one Theban miracle from Dark Eras 2, and 3 Crúac rites from Spilled Blood. Bloodlines: The Resurrected adds
+        // the Galloi's 4 Crúac rites, its versions of 2 Penumbrae rites, and Necromancy's 57.
+        #expect(catalog.rituals.all.filter { $0.discipline == "cruac" }.count == 30 + 6)
         #expect(catalog.rituals.all.filter { $0.discipline == "theban-sorcery" }.count == 28)
+        #expect(catalog.rituals.all.filter { $0.discipline == "necromancy" }.count == 57)
     }
 
     @Test func ritualFactsMatchTheBook() throws {
@@ -73,6 +75,9 @@ struct SorceryTests {
                     #expect(prerequisite.id.flatMap { catalog.bloodlines.entry($0) } != nil, "\(devotion.name)")
                 case .merit:
                     #expect(prerequisite.id.flatMap { catalog.merits.entry($0) } != nil, "\(devotion.name)")
+                case .other:
+                    // e.g. another Devotion that has to be learned first
+                    #expect(prerequisite.text?.isEmpty == false, "\(devotion.name)")
                 default:
                     Issue.record("\(devotion.name) has a \(prerequisite.kind) prerequisite")
                 }

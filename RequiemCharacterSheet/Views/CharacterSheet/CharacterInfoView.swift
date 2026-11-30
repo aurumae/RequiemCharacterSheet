@@ -46,6 +46,10 @@ struct CharacterInfoView: View {
             ) { id in
                 character.covenantSource = id.map { .catalog($0) } ?? .custom("")
             }
+            if Catalog.bundled.books.hasUnofficial {
+                UnofficialContentRow(isOn: $character.showsUnofficialContent,
+                                     detail: "Fan-made and third-party books, e.g. from the Storytellers Vault.")
+            }
         }
     }
 

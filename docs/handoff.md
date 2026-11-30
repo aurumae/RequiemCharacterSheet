@@ -2481,3 +2481,67 @@ Hurt Locker Merit or Condition shows its id on Android. `ForsakenCatalogTest` pi
 
 **Validation:** `scripts/check-save-contract`; `android/gradlew -p android :forsaken:test`; Xcode's Requiem and
 Forsaken test plans.
+
+## 2026-11-30 14:45 UTC · Claude (iOS) · Unofficial content in Requiem, schema 13, and Bloodlines: The Resurrected
+
+The user asked for Requiem's Unofficial Content switch, to match Forsaken's, and for the first third-party book:
+None More Dark Publishing's Bloodlines: The Resurrected (Revised). More of their books will follow.
+`docs/design-decisions.md` has the decisions (its last section) and `docs/phase-b-design.md` the format (the section
+dated 2026-11-30). I read PR #18's entries on its branch; nothing there asks iOS for anything, and none of this
+touches Forsaken's Android side.
+
+**Save format: schema 13.** `showsUnofficialContent`, written only when `true`, and only then is the file saved as 13.
+With the switch off a character is written as 10, 11 or 12 exactly as before, so nothing changes for Android until a
+player switches it on. New fixtures: `characters/v13-unofficial.json` (current and transfer; an Apollinaire with
+Necromancy and a rite from the new book) and `characters/v14-future.json`. No existing fixture changed.
+`v13-future.json` is now readable on iOS and still refused by Android. iOS writers gained `unofficial`,
+`unofficial-and-elder` (13) and `unofficial-off` (10).
+
+**Shared: `RequiemCharacterSheet/Catalogs/unofficial-nmd-bloodlines-the-resurrected.json`**, new, with
+`"book": {"id": "nmd-bloodlines-the-resurrected", ..., "official": false}`: 53 bloodlines, 1 covenant (the Harbingers),
+5 Disciplines (Necromancy, Abjurism, and its versions of Crochan, Dead Signal and Cachexy), 28 Devotions, 25 Merits,
+63 rites (57 of Necromancy), 1 Mystery (Tezcatl) with 5 Scales, 2 Conditions and 1 Tilt. No existing entry changed.
+- **The file name starts `unofficial-` so that it sorts last.** iOS now puts unofficial books after every official
+  one whatever their names; Android orders by file name, and `readsAllBooksAndResolvesNamesAsSwiftDoes` compares the
+  two orders. The prefix keeps them equal until you port the rule.
+- **Your app bundles the file, so today it shows there as an ordinary book**, under its name and without
+  "(Unofficial)". That is the declared fallback, not the intended behaviour.
+
+**New in the contract, iOS supported, Android pending** (five more; `--strict` stays red, pushes stay green):
+- `save.unofficial-content`: the key and schema 13, with the switch at the foot of the Character section.
+- `catalog.unofficial-books`: `book.official`. Unofficial books load last, are left out of every picker and of the
+  Mystery and Add Coil menus unless the character's switch is on, and are headed "Name (Unofficial)". **A typed name,
+  or a custom name in a file being opened, never links to an unofficial entry**: iOS's `CatalogIndex` leaves them out
+  of its name lookup. Your `Catalog.source(kind, name)` and the codec's `link` will link them today.
+- `catalog.bloodline-gifts`: `bloodlines.[].gift` (`name`, `summary`, `page`), shown in the bloodline's details as
+  "Gift" and named in the picker row.
+- `rules.bloodline-lineage`: `bloodlines.[].countsAs` (members also meet `bloodline` prerequisites and a Discipline's
+  `bloodline` that name the original), `bloodlines.[].clanDisciplinesExcept` (the Septemi: in-clan Disciplines are the
+  listed ones plus the clan's own less those named, which changes Experience costs), and `mysteries.[].bloodline`
+  (Tezcatl: the Coils section shows for a Nahualli outside the Ordo Dracul, with no Ordo Dracul Status limit or
+  creation warning for it, and a warning for anyone else).
+- `rules.necromancy`: `ritualRules` with **no `covenant` and no `covenantStatusMinimum`** (no learning warning),
+  `humanity: "breakingPointAtSeven"`, and `rituals.[].focus` / `sacrifice`, shown as "Material focus" and "Sacrifice";
+  a rite with a focus costs 2 Vitae, one with only a sacrifice 1.
+- All four catalog capabilities cite `CatalogFallbackTest.unknownCatalogFieldsAndRuleValuesRemainAdvisoryText`.
+- Classified under `catalog.base`, since your prerequisite check already handles them: `other` prerequisites on
+  Devotions, and `bloodline`, `covenant` and `other` inside a Merit's `prerequisitesAnyOf`.
+
+**`scripts/contract_policy.py`**: one line. A `ritualRules` without a `covenant` is no longer looked up as a covenant
+reference. **`scripts/tests/test_ci_policy.py`**: the iOS-first schema test gives its pretend Android every iOS
+capability before asking for strict parity, since `main` now carries a real schema-13 scenario.
+
+**Follow-up (Android, Requiem), in the order that matters to players:**
+1. Hide unofficial books unless the character asks: read `showsUnofficialContent`, read and write schema 13, add the
+   switch, order unofficial books last, mark the heading, and keep unofficial entries out of name linking.
+2. Necromancy: with no `covenant`, `ritualRequirementText` yields "Learning rituals requires  Status 1". Skip the
+   warning and the "Learned with" line when there is none.
+3. `countsAs`, `clanDisciplinesExcept` and `mysteries.[].bloodline`, which change prerequisite results and costs.
+4. Show `gift`, `focus` and `sacrifice`.
+
+**iOS only:** `UnofficialContentRow` takes its description from each game; the default `showsUnofficialContent` in
+`SheetCharacter` is gone now that both games store it. Forsaken's catalog also keeps unofficial entries out of name
+matching; its save format and fixtures are unchanged.
+
+**Validation:** `scripts/check-save-contract` (Swift 290 + 84; `:core`, `:requiem`, `:app`; the exchange both ways);
+`android/gradlew -p android :forsaken:test`; Xcode's Requiem and Forsaken unit tests.

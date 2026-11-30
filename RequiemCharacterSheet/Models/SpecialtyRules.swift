@@ -13,7 +13,13 @@ extension Character {
     func qualifierOptions(for entry: MeritEntry) -> [String]? {
         guard let rule = entry.qualifier else { return nil }
         if rule.usesSpecialty { return specialtyChoices.map(\.specialty) }
-        if rule.fromCovenants == true { return Catalog.bundled.covenants.all.map(\.name) }
+        if rule.fromCovenants == true {
+            // Covenants from unofficial books only if the character sees those books, or already belongs to one
+            let books = Set(Catalog.bundled.books.visible(includingUnofficial: showsUnofficialContent).map(\.id))
+            return Catalog.bundled.covenants.all
+                .filter { books.contains($0.source.book) || covenantSource == .catalog($0.id) }
+                .map(\.name)
+        }
         return rule.options
     }
 

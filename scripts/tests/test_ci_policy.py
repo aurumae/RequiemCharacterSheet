@@ -95,8 +95,9 @@ class ContractTests(unittest.TestCase):
         self.assertIn(path, plan["unexercised"])
         self.assertTrue(policy.supported(self.m["scenarios"][path], self.m["platforms"]["ios"]))
         with self.assertRaises(ValueError): policy.select(self.m, True)
+        # Once Android has ported everything iOS has, this one and whatever main still carries
         self.m["platforms"]["android"]["readSchema"] = 13
-        self.m["platforms"]["android"]["capabilities"].append(cap)
+        self.m["platforms"]["android"]["capabilities"] = list(self.m["platforms"]["ios"]["capabilities"])
         self.m["platforms"]["android"]["pending"].clear()
         self.assertIn(path, policy.select(self.m, True)["scenarios"])
 

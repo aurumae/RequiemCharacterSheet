@@ -2,7 +2,7 @@
   "format": 1,
   "platforms": {
     "ios": {
-      "readSchema": 12,
+      "readSchema": 13,
       "catalogKinds": [
         "disciplines",
         "merits",
@@ -40,7 +40,12 @@
         "rules.any-coil",
         "ui.book-sections",
         "catalog.combat-reference",
-        "catalog.style-tags"
+        "catalog.style-tags",
+        "save.unofficial-content",
+        "catalog.unofficial-books",
+        "catalog.bloodline-gifts",
+        "rules.bloodline-lineage",
+        "rules.necromancy"
       ],
       "pending": {},
       "writers": {
@@ -49,7 +54,10 @@
         "history": 11,
         "elder": 12,
         "elder-and-conditions": 12,
-        "elder-off": 10
+        "elder-off": 10,
+        "unofficial": 13,
+        "unofficial-and-elder": 13,
+        "unofficial-off": 10
       }
     },
     "android": {
@@ -94,6 +102,26 @@
         "catalog.style-tags": {
           "owner": "Android",
           "handoff": "docs/handoff.md#2026-11-30-0030-utc--claude-ios--hurt-locker-a-book-both-games-share-with-weapons-armor-and-tilts"
+        },
+        "save.unofficial-content": {
+          "owner": "Android",
+          "handoff": "docs/handoff.md#2026-11-30-1445-utc--claude-ios--unofficial-content-in-requiem-schema-13-and-bloodlines-the-resurrected"
+        },
+        "catalog.unofficial-books": {
+          "owner": "Android",
+          "handoff": "docs/handoff.md#2026-11-30-1445-utc--claude-ios--unofficial-content-in-requiem-schema-13-and-bloodlines-the-resurrected"
+        },
+        "catalog.bloodline-gifts": {
+          "owner": "Android",
+          "handoff": "docs/handoff.md#2026-11-30-1445-utc--claude-ios--unofficial-content-in-requiem-schema-13-and-bloodlines-the-resurrected"
+        },
+        "rules.bloodline-lineage": {
+          "owner": "Android",
+          "handoff": "docs/handoff.md#2026-11-30-1445-utc--claude-ios--unofficial-content-in-requiem-schema-13-and-bloodlines-the-resurrected"
+        },
+        "rules.necromancy": {
+          "owner": "Android",
+          "handoff": "docs/handoff.md#2026-11-30-1445-utc--claude-ios--unofficial-content-in-requiem-schema-13-and-bloodlines-the-resurrected"
         }
       },
       "writers": {
@@ -320,6 +348,82 @@
           }
         }
       }
+    },
+    "save.unofficial-content": {
+      "tests": {
+        "ios": {
+          "file": "RequiemCharacterSheetTests/CatalogTests.swift",
+          "name": "unofficialContentIsSavedOnlyWhenOnAndNeedsVersion13"
+        }
+      }
+    },
+    "catalog.unofficial-books": {
+      "tests": {
+        "ios": {
+          "file": "RequiemCharacterSheetTests/CatalogTests.swift",
+          "name": "unofficialBooksLoadLastAndStayOutOfPickersUntilAsked"
+        }
+      },
+      "fallbacks": {
+        "android": {
+          "behavior": "advisory-text",
+          "test": {
+            "file": "android/requiem/src/test/kotlin/ie/requiem/rules/CatalogFallbackTest.kt",
+            "name": "unknownCatalogFieldsAndRuleValuesRemainAdvisoryText"
+          }
+        }
+      }
+    },
+    "catalog.bloodline-gifts": {
+      "tests": {
+        "ios": {
+          "file": "RequiemCharacterSheetTests/CatalogTests.swift",
+          "name": "theResurrectedsBloodlinesHaveTheirGifts"
+        }
+      },
+      "fallbacks": {
+        "android": {
+          "behavior": "advisory-text",
+          "test": {
+            "file": "android/requiem/src/test/kotlin/ie/requiem/rules/CatalogFallbackTest.kt",
+            "name": "unknownCatalogFieldsAndRuleValuesRemainAdvisoryText"
+          }
+        }
+      }
+    },
+    "rules.bloodline-lineage": {
+      "tests": {
+        "ios": {
+          "file": "RequiemCharacterSheetTests/CatalogTests.swift",
+          "name": "anotherBooksVersionOfABloodlineCountsAsTheOriginal"
+        }
+      },
+      "fallbacks": {
+        "android": {
+          "behavior": "advisory-text",
+          "test": {
+            "file": "android/requiem/src/test/kotlin/ie/requiem/rules/CatalogFallbackTest.kt",
+            "name": "unknownCatalogFieldsAndRuleValuesRemainAdvisoryText"
+          }
+        }
+      }
+    },
+    "rules.necromancy": {
+      "tests": {
+        "ios": {
+          "file": "RequiemCharacterSheetTests/CatalogTests.swift",
+          "name": "necromancyIsLearnedWithoutACovenant"
+        }
+      },
+      "fallbacks": {
+        "android": {
+          "behavior": "advisory-text",
+          "test": {
+            "file": "android/requiem/src/test/kotlin/ie/requiem/rules/CatalogFallbackTest.kt",
+            "name": "unknownCatalogFieldsAndRuleValuesRemainAdvisoryText"
+          }
+        }
+      }
     }
   },
   "scenarios": {
@@ -415,6 +519,26 @@
     },
     "characters/v13-future.json": {
       "schema": 13,
+      "requires": [
+        "save.base"
+      ],
+      "roles": []
+    },
+    "characters/v13-unofficial.json": {
+      "schema": 13,
+      "requires": [
+        "save.base",
+        "rules.conditions",
+        "rules.elder-banes",
+        "save.unofficial-content"
+      ],
+      "roles": [
+        "current",
+        "transfer"
+      ]
+    },
+    "characters/v14-future.json": {
+      "schema": 14,
       "requires": [
         "save.base"
       ],
@@ -646,6 +770,7 @@
     "scales.[].source": "save.base",
     "scales.[].source.catalog": "save.base",
     "schemaVersion": "save.base",
+    "showsUnofficialContent": "save.unofficial-content",
     "size": "save.base",
     "skillList": "save.base",
     "skills": "save.base",

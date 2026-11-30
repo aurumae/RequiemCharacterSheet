@@ -536,12 +536,17 @@ struct CharacterTransferContractTests {
         let elder = Character(); elder.elderBaneActive = true
         let both = try JSONDecoder().decode(Character.self, from: SaveFixtures.data("v12-elder-bane"))
         let off = Character(); off.elderBaneActive = true; off.elderBaneActive = false
-        let cases = ["plain": plain, "conditions": conditions, "history": history, "elder": elder, "elder-and-conditions": both, "elder-off": off]
+        let unofficial = Character(); unofficial.showsUnofficialContent = true
+        let unofficialElder = try JSONDecoder().decode(Character.self, from: SaveFixtures.data("v13-unofficial"))
+        let unofficialOff = Character(); unofficialOff.showsUnofficialContent = true; unofficialOff.showsUnofficialContent = false
+        let cases = ["plain": plain, "conditions": conditions, "history": history, "elder": elder, "elder-and-conditions": both, "elder-off": off,
+                     "unofficial": unofficial, "unofficial-and-elder": unofficialElder, "unofficial-off": unofficialOff]
         #expect(Set(cases.keys) == Set(p.writers.keys))
         for (name, c) in cases {
             let fields = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(c)) as? [String: Any])
             #expect(fields["schemaVersion"] as? Int == p.writers[name])
             #expect((fields["elderBaneActive"] != nil) == c.elderBaneActive)
+            #expect((fields["showsUnofficialContent"] != nil) == c.showsUnofficialContent)
         }
     }
 
