@@ -122,12 +122,9 @@ jobs:
   ios:
     needs: policy
     if: needs.policy.outputs.ios == 'true'
-    # Keep simulator tests on ARM, using the macOS 15 pool instead of the congested macOS 26 pool.
-    runs-on: macos-15
+    # Use the standard Intel pool to avoid the macOS ARM runner capacity shortage.
+    runs-on: macos-26-intel
     timeout-minutes: 30
-    env:
-      # macOS 15 defaults to Xcode 16; the app requires the installed Xcode 26 toolchain.
-      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
       - uses: actions/checkout@v4
       - name: Test host models and declared iOS capabilities

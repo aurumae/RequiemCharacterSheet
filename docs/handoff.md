@@ -3394,3 +3394,23 @@ Main fetched unchanged at `6dbad46`; all earlier handoff entries remain intact.
 `RequiemCatalogChoices.swift` and handoff changed here; earlier workflow/policy
 changes remain. No catalog, font, save format, fixtures, `Package.swift` or scripts
 changed. **Follow-up:** verify full PR #22 CI before merge and main CI afterward.
+
+
+## 2026-12-08 20:20 UTC · Astra (Android) · Validate simplified Swift expressions on Intel in parallel
+
+The new PR #22 head `7a37471` passes Android again, clearing the transient Maven
+Central 429; its iOS job is still queued in the macOS 15 ARM pool. To test whether
+the now-simplified Swift expressions also help the earlier Intel timeout, this
+separate candidate restores `macos-26-intel` for iOS with its default Xcode 26,
+retaining the iOS 26 simulator filter, all test commands and the 30-minute limit.
+The earlier missing Intel log means that explanation remains a hypothesis, not a
+proven cause. The existing ARM run is left running for comparison. Only a candidate
+with complete successful checks may be merged; close the unused candidate afterward.
+
+**Validation:** strict policy passes 17 tests, 12 books, 16 scenarios and zero
+pending capabilities; whitespace checks pass. This branch contains exactly the
+same Swift simplification as `7a37471`. **Commits:** this candidate follows `7a37471`,
+`a2fdcd3` and `90374a5`. **Shared:** workflow, CI policy and append-only handoff changed
+here; no further app source, catalog, font, save format, fixture, package or script
+changes. **Follow-up:** compare actual runner/test outcomes before choosing the
+final CI configuration, then verify the merged main run.
