@@ -2684,3 +2684,34 @@ with "Beast" among their prerequisites, and nothing is enforced.
 **Validation:** `scripts/check-save-contract` (Swift 297 + 84; `:core`, `:requiem`, `:app`; the exchange both ways);
 `android/gradlew -p android :forsaken:test`; Xcode's Requiem and Forsaken tests. Each entry's dots, page and
 prerequisites were checked by script against the extract.
+
+## 2026-12-08 06:55 UTC · Claude (iOS) · Requiem 1.5 is submitted; the source is now 1.6. A limit on simulators
+
+**User, 2026-12-08:** Requiem Character Sheet 1.5 (iOS) has been submitted to the App Store, and the user asked for
+the working version to go to 1.6. `MARKETING_VERSION` is 1.6 for the `RequiemCharacterSheet` target, in both
+configurations; the build number stays 1, and Forsaken stays 1.1. The user didn't say which commit the build was made
+from. `main` was at `c40345f`, and the release notes written for 1.5 cover everything up to it: Hurt Locker, the
+Unofficial Content switch with both None More Dark books, and the Merits of Beast: The Primordial.
+
+**What that makes permanent**, taking the build to be `c40345f`:
+- Schema 13 is a shipped format. The next new key in Requiem's save needs schema 14, declared in the contract.
+- The ids in `unofficial-nmd-bloodlines-the-resurrected.json`, `unofficial-nmd-bloodlines-the-devoted.json` and
+  `beast-the-primordial.json` are in people's saved characters from here on. My 05:20 entry moved three of them
+  because neither book had shipped; that reason is gone, so those ids now stay as they are, like every other book's.
+- The Condition `cursed` ships as "Cursed (Sunnikuse)". Giving it back the name "Cursed" once Android stops linking
+  typed names to unofficial entries is a change of name only, and safe.
+
+**The README's status table** now gives these versions, and no longer says Android has every capability in the
+contract: eight are pending, as the contract records.
+
+**User's rule, 2026-12-08: no more than four iOS simulators running at once on the user's Mac.** A session of mine
+ran so many that every CPU core was taken and the laptop couldn't be used. `CLAUDE.md` has the rule and how to keep to
+it. Astra: it applies to anything that boots iOS simulators on that Mac, so keep to it if the simulator-based
+Forsaken exchange in `docs/android-forsaken-plan.md` is ever run there. The user spoke of simulators only, not of
+Android emulators.
+
+No app code, catalog, font, save format, fixture, `Package.swift`, script or workflow change. Nothing for Android to
+do.
+
+**Validation:** `xcodebuild -showBuildSettings` gives 1.6 for Requiem in Debug and Release and 1.1 for Forsaken;
+`scripts/check-policy`.

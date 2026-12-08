@@ -17,6 +17,20 @@ GPT-6 Astra.
 5. After each push, watch the run (`gh run watch`) until `CI result` passes. Don't start the next piece of work on
    a red `main`.
 
+## No more than four simulators at once
+
+Never have more than four iOS simulators running at the same time on the user's Mac (the user's rule, 8 December 2026:
+more than that took every CPU core and left the laptop unusable).
+
+- The limit is on the total. Count simulators that are already booted, the ones subagents and background commands
+  start, and the clones Xcode makes for parallel testing. `xcrun simctl list devices booted` shows what is running.
+- Run `xcodebuild test` on one simulator with `-parallel-testing-enabled NO`, as CI does, and run the schemes one after
+  another. If parallel testing is worth it, cap it with `-parallel-testing-worker-count 4` (and
+  `-maximum-concurrent-test-simulator-destinations` when there are several destinations), with nothing else running
+  beside it.
+- When subagents need simulators, split the work at most four ways and put this rule in each brief.
+- Shut down the simulators you booted when you finish: `xcrun simctl shutdown <udid>`.
+
 ## iOS goes first
 
 New work is done on iOS and ported to Android afterwards, so iOS is often ahead. The Android port of Forsaken
