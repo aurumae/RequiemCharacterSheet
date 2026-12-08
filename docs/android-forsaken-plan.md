@@ -4,7 +4,10 @@ Status: **approved by the user, 17 November 2026; implementation may proceed in 
 Reference: iOS Forsaken 1.0 submitted on 17 November, repository `17f8db8`, and the
 [submission handoff](handoff.md#2026-11-17-1305-utc--claude-ios--forsaken-10-is-submitted-androids-forsaken-can-start).
 This replaces the old ordering that put Requiem's Play acceptance ahead of Forsaken.
-Requiem and Forsaken release independently.
+Requiem and Forsaken release independently. **8 December update:** official Android
+releases are deferred; parity takes priority. Requiem's six planned ports have reached
+main, and Forsaken preview 3 is being integrated next. The phase order below remains
+applicable; Play delivery work waits until releases resume.
 Current reference update: `6e35686` (18 November) makes Forsaken host-buildable,
 answers the contract/reference questions and fixes two rules for the next iOS update.
 The user's [iOS screenshot review](android-forsaken-visual-reference.md) now guides
@@ -25,7 +28,8 @@ as **Question:** in the handoff; do not change them or add Android workarounds.
 
 Android has JVM `:core`, `:requiem` and `:forsaken`, with Requiem in `:app` and
 Forsaken in `:forsakenApp`, using shared Compose controls in `:sheet-ui`. Requiem
-Beta 3 is version code 11 and its release acceptance is unfinished. The JVM core
+`1.0.0-parity.1` is version code 12, reads schemas 1–13 and implements the
+current declared Requiem capabilities. Physical-device acceptance remains separate. The JVM core
 owns shared prerequisites, Condition events, XP recording and file storage.
 Forsaken `0.2.0-preview.3` (code 4) has ordinary-play edits, werewolf calculations
 and a canonical schema-1 writer, while untouched imports retain their bytes.
@@ -337,12 +341,11 @@ Primal Urge reminders, further Favored Form automation and other deferred audit
 features stay deferred. Pack-Merit reminders remain an optional later question,
 not a dependency of this port.
 
-PR **#5** should be refreshed with screenshots of the actual Requiem release candidate
-before merging, or superseded with a new asset PR while preserving the beta-1 archive.
-PR **#6** is useful historical beta-1 Advertising ID evidence; resolve its documentation
-conflict and recheck the final candidate's package/dependencies before calling it
-current release sign-off. Both presently conflict with main. Keep them out of the
-Forsaken plan and do not merge stale release claims unchanged or close them silently.
+PRs **#5** (store assets) and **#6** (Advertising ID audit) were closed as deferred
+at the user's request on 8 December. Their branches, beta-1 assets and audit evidence
+are preserved, and their PR descriptions record the deferral. When Play work resumes,
+refresh screenshots and recheck the selected release bundle/dependencies. They do
+not block Forsaken parity and their beta-1 evidence is not current release sign-off.
 
 ## Questions and acceptance evidence
 

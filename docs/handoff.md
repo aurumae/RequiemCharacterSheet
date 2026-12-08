@@ -3254,3 +3254,54 @@ above. **Shared:** handoff only; no app, catalog, font, save format, fixture,
 Swift package, script or workflow changes. Unrelated IDE/Gradle files preserved.
 **Follow-up:** these are proposed PR dispositions, not executed closures, merges
 or branch deletions. Official Android releases remain deferred.
+
+
+## 2026-12-08 16:34 UTC · Astra (Android) · Execute November PR dispositions and validate Forsaken integration
+
+The user authorized the recommended actions. Closed PRs #5 and #6 as deferred,
+recorded the reason in their descriptions, and verified their remote branches remain
+at `d2376db` and `07bda2f`. Their beta-1 assets and Advertising ID evidence are
+preserved. Refresh/recheck the selected candidate when official Play work resumes.
+
+Integrated current main `f138481` into PR #18 in `ae9e345`, resolving the README and
+shared picker conflicts. Main's available-height/IME handling remains in place;
+Forsaken adds its pale surface and plain heading. Requiem retains its defaults.
+Added an explicit search-field assertion to the Forsaken visual journey. Merge
+`4df8c5b` includes review PR #21's `58e2bb8` handoff, so that record reaches main
+with this integration. Updated the status table and Forsaken plan for preview 3,
+Requiem parity 1 and the deferred release PRs.
+
+Screenshot inspection exposed an evidence gap: Requiem's five new parity tests
+used the landscape profile name without explicitly setting their host Activity's
+orientation. This commit sets and waits for the requested orientation; Forsaken's
+visual test now also waits, and both capture helpers assert PNG encoding succeeds.
+The earlier landscape-labelled Requiem parity captures do not by themselves prove
+landscape coverage. The corrected reruns below replace that evidence. The existing
+Beta3VisualTest already sets orientation. Host test/emulator interruptions were
+rerun; incomplete runs and empty captures after emulator shutdown are not passes.
+
+**Validation:** 151 JVM tests pass (6 core, 82 Requiem, 43 Forsaken, 13 Requiem
+storage, 7 Forsaken storage); strict policy passes 17 tests, 12 books, 16 scenarios
+and zero pending Requiem capabilities. Both apps' debug/release lint, debug/test APKs
+and unsigned release bundles pass (zero lint errors; 8/7 existing warnings).
+Full emulator suites pass: Forsaken 13, Requiem 38 reported including two opt-in
+upgrade skips. The corrected focused journeys pass in portrait, 150% text/366 dp
+and verified landscape: 1 Forsaken and 6 Requiem cases per profile. Inspected
+ratings, Forms/Advantages, Conditions and keyboard layouts; landscape search and
+Cancel stay reachable. Final test-harness builds and debug lint also pass.
+
+Local evidence is `/tmp/forsaken-pr18-validation/`; debug candidates are archived
+outside Git in workspace `AndroidBuilds/ae9e345/`, with checksums. Forsaken remains
+`0.2.0-preview.3` / code 4; its APK signature and static ZIP alignment verify.
+Requiem remains `1.0.0-parity.1` / code 12. No phone or Play Console was modified.
+
+**Commits:** `ae9e345`, `4df8c5b`, and this final test/documentation commit, preserving
+PR #18's `f1f7095` implementation. **Shared:** Kotlin shared UI changes remain as
+reviewed; no catalog, font/artwork, save schema, fixture, Swift/package, script,
+contract or workflow changes relative to current main. The iOS UI-test skip stays
+unchanged. All handoff sections from main, original PR #18 and PR #21 survive without
+duplicates; unrelated IDE/Gradle files are untouched. Main was re-fetched unchanged
+and its CI result remains green. **Follow-up:** publish this head, wait for its CI
+result, perform the authorized merge and verify main CI. Forsaken contract/exchange,
+guided creation, later catalog ports and physical-device acceptance remain separate
+work; official releases remain deferred.

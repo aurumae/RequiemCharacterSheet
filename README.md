@@ -17,7 +17,7 @@ As recorded in this repository on 8 December 2026. Store review and device testi
 | | iOS 26 and later, iPhone | Android 16 and later |
 | --- | --- | --- |
 | **Requiem** | 1.4 is on the App Store, and 1.5 was submitted for review on 8 December 2026. The source is 1.6. | `1.0.0-parity.1` (code 12), a local parity candidate. Reads schemas 1–13 and implements all eight previously pending contract capabilities, plus exact catalog selections. See [the parity work and validation](docs/android-requiem-parity-plan.md). Official Play releases are deferred. |
-| **Forsaken** | 1.0 is on the App Store. The source is 1.1. | Forsaken Preview `0.2.0-preview.2` (code 3). Blank sheets and ordinary play can be edited; guided creation is read-only until phase 4 of [the port plan](docs/android-forsaken-plan.md). |
+| **Forsaken** | 1.0 is on the App Store. The source is 1.1. | Forsaken Preview `0.2.0-preview.3` (code 4), with corrected Wolf Facet pricing, Totem Merit benefits and ordinary-play layouts. Blank sheets and ordinary play can be edited; guided creation is read-only until phase 4 of [the port plan](docs/android-forsaken-plan.md). |
 
 ## What the apps do
 

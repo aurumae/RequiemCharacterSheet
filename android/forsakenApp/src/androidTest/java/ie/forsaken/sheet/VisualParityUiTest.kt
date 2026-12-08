@@ -1,6 +1,7 @@
 package ie.forsaken.sheet
 
 import android.content.pm.ActivityInfo
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -40,7 +41,7 @@ class VisualParityUiTest {
         android.os.SystemClock.sleep(300)
         val directory=File(context.getExternalFilesDir(null),"visual-parity/$profile").apply { mkdirs() }
         val bitmap=requireNotNull(instrumentation.uiAutomation.takeScreenshot())
-        File(directory,"$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG,100,it) }
+        File(directory,"$name.png").outputStream().use { Assert.assertTrue("Screenshot encoding failed", bitmap.compress(Bitmap.CompressFormat.PNG,100,it)) }
         bitmap.recycle()
     }
     private fun section(title: String) {
@@ -50,6 +51,8 @@ class VisualParityUiTest {
     }
     @Test fun referenceScreensKeepNavigationSelectionAndKeyboardEditingUsable() {
         ui.activity.requestedOrientation=if(profile=="landscape") ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        val expected=if(profile=="landscape") Configuration.ORIENTATION_LANDSCAPE else Configuration.ORIENTATION_PORTRAIT
+        ui.waitUntil(10_000) { ui.activity.resources.configuration.orientation==expected }
         if(ui.onAllNodesWithTag("dark-pack-splash").fetchSemanticsNodes().isNotEmpty()) ui.onNodeWithTag("dark-pack-splash").performClick()
         ready("character-library")
         ui.onNodeWithTag("character-library").performScrollToNode(hasText(exampleName))
