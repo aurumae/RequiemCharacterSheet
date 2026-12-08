@@ -116,6 +116,15 @@ starts, with the annotation "The job was not acquired by Runner of type hosted e
 `CI result` then fails with `got abandoned`, and the run is red although nothing was tested. This happened to
 `exchange` or `ios` on 9 and 30 November and 7 December 2026, twice on the weekly scheduled run.
 
+On 8 December, main run [48109202388](https://github.com/aurumae/RequiemCharacterSheet/actions/runs/48109202388)
+exhausted three attempts without an iOS runner. GitHub annotated the jobs with macOS ARM capacity constraints.
+The workflow now requests the standard Intel pools explicitly: `macos-15-intel` for exchange and
+`macos-26-intel` for iOS. The latter includes Xcode 26 and iOS 26 simulators; both are listed in
+[GitHub's supported runner labels](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
+The test commands, required checks and existing iOS UI-test exclusion are unchanged. This avoids dependence on
+the affected ARM pool, but does not guarantee runner availability. Revisit the labels when GitHub changes image
+support; do not remove checks or treat an unstarted job as a pass.
+
 `.github/workflows/retry-unstarted-jobs.yml` runs after every "Character save contract" run and re-runs the failed
 jobs when `scripts/ci_retry.py` finds all of these:
 

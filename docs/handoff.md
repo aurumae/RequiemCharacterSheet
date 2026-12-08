@@ -3305,3 +3305,35 @@ and its CI result remains green. **Follow-up:** publish this head, wait for its 
 result, perform the authorized merge and verify main CI. Forsaken contract/exchange,
 guided creation, later catalog ports and physical-device acceptance remain separate
 work; official releases remain deferred.
+
+
+## 2026-12-08 19:23 UTC · Astra (Android) · Recover CI from macOS runner capacity failures
+
+PR #18 merged as `6dbad46` after its selected checks passed; #21's review record
+was included. Main run [48109202388](https://github.com/aurumae/RequiemCharacterSheet/actions/runs/48109202388)
+then failed because GitHub never assigned an iOS runner in three attempts. The
+cancelled jobs have no runner and no executed steps; their annotations identify
+macOS ARM capacity constraints. Android passed, and exchange passed on attempt 2.
+The aggregate correctly failed on missing iOS evidence. The automatic retry limit
+worked as documented; a manual fourth attempt is still queued while preparing this
+fix. This is not an observed app test failure.
+
+This commit changes only the two macOS runner labels in
+`.github/workflows/save-contract.yml`: exchange uses `macos-15-intel` and iOS uses
+`macos-26-intel`. GitHub lists both as supported standard runners, and the macOS 26
+Intel image includes Xcode 26 and iOS 26 simulators. Test commands, job selection,
+required results, retry bounds, permissions and the Requiem UI-test skip remain
+unchanged. Updated `docs/ci-contract-policy.md` with the incident and runner choice.
+
+**Validation:** strict policy passes all 17 tests, 12 books, 16 scenarios and zero
+pending capabilities; whitespace checks pass. Compared the workflow with main to
+verify the only executable changes are the two labels. Actual Intel execution is
+required before merging; local Linux checks cannot establish Xcode compatibility.
+Fetched main again, unchanged at `6dbad46`, and preserved all previous handoff
+entries and unrelated IDE/Gradle files.
+
+**Commits:** this CI fix follows main `6dbad46`, incorporating PR #18 head `8c40798`.
+**Shared:** workflow and CI policy documentation changed; no app source, catalog,
+font, save format, shared fixture, `Package.swift` or script changes. **Follow-up:**
+watch the PR through all selected checks, then verify the merged main run. Runner
+capacity remains external; an unstarted or cancelled job is never a test pass.
