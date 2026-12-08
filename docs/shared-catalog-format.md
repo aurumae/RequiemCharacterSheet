@@ -53,5 +53,37 @@ All text is in our own words, with the book's page.
 - **equipment**: `category` ("firearms-accessory", "surveillance" or "survival"), and whichever of `dieBonus`,
   `durability`, `size`, `structure` and `availability` the book gives.
 
+## Another game's book
+
+A game's own core book can hold Merits that other kinds of character may come to take. Beast: The Primordial is the
+first: it introduced the Advanced and Epic Merits, and later books open some of them to vampires. Its Merits are in a
+catalog file of the same format, beside the shared books:
+
+| File | Book | Read by |
+|---|---|---|
+| `beast-the-primordial.json` | Beast: The Primordial | Requiem |
+
+It holds only `merits`, and only those the other files don't already have: the book's reprints of Chronicles of
+Darkness Merits are not entered again, so they keep their own book's ids and pages. If Beast gets an app, this file is
+where it finds these Merits, as Forsaken finds its general Merits in `cofd-core.json`; everything else of that game
+goes in the app's own catalogs. A game reads another game's book by bundling the file, and nothing else: Forsaken
+doesn't read this one yet, since no book gives a werewolf any of it.
+
+Two things say who a Merit is for:
+
+- **A prerequisite of kind `template`**: `{"kind": "template", "id": "beast", "text": "Beast"}`, for a Merit whose
+  printed prerequisites name a kind of character. `id` is the kind (`beast`; a game calls its own characters
+  `vampire`, `werewolf` and so on) and `text` the word as printed, which an app that doesn't check the kind shows as
+  it stands. The app of that kind of character meets it. Any other app shows "Only for Beasts" as a warning, not a
+  bar: Beast: The Primordial, p. 112, leaves such Merits to the Storyteller. A Merit with no such prerequisite is open
+  to anyone who meets the rest, e.g. Killer Instinct. These Merits have `"category": "beast"`, as Requiem's own have
+  `"vampire"`; an app lists a category it has no place for after its own.
+- **`templateAccess`** on a clan or bloodline: `[{"template": "beast", "merits": ["striking-looks-advanced"]}]`. Its
+  members may take those Merits as though they were of that kind: the `template` prerequisite counts as met and is
+  shown as "Bloodline: Galloi". The Merit's other prerequisites still apply. `scripts/contract_policy.py` checks that
+  each Merit named exists and has that prerequisite. This is how a book that gives a bloodline one of Beast's Merits is
+  entered. Where a book rewrites the Merit for its own kind of character instead, e.g. with Blood Potency where the
+  original uses Satiety, that is the book's own version, an entry of its own (`giant-advanced-bloodlines-the-devoted`).
+
 No sheet uses Tilts, weapons, armor or equipment yet. They are in the catalogs for the combat tools planned in
 `docs/design-decisions.md` ("Tilts are in the catalog; combat tools come later").

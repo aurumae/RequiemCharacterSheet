@@ -324,6 +324,20 @@ Added with Bloodlines: The Resurrected, the first third-party book. `docs/design
   is lost. A rite with a focus costs 2 Vitae to cast, one with only a sacrifice 1.
 - **`prerequisites` of kind `other`** are now used by Devotions too, e.g. for a Devotion that needs another first.
 
+## Another game's Merits (2026-12-08)
+
+Added with the Merits of Beast: The Primordial. `docs/shared-catalog-format.md` ("Another game's book") has the format
+and `docs/design-decisions.md` the decisions.
+
+- **`prerequisites` of kind `template`** (`id`, and `text` as printed): the kind of character a Merit is written for.
+  Requiem's characters are `vampire`. Unmet, it is the warning "Only for Beasts", marked as an unavailability like
+  "Not available to Kindred", and a hard limit in guided creation like every prerequisite.
+- **`bloodlines.[].templateAccess`** and **`clans.[].templateAccess`** (`template`, `merits`): members meet that
+  prerequisite for the Merits listed. A bloodline's grant is its own entry's: The Devoted's Agonistes have one that the
+  brief write-up in The Resurrected does not, although one counts as the other.
+- **A Merit category the app doesn't know**, here `beast`, is listed in the Merit picker after the app's own, under
+  its name.
+
 ## Experiences (X1)
 
 - **XP Mode** (`xpMode`, per character, off by default).

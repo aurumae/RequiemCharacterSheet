@@ -591,6 +591,14 @@
       "favoredAttributes": [
         "manipulation",
         "resolve"
+      ],
+      "templateAccess": [
+        {
+          "template": "beast",
+          "merits": [
+            "striking-looks-advanced"
+          ]
+        }
       ]
     },
     {
@@ -820,7 +828,15 @@
         "summary": "You can learn the Agon, five steps that tame torpor, and its rites, the Trials. They work exactly as the Coil of the Vigilant and its Scales do. The Agon counts as your primary Mystery for cost, but you need a teacher. If you join the Ordo Dracul you either keep that or choose a new primary Mystery, never two. On joining you also gain the Eidetic Memory Merit free, or two Experiences back if you already have it, and you can buy Eidetic Memory (Epic) and learn the Devotions Pneuma, Psyche and Soma.",
         "page": 97
       },
-      "countsAs": "agonistes"
+      "countsAs": "agonistes",
+      "templateAccess": [
+        {
+          "template": "beast",
+          "merits": [
+            "eidetic-memory-advanced"
+          ]
+        }
+      ]
     },
     {
       "id": "icarians",
@@ -6096,7 +6112,7 @@
       "summary": "As an instant action, spend a Willpower while a Wi-Fi or hardwired networked device is in your direct sight (not through a camera), anything from a phone to a satellite uplink. For the scene you can read its contents and control it with your mind as if you were handling it. This doesn't get you past passwords or other security, but you add your Blood Potency to all actions that make use of the device."
     },
     {
-      "id": "giant-advanced",
+      "id": "giant-advanced-bloodlines-the-devoted",
       "name": "Giant (Advanced)",
       "category": "vampire",
       "source": {
@@ -6576,27 +6592,6 @@
         }
       ],
       "summary": "Once per chapter, when you successfully use Taste on an object you haven't examined before, you regain a point of Willpower. If the Storyteller judges it a true masterpiece, you regain all spent Willpower."
-    },
-    {
-      "id": "eidetic-memory-advanced",
-      "name": "Eidetic Memory (Advanced)",
-      "category": "vampire",
-      "source": {
-        "book": "nmd-bloodlines-the-devoted",
-        "page": 97
-      },
-      "ratings": [
-        1
-      ],
-      "repeatable": false,
-      "prerequisites": [
-        {
-          "kind": "merit",
-          "id": "eidetic-memory",
-          "minimum": 2
-        }
-      ],
-      "summary": "Kindred only. When you take an action to remember something, three successes count as an exceptional success, and the +2 from Eidetic Memory still applies. You can also take Mental and Social actions about what you recall even if you weren't paying attention at the time, such as Wits + Empathy to read the mood and motives of someone you had coffee with years ago."
     },
     {
       "id": "eidetic-memory-epic",

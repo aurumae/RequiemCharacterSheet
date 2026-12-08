@@ -34,7 +34,8 @@ Both apps are one player character's sheet, laid out like the game's official sh
 **Requiem** adds clans, bloodlines and covenants, Disciplines, Devotions, blood sorcery, Coils and Scales, Blood
 Potency and Vitae, Humanity and Touchstones, and Banes. Its books are *Vampire: The Requiem Second Edition*,
 *Secrets of the Covenants*, *A Thousand Years of Night*, *Night Horrors: Spilled Blood*, *Dark Eras*, *Dark Eras
-Companion*, *Dark Eras 2*, and the Merits and Conditions of *Chronicles of Darkness* and *Hurt Locker*. None More
+Companion*, *Dark Eras 2*, the Merits and Conditions of *Chronicles of Darkness* and *Hurt Locker*, and the Merits
+that *Beast: The Primordial* introduced, which some bloodlines can take. None More
 Dark Publishing's unofficial *Bloodlines: The Resurrected* and *Bloodlines: The Devoted* are behind a switch on each
 character, off by default.
 

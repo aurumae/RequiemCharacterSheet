@@ -235,6 +235,10 @@ package struct Prerequisite: Decodable {
         package static let merit = Kind(rawValue: "merit")
         /// Willpower dots (Resolve + Composure), e.g. Mobilize Outrage.
         package static let willpower = Kind(rawValue: "willpower")
+        /// The kind of character a Merit is written for, by `id`, e.g. "beast" for a Merit of Beast: The Primordial
+        /// whose prerequisites say "Beast". `text` is the word as printed. Each game knows what its own characters
+        /// are, and who among them a book lets take another kind's Merits.
+        package static let template = Kind(rawValue: "template")
         package static let other = Kind(rawValue: "other")
     }
 }

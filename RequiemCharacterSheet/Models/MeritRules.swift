@@ -13,6 +13,9 @@ extension PrerequisiteCheck {
 }
 
 extension Character {
+    /// What a "template" prerequisite calls the characters of this game.
+    static let template = "vampire"
+
     /// Every requirement of the Merit: each prerequisite, then one line per "one of" choice.
     func prerequisiteChecks(for entry: MeritEntry) -> [PrerequisiteCheck] {
         let kindred = entry.unavailableToKindred
@@ -84,6 +87,25 @@ extension Character {
         case .notCovenant:
             let name = catalog.covenants.entry(id)?.name ?? id
             return PrerequisiteCheck(description: "Not a member of the \(name)", isMet: covenantSource != .catalog(id))
+        case .template:
+            // A Merit written for another kind of character, e.g. a Beast's. A bloodline or clan can open it to its
+            // members; for anyone else it is a warning, as the books leave such things to the Storyteller.
+            if id == Character.template {
+                return PrerequisiteCheck(description: "Kindred", isMet: true)
+            }
+            if let merit {
+                let grants = { (access: [TemplateMeritAccess]?) in
+                    access?.contains { $0.template == id && $0.merits.contains(merit.id) } == true
+                }
+                if grants(bloodlineEntry?.templateAccess) {
+                    return PrerequisiteCheck(description: "Bloodline: \(bloodlineEntry?.name ?? "")", isMet: true)
+                }
+                if grants(clanEntry?.templateAccess) {
+                    return PrerequisiteCheck(description: "Clan: \(clanEntry?.name ?? "")", isMet: true)
+                }
+            }
+            let name = prerequisite.text ?? id.capitalized
+            return PrerequisiteCheck(description: "Only for \(name)s", isMet: false, isUnavailability: true)
         default:
             // Free text, or a kind this app doesn't check
             return unknown(prerequisite)

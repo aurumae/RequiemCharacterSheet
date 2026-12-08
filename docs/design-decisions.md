@@ -458,3 +458,38 @@ How Bloodlines: The Devoted (Revised) is read, until the user rules otherwise (2
   scene, not traits), the Nepheshim as a concordat and Geist Ceremonies as Merits (each needs another book), the one-dot
   Merits for a Courtoisie maneuver passed over, Nereids, the Montanari ghoul family, and what the book says about
   ritual sorcery Themes, instant casting, the Overseers and the Necropolis.
+
+## Another game's Merits are listed, marked, and opened by whoever grants them (2026-12-08)
+
+Beast: The Primordial introduced Advanced and Epic Merits, and other books give vampires ways to take them. The user
+asked for its Merits in the catalog, with care, since Beast may get an app of its own, and for a way to open them to
+another kind of character who belongs to a bloodline, or the like, that grants them.
+
+- **Beast: The Primordial is a book in its own file**, official, which Requiem reads beside its own. A Beast app would
+  read the same file. `docs/shared-catalog-format.md` has the format.
+- **Only what the other books lack is entered**: the Advanced and Epic Merits, the Merits of a Beast alone (Epic
+  Potential, Fist of Nightmares, Guilty Pleasure, Hunger Management, Spoor), and three open to anyone (Killer
+  Instinct, Relentless Assault, Library (Advanced)). The book's reprints of Chronicles of Darkness Merits are the same
+  Merits and stay under their own books.
+- **A Merit that says "Beast" is marked "Only for Beasts"** on a vampire's sheet. It is a warning: the Merit can still
+  be added outside guided creation, as the book lets a Storyteller allow it (p. 112).
+- **A bloodline or clan can open such a Merit to its members.** The grant belongs to the entry that makes it, so it
+  comes and goes with the bloodline, and with the Unofficial Content switch only in that the bloodline does.
+- **A book's rewrite of such a Merit for Kindred is that book's version**, as everywhere else.
+
+How the books are read, until the user rules otherwise:
+- **The None More Dark books reprint three of Beast's Advanced Merits with "Kindred" for "Beast".** Two are word for
+  word, each in a bloodline's section, and are entered as that bloodline being given Beast's Merit: Striking Looks
+  (Advanced) for the Galloi (The Resurrected) and the Kallisti (The Devoted), and Eidetic Memory (Advanced) for The
+  Devoted's Agonistes. The third, Giant (Advanced), is rewritten around Blood Potency and is The Devoted's own version,
+  open to Kindred as it was. The other reading is that "Kindred" opens the first two to every vampire, which is how
+  they were entered before; the books' own Advanced Merits (Taste, Interdisciplinary Specialty, Unsettling Gaze) are
+  still entered that way.
+- **Spoor is a Beast's**, though its prerequisite line doesn't say so: it works only against the Heroes who hunt one.
+- **Direction Sense (Epic) and Library (Advanced) don't name Beasts** and are entered as printed. The first needs the
+  Advanced Merit, which does.
+- **Iron Skin (Advanced) and (Epic) need Iron Skin**, by the book's general rule (p. 112), though their own lines leave
+  it out.
+- **Beast's own Iron Skin isn't entered.** It is the Chronicles of Darkness Merit at half the dots (one or two, with
+  Brawl 2), a change for that game's characters. Iron Skin (Advanced) says its dots are on that scale.
+- **Forsaken doesn't read the book yet**: nothing gives a werewolf any of it.

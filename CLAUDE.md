@@ -55,7 +55,8 @@ Changes to them need a handoff entry saying what Android must follow up.
 The Chronicles of Darkness books every game shares (`cofd-core.json`, `hurt-locker.json`) are in Requiem's catalog
 folder and inside the contract. Forsaken reads them too: a new one goes in `Catalog.sharedBooks`
 (`ForsakenCatalog.swift`) and in both targets' resources in the Xcode project. `docs/shared-catalog-format.md` has
-the format, and the kinds every game reads from them.
+the format, and the kinds every game reads from them. `beast-the-primordial.json` is another game's book, there for
+the Merits other kinds of character can come to take; only Requiem reads it so far (same document).
 
 An unofficial book (`"official": false` in its `book`) is hidden until a character switches Unofficial Content on,
 and its entries are never matched by a typed name. Start its file name with `unofficial-`, so that it sorts after

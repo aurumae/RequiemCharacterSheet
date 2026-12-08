@@ -19,14 +19,14 @@ struct CatalogTests {
 
     @Test func bundledCatalogsLoad() {
         #expect(Set(catalog.books.map(\.id)) == ["vtr2e-core", "cofd-core", "thousand-years-of-night", "dark-eras-companion", "dark-eras", "dark-eras-2", "secrets-of-the-covenants", "spilled-blood", "hurt-locker",
-                                                  "nmd-bloodlines-the-resurrected", "nmd-bloodlines-the-devoted"])
+                                                  "beast-the-primordial", "nmd-bloodlines-the-resurrected", "nmd-bloodlines-the-devoted"])
         // The counts with the unofficial books follow each "+": Bloodlines: The Resurrected, then Bloodlines: The Devoted
         #expect(catalog.disciplines.all.count == 20 + 5 + 7)
         #expect(catalog.bloodlines.all.count == 12 + 53 + 64)
         // 85 from Vampire: The Requiem, 72 from Chronicles of Darkness that Requiem doesn't reprint,
         // 60 from Secrets of the Covenants, 19 from A Thousand Years of Night, 2 from Dark Eras, 7 from Dark Eras 2,
-        // 5 from Spilled Blood and 139 from Hurt Locker
-        #expect(catalog.merits.all.count == 389 + 25 + 66)
+        // 5 from Spilled Blood, 139 from Hurt Locker and 20 from Beast: The Primordial
+        #expect(catalog.merits.all.count == 409 + 24 + 65)
         #expect(catalog.banes.all.count == 14)
         #expect(catalog.clans.all.count == 15 + 0 + 9)
         #expect(catalog.covenants.all.count == 16 + 1)
@@ -201,6 +201,9 @@ struct CatalogTests {
                 #expect(catalog.clans.entry(id) != nil, "clan \(id)")
             case .bloodline:
                 #expect(catalog.bloodlines.entry(id) != nil, "bloodline \(id)")
+            case .template:
+                // The kind of character, as printed, e.g. "Beast"; no catalog lists them
+                #expect(!id.isEmpty && prerequisite.text?.isEmpty == false, "template \(id)")
             case .bloodPotency, .willpower, .other:
                 break
             default:
@@ -882,5 +885,91 @@ struct CatalogTests {
         #expect(catalog.mysteries.entry("kamen")?.bloodline == "sotoha")
         #expect(catalog.scales.entry("tatemae")?.mystery == "kamen")
         #expect(catalog.mysteries.entry("mystery-of-the-diviner")?.bloodline == nil)
+    }
+
+    // MARK: - Another game's Merits (Beast: The Primordial)
+
+    @Test func aBloodlineOpensAnotherGamesMeritToItsMembers() throws {
+        let beast = "beast-the-primordial"
+        #expect(catalog.book(beast)?.name == "Beast: The Primordial" && catalog.book(beast)?.official == true)
+        let merits = catalog.merits.all.filter { $0.source.book == beast }
+        // Only what the other books don't already have: the Advanced and Epic Merits, a Beast's own, and three open to all
+        #expect(merits.count == 20)
+        let forBeasts = merits.filter { merit in merit.prerequisites.contains { $0.kind == .template && $0.id == "beast" } }
+        #expect(forBeasts.count == 16 && forBeasts.allSatisfy { $0.category == MeritEntry.Category(rawValue: "beast") })
+        // Direction Sense (Epic) hangs from the Advanced Merit, which is a Beast's
+        #expect(Set(merits.map(\.id)).subtracting(forBeasts.map(\.id))
+                == ["direction-sense-epic", "killer-instinct", "library-advanced", "relentless-assault"])
+
+        let advanced = try #require(catalog.merits.entry("striking-looks-advanced"))
+        #expect(advanced.source.citation() == "Beast: The Primordial, p. 121")
+        #expect(catalog.merits.entry(named: "Striking Looks (Advanced)")?.id == "striking-looks-advanced")
+        let character = Character()
+        character.clanSource = .catalog("nosferatu")
+        character.merits = [Merit(source: .catalog("striking-looks"), rating: 2)]
+        // A vampire isn't a Beast. It is a warning like any unmet prerequisite, as the book leaves it to the Storyteller
+        let unmet = character.unmetPrerequisites(for: advanced)
+        #expect(unmet.map(\.description) == ["Only for Beasts"] && unmet.first?.isUnavailability == true)
+        #expect(unmet.warningText == "Only for Beasts")
+
+        // Bloodlines: The Resurrected gives it to the Galloi, and The Devoted to the Kallisti
+        for (bloodline, name) in [("galloi", "Galloi"), ("kallisti", "Kallisti")] {
+            character.bloodlineSource = .catalog(bloodline)
+            #expect(character.unmetPrerequisites(for: advanced).isEmpty, "\(bloodline)")
+            #expect(character.prerequisiteChecks(for: advanced).first == PrerequisiteCheck(description: "Bloodline: \(name)", isMet: true))
+        }
+        // That opens the one Merit, not everything of a Beast's, and its other prerequisites still stand
+        character.bloodlineSource = .catalog("galloi")
+        let fastReflexes = try #require(catalog.merits.entry("fast-reflexes-advanced"))
+        #expect(character.unmetPrerequisites(for: fastReflexes).map(\.description) == ["Only for Beasts", "Fast Reflexes 3"])
+        #expect(character.unmetPrerequisites(for: fastReflexes).warningText == "Only for Beasts. Requires Fast Reflexes 3")
+        character.merits = []
+        #expect(character.unmetPrerequisites(for: advanced).map(\.description) == ["Striking Looks 2"])
+        // The Galloi's own Epic Merit hangs from the Beast's Advanced one
+        character.merits = [Merit(source: .catalog("striking-looks"), rating: 2), Merit(source: .catalog("striking-looks-advanced"), rating: 2)]
+        #expect(character.unmetPrerequisites(for: try #require(catalog.merits.entry("striking-looks-epic"))).isEmpty)
+
+        // The Agonistes of The Devoted have Eidetic Memory (Advanced); the brief write-up in The Resurrected doesn't
+        let memory = try #require(catalog.merits.entry("eidetic-memory-advanced"))
+        #expect(memory.source.book == beast)
+        character.clanSource = .catalog("mekhet")
+        character.merits = [Merit(source: .catalog("eidetic-memory"), rating: 2)]
+        character.bloodlineSource = .catalog("agonistes-bloodlines-the-devoted")
+        #expect(character.unmetPrerequisites(for: memory).isEmpty)
+        character.bloodlineSource = .catalog("agonistes")
+        #expect(character.unmetPrerequisites(for: memory).map(\.description) == ["Only for Beasts"])
+
+        // Where a book rewrites the Merit for Kindred, that is its own version: Giant (Advanced) by Blood Potency
+        #expect(catalog.merits.entry("giant-advanced")?.source.book == beast)
+        let kindredGiant = try #require(catalog.merits.entry("giant-advanced-bloodlines-the-devoted"))
+        #expect(kindredGiant.name == "Giant (Advanced)" && kindredGiant.source.book == devoted)
+        #expect(!kindredGiant.prerequisites.contains { $0.kind == .template })
+
+        // Every grant names a Merit written for that kind of character
+        for bloodline in catalog.bloodlines.all {
+            for access in bloodline.templateAccess {
+                for id in access.merits {
+                    let merit = try #require(catalog.merits.entry(id), "\(bloodline.name)")
+                    #expect(merit.prerequisites.contains { $0.kind == .template && $0.id == access.template }, "\(bloodline.name): \(id)")
+                }
+            }
+        }
+        #expect(catalog.bloodlines.all.filter { !$0.templateAccess.isEmpty }.map(\.id).sorted()
+                == ["agonistes-bloodlines-the-devoted", "galloi", "kallisti"])
+    }
+
+    @Test func beastsOpenMeritsNeedNoGrant() throws {
+        // Three of Beast's Merits ask for nothing a vampire can't have
+        let character = Character()
+        let killerInstinct = try #require(catalog.merits.entry("killer-instinct"))
+        #expect(killerInstinct.ratings == [1, 2, 3] && killerInstinct.category == .fighting)
+        #expect(character.unmetPrerequisites(for: killerInstinct).map(\.description) == ["Composure 3", "Medicine 1", "Wits 3"])
+        let assault = try #require(catalog.merits.entry("relentless-assault"))
+        #expect(assault.styleManeuvers.map(\.name) == ["Drop of a Hat", "Eye of the Tiger", "Dig Deep", "Grin and Bear It", "The Warpath"])
+        let library = try #require(catalog.merits.entry("library-advanced"))
+        #expect(library.ratings == [1, 2, 3, 4, 5] && !library.prerequisites.contains { $0.kind == .template })
+        // Chronicles of Darkness's own Merits are still its own: Beast's reprints of them aren't entered
+        #expect(catalog.merits.entry("iron-skin")?.source.book == "cofd-core")
+        #expect(catalog.merits.entry("giant")?.source.book == "cofd-core")
     }
 }

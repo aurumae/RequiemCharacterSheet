@@ -2637,3 +2637,50 @@ book's entry.
 **Validation:** `scripts/check-save-contract` (Swift 295 + 84; `:core`, `:requiem`, `:app`; the exchange both ways);
 `android/gradlew -p android :forsaken:test`; Xcode's Requiem unit tests. Each entry's dots, costs, pools, target
 successes, prerequisites and stat lines were checked by script against the book's text.
+
+## 2026-12-08 05:20 UTC · Claude (iOS) · Beast: The Primordial's Merits, and who may take another game's
+
+The user asked for the Merits of Beast: The Primordial (pp. 111-121) in the catalog, with care because Beast may get
+its own app, and for a way to open them to a vampire whose bloodline, or the like, grants them. Beast introduced the
+Advanced and Epic Merits, and the None More Dark books give some to Kindred. `docs/shared-catalog-format.md`
+("Another game's book") has the format and `docs/design-decisions.md` (its last section) the decisions and readings.
+
+**Shared: `RequiemCharacterSheet/Catalogs/beast-the-primordial.json`**, new, an official book with 20 Merits: the
+ones the other files don't have. Its reprints of Chronicles of Darkness Merits are not entered. By file name it loads
+second, after the Requiem core book, on both apps. Forsaken doesn't read it.
+
+**New in the contract, iOS supported, Android pending** (`rules.template-merits`; eight pending now, so `--strict`
+stays red and pushes stay green). It cites `CatalogFallbackTest.unknownCatalogFieldsAndRuleValuesRemainAdvisoryText`.
+- **A Merit prerequisite of kind `template`**: `{"kind": "template", "id": "beast", "text": "Beast"}`. iOS shows
+  "Only for Beasts" as a warning, marked as an unavailability like "Not available to Kindred", and treats it as a hard
+  limit in guided creation. Your fallback shows the text, "Beast", which is how the book prints it.
+- **`bloodlines.[].templateAccess`**: `[{"template": "beast", "merits": [...]}]`. Members meet that prerequisite for
+  those Merits; iOS shows it as "Bloodline: Galloi". Three bloodlines have one: `galloi` and `kallisti` (Striking
+  Looks (Advanced)) and `agonistes-bloodlines-the-devoted` (Eidetic Memory (Advanced)). The grant is the entry's own:
+  `countsAs` doesn't pass it on. iOS reads the same field on clans; no clan has one yet.
+- **`"category": "beast"`** on the 16 Merits written for Beasts. It isn't a contract value. iOS lists a category it
+  doesn't know after its own. Yours sorts it first within the book, titled "Beast", from what I read in
+  `SheetEntries.kt`; that is fine as a fallback.
+
+**Three existing entries of the unofficial books changed.** Neither book has shipped on iOS, and I found none of these
+ids in `android/*/src/test` or in `shared/fixtures/`.
+- `striking-looks-advanced` (was in The Resurrected) and `eidetic-memory-advanced` (was in The Devoted) are now
+  Beast's entries, with the same names and rules and Beast's prerequisite. The unofficial books' own copies are gone,
+  replaced by the grants above. The Epic Merits that need them are unchanged.
+- The Devoted's `giant-advanced` is now `giant-advanced-bloodlines-the-devoted`: it is rewritten for Kindred, so it is
+  that book's version, and `giant-advanced` is Beast's.
+
+**`scripts/contract_policy.py`**: a `templateAccess` must name Merits that exist and have that `template`
+prerequisite. **`shared/catalog-contract.json`**: the five `bloodlines.[].templateAccess` paths, and `template` among
+the Merit prerequisite kinds.
+
+**iOS code:** `Prerequisite.Kind.template` in `Chronicles/Core`; `TemplateMeritAccess` on clans and bloodlines and the
+check in `MeritRules.swift`; `MeritPickerView` lists unknown categories. No save format or fixture change.
+
+**Follow-up (Android, Requiem):** when it suits, check `template` prerequisites (met for no vampire, unless the
+character's bloodline or clan lists the Merit in `templateAccess`), with the wording above. Until then the Merits show
+with "Beast" among their prerequisites, and nothing is enforced.
+
+**Validation:** `scripts/check-save-contract` (Swift 297 + 84; `:core`, `:requiem`, `:app`; the exchange both ways);
+`android/gradlew -p android :forsaken:test`; Xcode's Requiem and Forsaken tests. Each entry's dots, page and
+prerequisites were checked by script against the extract.

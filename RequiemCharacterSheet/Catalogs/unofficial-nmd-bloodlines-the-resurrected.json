@@ -170,7 +170,15 @@
         "name": "Cybele's Grace",
         "summary": "You gain Striking Looks at two dots free on joining; any Experiences you had spent on it are refunded. Once a night, spill a Vitae into a bath of water and sacred oils and go under for a turn to change your physical gender presentation, which lasts until you next bathe this way. Doing it for someone else costs one more Vitae, and it can't be resisted.",
         "page": 27
-      }
+      },
+      "templateAccess": [
+        {
+          "template": "beast",
+          "merits": [
+            "striking-looks-advanced"
+          ]
+        }
+      ]
     },
     {
       "id": "nahualli",
@@ -3226,27 +3234,6 @@
         }
       ],
       "summary": "Three successes count as exceptional when you evoke the monstrous Beast, and forcing a breaking point with Unsettling Gaze only risks your own detachment if the victim's Humanity or Integrity is higher than yours. Drawback: the blush of life makes no visible change to your body, though it still counts where a power needs it."
-    },
-    {
-      "id": "striking-looks-advanced",
-      "name": "Striking Looks (Advanced)",
-      "category": "vampire",
-      "source": {
-        "book": "nmd-bloodlines-the-resurrected",
-        "page": 27
-      },
-      "ratings": [
-        2
-      ],
-      "repeatable": false,
-      "prerequisites": [
-        {
-          "kind": "merit",
-          "id": "striking-looks",
-          "minimum": 2
-        }
-      ],
-      "summary": "Kindred only. When your looks apply, the action gains the rote quality as well as the usual +2 from Striking Looks."
     },
     {
       "id": "striking-looks-epic",

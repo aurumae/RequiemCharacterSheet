@@ -67,6 +67,11 @@
     "bloodlines.[].source.book": {"types": ["string"], "capability": "catalog.base"},
     "bloodlines.[].source.page": {"types": ["number"], "capability": "catalog.base"},
     "bloodlines.[].summary": {"types": ["string"], "capability": "catalog.base"},
+    "bloodlines.[].templateAccess": {"types": ["array"], "capability": "rules.template-merits"},
+    "bloodlines.[].templateAccess.[]": {"types": ["object"], "capability": "rules.template-merits"},
+    "bloodlines.[].templateAccess.[].merits": {"types": ["array"], "capability": "rules.template-merits"},
+    "bloodlines.[].templateAccess.[].merits.[]": {"types": ["string"], "capability": "rules.template-merits"},
+    "bloodlines.[].templateAccess.[].template": {"types": ["string"], "capability": "rules.template-merits"},
     "book": {"types": ["object"], "capability": "catalog.base"},
     "book.id": {"types": ["string"], "capability": "catalog.base"},
     "book.name": {"types": ["string"], "capability": "catalog.base"},
@@ -453,7 +458,8 @@
     "willpower": "catalog.base",
     "discipline": "catalog.base",
     "bloodline": "catalog.base",
-    "clan": "catalog.base"
+    "clan": "catalog.base",
+    "template": "rules.template-merits"
   },
   "merits.[].prerequisitesAnyOf.[].[].kind": {
     "attribute": "catalog.base",

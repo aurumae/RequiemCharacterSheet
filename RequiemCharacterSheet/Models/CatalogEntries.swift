@@ -291,9 +291,11 @@ struct ClanEntry: CatalogEntry {
     let summary: String
     /// Another clan's Merits its members may take.
     let meritAccess: [ClanMeritAccess]
+    /// Merits of another kind of character that its members may take.
+    let templateAccess: [TemplateMeritAccess]
 
     enum CodingKeys: CodingKey {
-        case id, name, nickname, source, favoredAttributes, disciplines, bane, summary, meritAccess
+        case id, name, nickname, source, favoredAttributes, disciplines, bane, summary, meritAccess, templateAccess
     }
 
     init(from decoder: Decoder) throws {
@@ -307,6 +309,7 @@ struct ClanEntry: CatalogEntry {
         bane = try container.decode(ClanBane.self, forKey: .bane)
         summary = try container.decode(String.self, forKey: .summary)
         meritAccess = try container.decode(.meritAccess, default: [])
+        templateAccess = try container.decode(.templateAccess, default: [])
     }
 }
 
@@ -367,6 +370,9 @@ struct BloodlineEntry: CatalogEntry {
     let requiredCovenant: CatalogEntryID?
     /// Another clan's Merits its members may take, e.g. the Icelus with Dream Visions as though Mekhet.
     let meritAccess: [ClanMeritAccess]
+    /// Merits of another kind of character that its members may take, e.g. the Galloi with a Beast's Striking Looks
+    /// (Advanced).
+    let templateAccess: [TemplateMeritAccess]
     /// What members gain on joining besides their Disciplines, if the book gives it a name, e.g. the Annunaku's Home
     /// Sweet Home.
     let gift: BloodlineGift?
@@ -379,7 +385,7 @@ struct BloodlineEntry: CatalogEntry {
 
     enum CodingKeys: CodingKey {
         case id, name, nickname, parentClans, source, summary, disciplines, bane, favoredAttributes, requiredCovenant, meritAccess
-        case gift, clanDisciplinesExcept, countsAs
+        case gift, clanDisciplinesExcept, countsAs, templateAccess
     }
 
     init(from decoder: Decoder) throws {
@@ -398,6 +404,7 @@ struct BloodlineEntry: CatalogEntry {
         gift = try container.decodeIfPresent(BloodlineGift.self, forKey: .gift)
         clanDisciplinesExcept = try container.decodeIfPresent([CatalogEntryID].self, forKey: .clanDisciplinesExcept)
         countsAs = try container.decodeIfPresent(CatalogEntryID.self, forKey: .countsAs)
+        templateAccess = try container.decode(.templateAccess, default: [])
     }
 
     /// The in-clan Disciplines of a member from this clan: the bloodline's own, with the clan's as well for a
@@ -482,6 +489,14 @@ struct CovenantMeritGroup: Decodable, Equatable {
 struct ClanMeritAccess: Decodable, Equatable {
     let merits: [CatalogEntryID]
     let inPlaceOf: CatalogEntryID
+}
+
+/// Members of a clan or bloodline may take these Merits although they are written for another kind of character,
+/// `template`: the Merits' own "template" prerequisite counts as met. Their other prerequisites still apply. E.g. the
+/// Galloi with Striking Looks (Advanced), which Beast: The Primordial gives to Beasts.
+struct TemplateMeritAccess: Decodable, Equatable {
+    let template: String
+    let merits: [CatalogEntryID]
 }
 
 // MARK: - Blood sorcery, Devotions, Coils and Scales
