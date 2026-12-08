@@ -2782,3 +2782,40 @@ PR #18's `f1f7095`. **Shared:** no catalog, font, save format, fixture, Swift pa
 script, workflow or app-code changes. Unrelated IDE/Gradle files are preserved.
 **Follow-up:** the implementation and release items above remain outstanding; the
 status request does not start them or merge PR #18.
+
+
+## 2026-12-08 11:15 UTC · Astra (Android) · Requiem parity first; official Android releases deferred
+
+**User decision:** put official Android releases on the back burner and prioritize
+parity with iOS, starting with Requiem. Recorded this in `docs/design-decisions.md`
+and the README. This supersedes the Forsaken-first priority retained in today's
+11:11 status entry. Preserve Forsaken PR #18 and existing release work; neither
+needs merging or completing to start Requiem parity. Functional device acceptance
+and save protection remain relevant even while Play work is deferred.
+
+Added [the current Requiem parity plan](android-requiem-parity-plan.md), targeting
+iOS `3644f83`, with a pointer from the historical November plan. It maps all eight
+pending capabilities into six steps: ID-safe choices/custom-name protection;
+unofficial content and schema 13; bloodline lineage, in-clan costs and Mysteries;
+Necromancy/Suikast eligibility and casting details; template-Merit access; and
+bloodline Gifts, Style Tags and reference-catalog data. It includes the selected
+identity's details/highlight path as well as saving the correct ID. Android already
+iterates every Style maneuver without rating-based keys; verify the duplicate-dot
+case rather than assuming it needs the iOS fix.
+
+Completion requires strict Requiem save exchange with no pending capabilities,
+new and historical save/XP regression coverage, current UI comparison and an
+installable locally tested candidate. Reference catalog parity does not add combat
+tools that iOS itself lacks. Play listing, policies, production access and delivery
+are not gates. This request is an inventory/plan; no app implementation was changed.
+
+**Validation:** fetched/integrated main, which remains `3644f83`; all five jobs and
+`CI result` passed in main run `48005941264`. Read the latest Android handoff onward
+and checked Swift/Kotlin save, catalog, identity, bloodline, Merit and sorcery paths
+against the declared pending capabilities. Checked document links, whitespace and
+append-only handoff preservation; no app tests rerun for documentation. **Commits:**
+this commit, following status audit `5b61f5b`. **Shared:** no catalog, font, save
+format, fixture, `Package.swift`, script, workflow or app-code changes. Unrelated
+IDE/Gradle files remain preserved. **Follow-up:** begin with ID-safe catalog choices
+and schema-13/unofficial-content support; record capability evidence and any newer
+iOS changes at each milestone. No new rules decision is needed for the listed ports.

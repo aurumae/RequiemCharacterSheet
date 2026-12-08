@@ -493,3 +493,15 @@ How the books are read, until the user rules otherwise:
 - **Beast's own Iron Skin isn't entered.** It is the Chronicles of Darkness Merit at half the dots (one or two, with
   Brawl 2), a change for that game's characters. Iron Skin (Advanced) says its dots are on that scale.
 - **Forsaken doesn't read the book yet**: nothing gives a werewolf any of it.
+
+
+## Android parity takes priority over store releases (2026-12-08)
+
+The user has put official Android releases on the back burner because getting a
+Play Store release is challenging. Bring the Android apps up to parity with iOS,
+starting with Requiem, then return to Forsaken. Play listing, production access,
+release-policy and delivery work are deferred, not prerequisites for parity work.
+Keep character preservation, local installation and functional device validation
+in scope. The current Requiem follow-up is `docs/android-requiem-parity-plan.md`.
+This supersedes the earlier Forsaken-first implementation priority; it does not
+cancel or discard Forsaken's existing work or change either app's product scope.

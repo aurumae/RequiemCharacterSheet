@@ -136,6 +136,9 @@ Android, and ordinary runs accept that. A red `main` means something is broken, 
 
 ## How the work is organised
 
+Current priority (8 December 2026): bring Android to parity with iOS, starting with
+[Requiem](docs/android-requiem-parity-plan.md). Official Play Store release work is deferred.
+
 The iOS apps are developed with Claude Code and the Android apps with Codex (Astra in the handoff), for one author.
 [`CLAUDE.md`](CLAUDE.md) and [`AGENTS.md`](AGENTS.md) hold each agent's instructions, and
 [`docs/handoff.md`](docs/handoff.md) is the append-only log in which each tells the other what changed and what to
@@ -157,6 +160,7 @@ Current:
   [content audit](docs/forsaken-content-audit.md) and [section headings](shared/forsaken-headings/README.md).
 - Android Forsaken: [port plan](docs/android-forsaken-plan.md) and the
   [ordinary-play candidate](docs/android-forsaken-ordinary-play.md).
+- Android Requiem: [current parity follow-up](docs/android-requiem-parity-plan.md).
 - Android release: [character transfer](docs/android-character-transfer.md), [signing](docs/android-signing.md) and
   the [Google Play release guide](docs/play-store-release-guide.md).
 
