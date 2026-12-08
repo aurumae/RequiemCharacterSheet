@@ -6,6 +6,15 @@ Implemented in alpha 8, `0.6.0-alpha.8` (version code 8), following Claude's iOS
 
 Beta 2 reads schemas 1–11 and adds **Export Character** below Import on the home screen, while retaining the per-character menu. Conditions and Condition history travel in the same raw JSON; either requires schema 11. Files without either still write schema 10. Beta 1 cannot import schema 11. The actual Swift-store/Kotlin-store exchange now includes `v11-conditions`. `v12-future.json` is the active refusal fixture; `v11-future.json` is retained as a historical fixture and is no longer a future version.
 
+## December parity update
+
+Requiem `1.0.0-parity.1` (code 12) reads schemas 1–13. It writes schema 13 only
+while Unofficial Content is on, otherwise retaining conditional 10/11/12 output.
+Switching off preserves owned entries and historical XP. The actual store exchange
+includes the v13 unofficial fixture; `v14-future.json` is the active refusal fixture.
+Earlier “future” files remain historical fixtures. Unchanged imports/exports, Keep
+Both and Replace retain the existing preservation guarantees.
+
 ## Using it
 
 - From the library, long-press a character or use its three-dot menu. **Export** opens the Android share sheet. **Save to file** opens the system document picker with the character's suggested `.vtrcharacter` filename.

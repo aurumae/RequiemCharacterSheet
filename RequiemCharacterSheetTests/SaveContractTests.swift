@@ -219,15 +219,18 @@ struct SaveContractTests {
     }
 
     @Test func currentFixturesMatchWhatSwiftWrites() throws {
-        if let path = Self.exchange {
-            let c = Catalog.bundled
-            let ids = ["books": c.books.map(\.id), "disciplines": c.disciplines.all.map(\.id),
+        let c = Catalog.bundled
+        let ids: [String: [String]] = ["books": c.books.map(\.id), "disciplines": c.disciplines.all.map(\.id),
                        "merits": c.merits.all.map(\.id), "clans": c.clans.all.map(\.id),
                        "covenants": c.covenants.all.map(\.id), "banes": c.banes.all.map(\.id),
                        "rituals": c.rituals.all.map(\.id), "devotions": c.devotions.all.map(\.id),
                        "mysteries": c.mysteries.all.map(\.id), "scales": c.scales.all.map(\.id),
                        "archetypes": c.archetypes.all.map(\.id), "bloodlines": c.bloodlines.all.map(\.id), "conditions": c.conditions.all.map(\.id),
-                       "elderBanes": c.elderBanes.all.map(\.id)]
+                       "elderBanes": c.elderBanes.all.map(\.id), "tilts": c.tilts.all.map(\.id),
+                       "weapons": c.weapons.all.map(\.id), "weaponTags": c.weaponTags.all.map(\.id),
+                       "armor": c.armor.all.map(\.id), "equipment": c.equipment.all.map(\.id)]
+        #expect(Set(ids.keys) == Set(["books"] + SaveFixtures.contract.platforms["ios"]!.catalogKinds))
+        if let path = Self.exchange {
             let url = URL(fileURLWithPath: path).appendingPathComponent("catalog-ids.json")
             try encoder.encode(ids).write(to: url)
         }

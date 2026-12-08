@@ -39,7 +39,7 @@ data class CreationState(
 internal val attributeIds = attributeDefinitions.map { it.id }
 internal val coreSkillIds = skillDefinitions.map { it.id }
 
-internal const val CURRENT_SCHEMA = 12
+internal const val CURRENT_SCHEMA = 13
 
 // Seconds since 2001-01-01 UTC. Retain the Double read from disk, including its fraction.
 internal fun foundationNow(): Double = ie.chronicles.core.foundationNow()
@@ -69,6 +69,7 @@ data class CharacterSave(
     val humanity: Int = 7,
     val clanBaneActive: Boolean = false,
     val elderBaneActive: Boolean = false,
+    val showsUnofficialContent: Boolean = false,
     val touchstones: List<Touchstone> = (1..10).map { Touchstone(it) },
     val disciplines: List<Discipline> = emptyList(),
     override val merits: List<Merit> = emptyList(),
@@ -93,6 +94,6 @@ data class CharacterSave(
         require(paidDots.keys.all(::validTraitKey)) { "Invalid paid-dot trait" }
         require(changeLog.all { validTraitKey(it.trait) }) { "Invalid log trait" }
     }
-    val savedSchemaVersion: Int get() = if (elderBaneActive) 12 else if (conditions.isNotEmpty() || changeLog.any { it.trait.startsWith("condition:") }) 11 else 10
+    val savedSchemaVersion: Int get() = if (showsUnofficialContent) 13 else if (elderBaneActive) 12 else if (conditions.isNotEmpty() || changeLog.any { it.trait.startsWith("condition:") }) 11 else 10
     val experiencesAvailable: Int get() = experiences - changeLog.sumOf { it.experiences }
 }

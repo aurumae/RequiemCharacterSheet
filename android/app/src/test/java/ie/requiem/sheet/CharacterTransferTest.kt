@@ -92,7 +92,7 @@ class CharacterTransferTest {
     }
 
     @Test fun swiftFilesImportAndExportByteForByteIncludingLegacyAndLowercaseIdentity() {
-        for (name in listOf("v10-advanced", "v10-guided", "v10-morbus", "v9-guided", "v8-paid", "v11-conditions", "v12-elder-bane")) {
+        for (name in listOf("v10-advanced", "v10-guided", "v10-morbus", "v9-guided", "v8-paid", "v11-conditions", "v12-elder-bane", "v13-unofficial")) {
             val bytes = fixture(name)
             val pending = repo().prepareImport(bytes)
             assertNull(pending.existing)

@@ -27,7 +27,19 @@ private fun CharacterSave.check(rule: JsonObject, catalog: Catalog, merit: BookE
         "discipline" -> PrerequisiteCheck("${named(CatalogKind.disciplines)} $minimum", disciplineRating(id) >= minimum)
         "bloodPotency" -> PrerequisiteCheck("Blood Potency $minimum", bloodPotency >= minimum)
         "notCovenant" -> PrerequisiteCheck("Not a member of the ${named(CatalogKind.covenants)}", covenant.catalog != id)
-        "bloodline" -> PrerequisiteCheck("Bloodline: ${named(CatalogKind.bloodlines)}", bloodline.catalog == id)
+        "bloodline" -> PrerequisiteCheck("Bloodline: ${named(CatalogKind.bloodlines)}", isOfBloodline(id, catalog))
+        "template" -> {
+            if (id == "vampire") PrerequisiteCheck("Kindred", true)
+            else {
+                val grant = if (merit == null) null else listOfNotNull(
+                    catalog.entry(CatalogKind.bloodlines, bloodline), catalog.entry(CatalogKind.clans, clan)
+                ).firstOrNull { source -> source.raw.objects("templateAccess").any {
+                    it.str("template") == id && merit.id in it.strings("merits")
+                } }
+                if (grant != null) PrerequisiteCheck("${if (grant.kind == CatalogKind.bloodlines) "Bloodline" else "Clan"}: ${grant.name}", true)
+                else PrerequisiteCheck("Only for ${rule.str("text") ?: id.replaceFirstChar { it.uppercaseChar() }}s", false, unavailable = true)
+            }
+        }
         "clan" -> {
             val standIn = if (merit == null) null else listOfNotNull(catalog.entry(CatalogKind.bloodlines, bloodline), catalog.entry(CatalogKind.clans, clan))
                 .firstOrNull { source -> source.raw.objects("meritAccess").any { it.str("inPlaceOf") == id && merit.id in it.strings("merits") } }

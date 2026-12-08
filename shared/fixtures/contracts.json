@@ -62,7 +62,7 @@
       }
     },
     "android": {
-      "readSchema": 12,
+      "readSchema": 13,
       "catalogKinds": [
         "disciplines",
         "merits",
@@ -76,7 +76,12 @@
         "scales",
         "archetypes",
         "conditions",
-        "elderBanes"
+        "elderBanes",
+        "tilts",
+        "weapons",
+        "weaponTags",
+        "armor",
+        "equipment"
       ],
       "capabilities": [
         "catalog.base",
@@ -93,49 +98,27 @@
         "rules.bloodline-creation",
         "rules.ritual-teachers",
         "rules.any-coil",
-        "ui.book-sections"
+        "ui.book-sections",
+        "save.unofficial-content",
+        "catalog.unofficial-books",
+        "rules.bloodline-lineage",
+        "rules.necromancy",
+        "rules.template-merits",
+        "catalog.bloodline-gifts",
+        "catalog.style-tags",
+        "catalog.combat-reference"
       ],
-      "pending": {
-        "catalog.combat-reference": {
-          "owner": "Android",
-          "handoff": "docs/handoff.md#2026-11-30-0030-utc--claude-ios--hurt-locker-a-book-both-games-share-with-weapons-armor-and-tilts"
-        },
-        "catalog.style-tags": {
-          "owner": "Android",
-          "handoff": "docs/handoff.md#2026-11-30-0030-utc--claude-ios--hurt-locker-a-book-both-games-share-with-weapons-armor-and-tilts"
-        },
-        "save.unofficial-content": {
-          "owner": "Android",
-          "handoff": "docs/handoff.md#2026-11-30-1445-utc--claude-ios--unofficial-content-in-requiem-schema-13-and-bloodlines-the-resurrected"
-        },
-        "catalog.unofficial-books": {
-          "owner": "Android",
-          "handoff": "docs/handoff.md#2026-11-30-1445-utc--claude-ios--unofficial-content-in-requiem-schema-13-and-bloodlines-the-resurrected"
-        },
-        "catalog.bloodline-gifts": {
-          "owner": "Android",
-          "handoff": "docs/handoff.md#2026-11-30-1445-utc--claude-ios--unofficial-content-in-requiem-schema-13-and-bloodlines-the-resurrected"
-        },
-        "rules.bloodline-lineage": {
-          "owner": "Android",
-          "handoff": "docs/handoff.md#2026-11-30-1445-utc--claude-ios--unofficial-content-in-requiem-schema-13-and-bloodlines-the-resurrected"
-        },
-        "rules.necromancy": {
-          "owner": "Android",
-          "handoff": "docs/handoff.md#2026-11-30-1445-utc--claude-ios--unofficial-content-in-requiem-schema-13-and-bloodlines-the-resurrected"
-        },
-        "rules.template-merits": {
-          "owner": "Android",
-          "handoff": "docs/handoff.md#2026-12-08-0520-utc--claude-ios--beast-the-primordials-merits-and-who-may-take-another-games"
-        }
-      },
+      "pending": {},
       "writers": {
         "plain": 10,
         "conditions": 11,
         "history": 11,
         "elder": 12,
         "elder-and-conditions": 12,
-        "elder-off": 10
+        "elder-off": 10,
+        "unofficial": 13,
+        "unofficial-and-elder": 13,
+        "unofficial-off": 10
       }
     }
   },
@@ -325,40 +308,36 @@
         "ios": {
           "file": "RequiemCharacterSheetTests/CatalogTests.swift",
           "name": "hurtLockerHoldsWeaponsArmorEquipmentAndTilts"
+        },
+        "android": {
+          "file": "android/requiem/src/test/kotlin/ie/requiem/rules/RequiemParityTest.kt",
+          "name": "combatReferenceKindsKeepAllSourceFieldsAndPrecedence"
         }
       },
-      "fallbacks": {
-        "android": {
-          "behavior": "advisory-text",
-          "test": {
-            "file": "android/requiem/src/test/kotlin/ie/requiem/rules/CatalogFallbackTest.kt",
-            "name": "unknownCatalogFieldsAndRuleValuesRemainAdvisoryText"
-          }
-        }
-      }
+      "fallbacks": {}
     },
     "catalog.style-tags": {
       "tests": {
         "ios": {
           "file": "RequiemCharacterSheetTests/CatalogTests.swift",
           "name": "fightingMeritsCarryTheirStyleTags"
+        },
+        "android": {
+          "file": "android/requiem/src/test/kotlin/ie/requiem/rules/RequiemParityTest.kt",
+          "name": "styleTagsAndSameRatingManeuversRemainVisibleAndUnknownCategoriesFollowKnownOnes"
         }
       },
-      "fallbacks": {
-        "android": {
-          "behavior": "advisory-text",
-          "test": {
-            "file": "android/requiem/src/test/kotlin/ie/requiem/rules/CatalogFallbackTest.kt",
-            "name": "unknownCatalogFieldsAndRuleValuesRemainAdvisoryText"
-          }
-        }
-      }
+      "fallbacks": {}
     },
     "save.unofficial-content": {
       "tests": {
         "ios": {
           "file": "RequiemCharacterSheetTests/CatalogTests.swift",
           "name": "unofficialContentIsSavedOnlyWhenOnAndNeedsVersion13"
+        },
+        "android": {
+          "file": "android/requiem/src/test/kotlin/ie/requiem/rules/RequiemParityTest.kt",
+          "name": "unofficialContentUsesSchema13OnlyWhileOnAndPreservesSavedState"
         }
       }
     },
@@ -367,85 +346,65 @@
         "ios": {
           "file": "RequiemCharacterSheetTests/CatalogTests.swift",
           "name": "unofficialBooksLoadLastAndStayOutOfPickersUntilAsked"
+        },
+        "android": {
+          "file": "android/requiem/src/test/kotlin/ie/requiem/rules/RequiemParityTest.kt",
+          "name": "unofficialBooksAreOrderedLabelledAndFilteredWithoutRemovingOwnedTraits"
         }
       },
-      "fallbacks": {
-        "android": {
-          "behavior": "advisory-text",
-          "test": {
-            "file": "android/requiem/src/test/kotlin/ie/requiem/rules/CatalogFallbackTest.kt",
-            "name": "unknownCatalogFieldsAndRuleValuesRemainAdvisoryText"
-          }
-        }
-      }
+      "fallbacks": {}
     },
     "catalog.bloodline-gifts": {
       "tests": {
         "ios": {
           "file": "RequiemCharacterSheetTests/CatalogTests.swift",
           "name": "theResurrectedsBloodlinesHaveTheirGifts"
+        },
+        "android": {
+          "file": "android/requiem/src/test/kotlin/ie/requiem/rules/RequiemParityTest.kt",
+          "name": "bloodlineGiftsAppearInChoicesAndDetailsWithTheirSource"
         }
       },
-      "fallbacks": {
-        "android": {
-          "behavior": "advisory-text",
-          "test": {
-            "file": "android/requiem/src/test/kotlin/ie/requiem/rules/CatalogFallbackTest.kt",
-            "name": "unknownCatalogFieldsAndRuleValuesRemainAdvisoryText"
-          }
-        }
-      }
+      "fallbacks": {}
     },
     "rules.bloodline-lineage": {
       "tests": {
         "ios": {
           "file": "RequiemCharacterSheetTests/CatalogTests.swift",
           "name": "anotherBooksVersionOfABloodlineCountsAsTheOriginal"
+        },
+        "android": {
+          "file": "android/requiem/src/test/kotlin/ie/requiem/rules/RequiemParityTest.kt",
+          "name": "bloodlineLineagePreservesInheritanceAccessAndHistoricalPrices"
         }
       },
-      "fallbacks": {
-        "android": {
-          "behavior": "advisory-text",
-          "test": {
-            "file": "android/requiem/src/test/kotlin/ie/requiem/rules/CatalogFallbackTest.kt",
-            "name": "unknownCatalogFieldsAndRuleValuesRemainAdvisoryText"
-          }
-        }
-      }
+      "fallbacks": {}
     },
     "rules.necromancy": {
       "tests": {
         "ios": {
           "file": "RequiemCharacterSheetTests/CatalogTests.swift",
           "name": "necromancyIsLearnedWithoutACovenant"
+        },
+        "android": {
+          "file": "android/requiem/src/test/kotlin/ie/requiem/rules/RequiemParityTest.kt",
+          "name": "covenantFreeSorceryMatchesCreationCastingFactsAndRecordedRitualPrices"
         }
       },
-      "fallbacks": {
-        "android": {
-          "behavior": "advisory-text",
-          "test": {
-            "file": "android/requiem/src/test/kotlin/ie/requiem/rules/CatalogFallbackTest.kt",
-            "name": "unknownCatalogFieldsAndRuleValuesRemainAdvisoryText"
-          }
-        }
-      }
+      "fallbacks": {}
     },
     "rules.template-merits": {
       "tests": {
         "ios": {
           "file": "RequiemCharacterSheetTests/CatalogTests.swift",
           "name": "aBloodlineOpensAnotherGamesMeritToItsMembers"
+        },
+        "android": {
+          "file": "android/requiem/src/test/kotlin/ie/requiem/rules/RequiemParityTest.kt",
+          "name": "templateMeritGrantsAreScopedAndCreationEnforcesThemWhilePlayWarns"
         }
       },
-      "fallbacks": {
-        "android": {
-          "behavior": "advisory-text",
-          "test": {
-            "file": "android/requiem/src/test/kotlin/ie/requiem/rules/CatalogFallbackTest.kt",
-            "name": "unknownCatalogFieldsAndRuleValuesRemainAdvisoryText"
-          }
-        }
-      }
+      "fallbacks": {}
     }
   },
   "scenarios": {

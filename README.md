@@ -16,7 +16,7 @@ As recorded in this repository on 8 December 2026. Store review and device testi
 
 | | iOS 26 and later, iPhone | Android 16 and later |
 | --- | --- | --- |
-| **Requiem** | 1.4 is on the App Store, and 1.5 was submitted for review on 8 December 2026. The source is 1.6. | `1.0.0-beta.3` (code 11), built for Play testing. It reads every save iOS 1.5 writes except one with unofficial content switched on (schema 13); that switch and seven other capabilities of iOS 1.5 are pending in the save contract. Testing on a phone, a privacy policy and backup rules are still to do before a public release. |
+| **Requiem** | 1.4 is on the App Store, and 1.5 was submitted for review on 8 December 2026. The source is 1.6. | `1.0.0-parity.1` (code 12), a local parity candidate. Reads schemas 1–13 and implements all eight previously pending contract capabilities, plus exact catalog selections. See [the parity work and validation](docs/android-requiem-parity-plan.md). Official Play releases are deferred. |
 | **Forsaken** | 1.0 is on the App Store. The source is 1.1. | Forsaken Preview `0.2.0-preview.2` (code 3). Blank sheets and ordinary play can be edited; guided creation is read-only until phase 4 of [the port plan](docs/android-forsaken-plan.md). |
 
 ## What the apps do
@@ -104,8 +104,7 @@ refuses a file from the other game, and a file from a newer version it can't rea
 
 **Requiem** files are `.vtrcharacter`. Each app writes the lowest schema from 10 that the character needs: 11 with
 Conditions or their history, 12 with an elder clan bane in effect, 13 with unofficial content switched on. That lets
-an older app open any character it can show completely. iOS reads schemas 1–13; Android reads 1–12 until it ports
-the switch. `shared/fixtures/contracts.json` is the contract: it lists the
+an older app open any character it can show completely. Both apps read schemas 1–13. `shared/fixtures/contracts.json` is the contract: it lists the
 capabilities each platform supports, the example characters in `shared/fixtures/characters/` and the scripted
 sequences of play whose results both platforms must match. `shared/catalog-contract.json` does the same for catalog
 fields and rule values. See [Maintaining iOS-first compatibility](docs/ci-contract-policy.md) and the
@@ -136,6 +135,9 @@ Android, and ordinary runs accept that. A red `main` means something is broken, 
 
 ## How the work is organised
 
+Current priority (8 December 2026): bring Android to parity with iOS, starting with
+[Requiem](docs/android-requiem-parity-plan.md). Official Play Store release work is deferred.
+
 The iOS apps are developed with Claude Code and the Android apps with Codex (Astra in the handoff), for one author.
 [`CLAUDE.md`](CLAUDE.md) and [`AGENTS.md`](AGENTS.md) hold each agent's instructions, and
 [`docs/handoff.md`](docs/handoff.md) is the append-only log in which each tells the other what changed and what to
@@ -157,6 +159,7 @@ Current:
   [content audit](docs/forsaken-content-audit.md) and [section headings](shared/forsaken-headings/README.md).
 - Android Forsaken: [port plan](docs/android-forsaken-plan.md) and the
   [ordinary-play candidate](docs/android-forsaken-ordinary-play.md).
+- Android Requiem: [current parity follow-up](docs/android-requiem-parity-plan.md).
 - Android release: [character transfer](docs/android-character-transfer.md), [signing](docs/android-signing.md) and
   the [Google Play release guide](docs/play-store-release-guide.md).
 

@@ -32,6 +32,7 @@ private fun JsonObject.humanityRule(): String = when (str("humanity")) {
     "atLeastRitualDots" -> "Casting a miracle requires Humanity at least equal to its dots."
     "none" -> "No limit on Humanity."
     "breakingPointAtSixMinusDots" -> "Each ritual is a breaking point at Humanity 6 minus its dots or higher: 5+ for one dot, down to 1+ for five."
+    "breakingPointAtSeven" -> "Casting a ritual is a breaking point at Humanity 7 or higher."
     else -> ""
 }
 
@@ -63,8 +64,13 @@ fun CharacterSave.bookDetail(entry: BookEntry, catalog: Catalog, rating: Int = 0
                 e.str("requiredCovenant")?.let { fact("Covenant", catalog.name(CatalogKind.covenants, TraitSource(catalog = it))) }
             }
             if (entry.kind == CatalogKind.clans || entry.kind == CatalogKind.bloodlines) fact("Favoured Attributes", favoredAttributesText(catalog))
-            e.strings("disciplines").takeIf { it.isNotEmpty() }?.let { fact("Disciplines", it.joinToString { id -> catalog.name(CatalogKind.disciplines, TraitSource(catalog = id)) }) }
+            (if (entry.kind == CatalogKind.bloodlines) entry.inClanDisciplines(catalog.entry(CatalogKind.clans, clan)) else e.strings("disciplines"))
+                .takeIf { it.isNotEmpty() }?.let { fact("Disciplines", it.joinToString { id -> catalog.name(CatalogKind.disciplines, TraitSource(catalog = id)) }) }
             e.obj("bane")?.let { fact(it.str("name") ?: "Bane", it.str("summary")) }
+            if (entry.kind == CatalogKind.bloodlines) e.obj("gift")?.let { gift ->
+                fact("Gift", listOfNotNull(gift.str("name"), gift.str("summary")).joinToString(". "))
+                gift.str("page")?.let { page -> fact("Gift source", entry.sourceReference?.copy(page = page)?.citation(catalog.bookMetadata)) }
+            }
         }
         CatalogKind.disciplines -> {
             if (entry.id in inClanDisciplines(catalog)) fact("Clan", "In-clan for ${inClanGroupName(catalog)}")
@@ -102,6 +108,7 @@ fun CharacterSave.bookDetail(entry: BookEntry, catalog: Catalog, rating: Int = 0
                 if (target != null) fact("On your sheet", if (amount >= 0) "Adds $amount to $target" else "Subtracts ${-amount} from $target")
                 if (type == "defenseSkillFromQualifier") fact("On your sheet", "Defense can use ${qualifier ?: "the chosen Skill"} instead of Athletics")
             }
+            e.strings("styleTags").takeIf { it.isNotEmpty() }?.let { fact(if (it.size == 1) "Style Tag" else "Style Tags", it.joinToString(", ")) }
             e.objects("styleManeuvers").forEach { p -> blocks += DetailBlock(p.str("name").orEmpty(), p.str("summary").orEmpty(), dotsText(p.int("dots")), p.int("dots") <= rating) }
         }
         CatalogKind.rituals -> {
@@ -110,9 +117,15 @@ fun CharacterSave.bookDetail(entry: BookEntry, catalog: Catalog, rating: Int = 0
             fact("Rating", "${discipline?.name ?: entry.discipline} ${dotsText(entry.dots)}")
             fact("Target successes", e.str("targetSuccesses"))
             fact("Contested by", e.str("contestedBy")); fact("Resisted by", e.str("resistedBy")); fact("Sacrament", e.str("sacrament"))
+            fact("Material focus", e.str("focus")); fact("Sacrifice", e.str("sacrifice"))
             discipline?.raw?.obj("ritualRules")?.let { r ->
                 val cost = r.obj("castingCost")
-                fact("Casting cost", if (cost?.str("vitae") == "varies") "${entry.dots} Vitae" else cost?.costText())
+                fact("Casting cost", when {
+                    e.str("focus") != null -> "2 Vitae"
+                    e.str("sacrifice") != null -> "1 Vitae"
+                    cost?.str("vitae") == "varies" -> "${entry.dots} Vitae"
+                    else -> cost?.costText()
+                })
                 facts += poolFacts(r.obj("castingPool"), rank >= entry.dots, rank, discipline.name)
             }
             warnings += ritualWarnings(Ritual(entry.source()), catalog)
