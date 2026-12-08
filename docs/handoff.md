@@ -3365,3 +3365,32 @@ pending capabilities; whitespace checks pass. Main re-fetched unchanged at `6dba
 documentation and append-only handoff changed; no app source, catalogs, fonts, save
 schema, fixtures, `Package.swift` or scripts changed. **Follow-up:** validate both
 simulator suites on the revised runner before merging PR #22, then verify main.
+
+
+## 2026-12-08 20:10 UTC · Astra (Android) · Simplify Swift bloodline details for the alternate CI toolchain
+
+The revised ARM run `48148961992` acquired a macOS 15 runner, passed Swift host
+checks and selected an iOS 26 simulator. Xcode 26.3 then reported two compiler
+"unable to type-check this expression in reasonable time" errors in
+`RequiemCatalogChoices.swift`, at the combined bloodline detail facts and picker
+details expressions. This commit replaces chained optional-array concatenation
+with incremental arrays, preserving the same text, order, optional covenant/gift/
+favoured-attribute fields, nil bloodline handling, warnings and selection logic.
+This is an iOS source change to support the alternate CI toolchain, not an Android
+behavior change. It does not establish why the earlier Intel job timed out.
+
+The same run passed exchange on Intel again. Android failed before tests while
+resolving the Kotlin plugin: Maven Central returned HTTP 429 Too Many Requests.
+The preceding run's Android job passed; no Android code or dependency version was
+changed. The next complete validation must rerun Android too. A fifth delayed
+retry of unchanged main is separately queued in the macOS 26 pool.
+
+**Validation:** strict policy passes 17 tests, 12 books, 16 scenarios and zero
+pending capabilities; whitespace checks pass. Reviewed the refactor against the
+original for field order and conditional inclusion. This Linux workspace has no
+Swift compiler/Xcode; hosted app compilation and unit tests remain required.
+Main fetched unchanged at `6dbad46`; all earlier handoff entries remain intact.
+**Commits:** this compiler fix follows `a2fdcd3` and `90374a5`. **Shared:** iOS
+`RequiemCatalogChoices.swift` and handoff changed here; earlier workflow/policy
+changes remain. No catalog, font, save format, fixtures, `Package.swift` or scripts
+changed. **Follow-up:** verify full PR #22 CI before merge and main CI afterward.
