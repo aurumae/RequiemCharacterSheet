@@ -3305,3 +3305,112 @@ and its CI result remains green. **Follow-up:** publish this head, wait for its 
 result, perform the authorized merge and verify main CI. Forsaken contract/exchange,
 guided creation, later catalog ports and physical-device acceptance remain separate
 work; official releases remain deferred.
+
+
+## 2026-12-08 19:23 UTC · Astra (Android) · Recover CI from macOS runner capacity failures
+
+PR #18 merged as `6dbad46` after its selected checks passed; #21's review record
+was included. Main run [48109202388](https://github.com/aurumae/RequiemCharacterSheet/actions/runs/48109202388)
+then failed because GitHub never assigned an iOS runner in three attempts. The
+cancelled jobs have no runner and no executed steps; their annotations identify
+macOS ARM capacity constraints. Android passed, and exchange passed on attempt 2.
+The aggregate correctly failed on missing iOS evidence. The automatic retry limit
+worked as documented; a manual fourth attempt is still queued while preparing this
+fix. This is not an observed app test failure.
+
+This commit changes only the two macOS runner labels in
+`.github/workflows/save-contract.yml`: exchange uses `macos-15-intel` and iOS uses
+`macos-26-intel`. GitHub lists both as supported standard runners, and the macOS 26
+Intel image includes Xcode 26 and iOS 26 simulators. Test commands, job selection,
+required results, retry bounds, permissions and the Requiem UI-test skip remain
+unchanged. Updated `docs/ci-contract-policy.md` with the incident and runner choice.
+
+**Validation:** strict policy passes all 17 tests, 12 books, 16 scenarios and zero
+pending capabilities; whitespace checks pass. Compared the workflow with main to
+verify the only executable changes are the two labels. Actual Intel execution is
+required before merging; local Linux checks cannot establish Xcode compatibility.
+Fetched main again, unchanged at `6dbad46`, and preserved all previous handoff
+entries and unrelated IDE/Gradle files.
+
+**Commits:** this CI fix follows main `6dbad46`, incorporating PR #18 head `8c40798`.
+**Shared:** workflow and CI policy documentation changed; no app source, catalog,
+font, save format, shared fixture, `Package.swift` or script changes. **Follow-up:**
+watch the PR through all selected checks, then verify the merged main run. Runner
+capacity remains external; an unstarted or cancelled job is never a test pass.
+
+
+## 2026-12-08 20:01 UTC · Astra (Android) · Keep iOS simulator checks on ARM in an alternate pool
+
+Correction to the 19:23 entry: the manual fourth attempt of main run `48109202388`
+also received no iOS runner. PR #22 run `48141560461` immediately acquired both
+Intel runners and passed policy, Android, Swift host tests and save exchange, but
+its iOS job exceeded the unchanged 30-minute limit during Requiem's Xcode step;
+Forsaken's Xcode step never started. GitHub then cancelled the job and did not retain
+its step logs, including in the run log ZIP. The annotation confirms the timeout,
+not its internal cause. This is not sufficient evidence to merge Intel iOS or to
+claim an app test failure. Xcode Cloud's archive check passed independently.
+
+This commit retains the proven `macos-15-intel` exchange runner and moves iOS to
+ARM `macos-15`. That pool ran exchange successfully on main's second attempt.
+GitHub's image manifest includes Xcode 26.3 and iOS 26 simulators, but defaults to
+Xcode 16.4 and also contains iOS 18. Set `DEVELOPER_DIR` to the installed Xcode 26.3
+and select an available iOS 26 iPhone explicitly, matching the project's 26.0
+deployment minimum. The iOS test commands, Requiem UI-test skip, 30-minute timeout,
+required results and retry limits remain unchanged. Updated the CI policy document
+to describe this final configuration rather than the unsuccessful Intel iOS trial.
+
+**Validation:** strict policy again passes 17 tests, 12 books, 16 scenarios and zero
+pending capabilities; whitespace checks pass. Main re-fetched unchanged at `6dbad46`.
+**Commits:** this revision follows `90374a5`. **Shared:** only workflow, CI policy
+documentation and append-only handoff changed; no app source, catalogs, fonts, save
+schema, fixtures, `Package.swift` or scripts changed. **Follow-up:** validate both
+simulator suites on the revised runner before merging PR #22, then verify main.
+
+
+## 2026-12-08 20:10 UTC · Astra (Android) · Simplify Swift bloodline details for the alternate CI toolchain
+
+The revised ARM run `48148961992` acquired a macOS 15 runner, passed Swift host
+checks and selected an iOS 26 simulator. Xcode 26.3 then reported two compiler
+"unable to type-check this expression in reasonable time" errors in
+`RequiemCatalogChoices.swift`, at the combined bloodline detail facts and picker
+details expressions. This commit replaces chained optional-array concatenation
+with incremental arrays, preserving the same text, order, optional covenant/gift/
+favoured-attribute fields, nil bloodline handling, warnings and selection logic.
+This is an iOS source change to support the alternate CI toolchain, not an Android
+behavior change. It does not establish why the earlier Intel job timed out.
+
+The same run passed exchange on Intel again. Android failed before tests while
+resolving the Kotlin plugin: Maven Central returned HTTP 429 Too Many Requests.
+The preceding run's Android job passed; no Android code or dependency version was
+changed. The next complete validation must rerun Android too. A fifth delayed
+retry of unchanged main is separately queued in the macOS 26 pool.
+
+**Validation:** strict policy passes 17 tests, 12 books, 16 scenarios and zero
+pending capabilities; whitespace checks pass. Reviewed the refactor against the
+original for field order and conditional inclusion. This Linux workspace has no
+Swift compiler/Xcode; hosted app compilation and unit tests remain required.
+Main fetched unchanged at `6dbad46`; all earlier handoff entries remain intact.
+**Commits:** this compiler fix follows `a2fdcd3` and `90374a5`. **Shared:** iOS
+`RequiemCatalogChoices.swift` and handoff changed here; earlier workflow/policy
+changes remain. No catalog, font, save format, fixtures, `Package.swift` or scripts
+changed. **Follow-up:** verify full PR #22 CI before merge and main CI afterward.
+
+
+## 2026-12-08 20:20 UTC · Astra (Android) · Validate simplified Swift expressions on Intel in parallel
+
+The new PR #22 head `7a37471` passes Android again, clearing the transient Maven
+Central 429; its iOS job is still queued in the macOS 15 ARM pool. To test whether
+the now-simplified Swift expressions also help the earlier Intel timeout, this
+separate candidate restores `macos-26-intel` for iOS with its default Xcode 26,
+retaining the iOS 26 simulator filter, all test commands and the 30-minute limit.
+The earlier missing Intel log means that explanation remains a hypothesis, not a
+proven cause. The existing ARM run is left running for comparison. Only a candidate
+with complete successful checks may be merged; close the unused candidate afterward.
+
+**Validation:** strict policy passes 17 tests, 12 books, 16 scenarios and zero
+pending capabilities; whitespace checks pass. This branch contains exactly the
+same Swift simplification as `7a37471`. **Commits:** this candidate follows `7a37471`,
+`a2fdcd3` and `90374a5`. **Shared:** workflow, CI policy and append-only handoff changed
+here; no further app source, catalog, font, save format, fixture, package or script
+changes. **Follow-up:** compare actual runner/test outcomes before choosing the
+final CI configuration, then verify the merged main run.

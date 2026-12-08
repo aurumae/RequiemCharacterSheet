@@ -19,17 +19,22 @@ extension Character {
     }
 
     var bloodlineDetail: CatalogChoiceDetail? {
-        bloodlineEntry.map { bloodline in
-            CatalogChoiceDetail(title: bloodline.name, summary: bloodline.summary, citation: bloodline.source.citation(), facts: [
-                DetailFact(label: "Parent clan", value: bloodline.parentClansText),
-            ] + (bloodline.requiredCovenant.map { [DetailFact(label: "Covenant", value: Catalog.bundled.covenants.entry($0)?.name ?? $0)] } ?? []) + [
-                DetailFact(label: "Disciplines", value: disciplineNames(bloodline.inClanDisciplines(clan: clanEntry))),
-                DetailFact(label: "Bane", value: "\(bloodline.bane.name). \(bloodline.bane.summary)"),
-            ] + (bloodline.gift.map { [DetailFact(label: "Gift", value: "\($0.name). \($0.summary)")] } ?? [])
-              + (bloodline.favoredAttributes.isEmpty ? [] : [
-                DetailFact(label: "Favoured Attributes", value: favoredAttributesDetail(bloodline.favoredAttributes)),
-            ]))
+        guard let bloodline = bloodlineEntry else { return nil }
+        var facts = [DetailFact(label: "Parent clan", value: bloodline.parentClansText)]
+        if let required = bloodline.requiredCovenant {
+            let covenantName = Catalog.bundled.covenants.entry(required)?.name ?? required
+            facts.append(DetailFact(label: "Covenant", value: covenantName))
         }
+        facts.append(DetailFact(label: "Disciplines", value: disciplineNames(bloodline.inClanDisciplines(clan: clanEntry))))
+        facts.append(DetailFact(label: "Bane", value: "\(bloodline.bane.name). \(bloodline.bane.summary)"))
+        if let gift = bloodline.gift {
+            facts.append(DetailFact(label: "Gift", value: "\(gift.name). \(gift.summary)"))
+        }
+        if !bloodline.favoredAttributes.isEmpty {
+            facts.append(DetailFact(label: "Favoured Attributes", value: favoredAttributesDetail(bloodline.favoredAttributes)))
+        }
+        return CatalogChoiceDetail(title: bloodline.name, summary: bloodline.summary,
+                                   citation: bloodline.source.citation(), facts: facts)
     }
 
     /// One list's favoured Attributes; with a bloodline that has its own, both lists, each marked with its source.
@@ -117,15 +122,25 @@ extension Character {
                 guard covenantSource != .catalog(required), statusStandIn(for: required) == nil else { return nil }
                 return "Members must belong to the \(Catalog.bundled.covenants.entry(required)?.name ?? required)"
             }
+            var details = ["Parent clan: \(parents)"]
+            if let required = bloodline.requiredCovenant {
+                let covenantName = Catalog.bundled.covenants.entry(required)?.name ?? required
+                details.append("Covenant: \(covenantName)")
+            }
+            details.append("Disciplines: \(disciplines)")
+            details.append("Bane: \(bloodline.bane.name)")
+            if let gift = bloodline.gift {
+                details.append("Gift: \(gift.name)")
+            }
+            if !bloodline.favoredAttributes.isEmpty {
+                let attributes = bloodline.favoredAttributes.map(\.name).joined(separator: " or ")
+                details.append("Favoured: \(attributes)")
+            }
             return CatalogPickerItem(
                 id: bloodline.id,
                 name: bloodline.name,
                 summary: bloodline.summary,
-                details: ["Parent clan: \(parents)"]
-                    + (bloodline.requiredCovenant.map { ["Covenant: \(Catalog.bundled.covenants.entry($0)?.name ?? $0)"] } ?? [])
-                    + ["Disciplines: \(disciplines)", "Bane: \(bloodline.bane.name)"]
-                    + (bloodline.gift.map { ["Gift: \($0.name)"] } ?? [])
-                    + (bloodline.favoredAttributes.isEmpty ? [] : ["Favoured: \(bloodline.favoredAttributes.map(\.name).joined(separator: " or "))"]),
+                details: details,
                 warning: fits ? covenantWarning : "A bloodline of the \(parents)",
                 citation: bloodline.source.citation(),
                 isOwned: bloodlineSource == .catalog(bloodline.id)
