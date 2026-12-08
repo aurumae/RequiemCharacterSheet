@@ -37,7 +37,11 @@ fun ForsakenRules.noteOptionGroups(entry: ForsakenEntry): List<ForsakenNoteGroup
         }
     }
 }
-fun ForsakenRules.meritUnavailableReason(entry: ForsakenEntry) = "Only for humans".takeIf { entry.text("category") == "human" }
+fun ForsakenRules.meritUnavailableReason(entry: ForsakenEntry) = when (entry.text("category")) {
+    "human" -> "Only for humans"
+    "supernatural" -> "Only for mortals"
+    else -> null
+}
 fun ForsakenRules.prerequisiteChecks(entry: ForsakenEntry): List<PrerequisiteCheck> {
     val lodges = lodgesTeaching("merits", entry.id)
     val lodgeCheck = if (lodges.isEmpty()) emptyList() else listOf(PrerequisiteCheck(
@@ -57,7 +61,8 @@ fun ForsakenRules.prerequisiteChecks(entry: ForsakenEntry): List<PrerequisiteChe
             else -> PrerequisiteCheck(text ?: id.ifEmpty { p.text("kind").orEmpty() }, null)
         }
     }
-    return lodgeCheck + prerequisiteChecks(entry.fields.objects("prerequisites"),
+    val unavailable = meritUnavailableReason(entry)?.let { listOf(PrerequisiteCheck(it, false, unavailable = true)) }.orEmpty()
+    return unavailable + lodgeCheck + prerequisiteChecks(entry.fields.objects("prerequisites"),
         entry.array("prerequisitesAnyOf").map { group -> (group as? JsonArray).orEmpty().mapNotNull { it as? JsonObject } }, ::check)
 }
 internal fun List<String>.listed(conjunction: String) = when (size) { 0 -> ""; 1 -> first(); else -> dropLast(1).joinToString(", ") + " $conjunction " + last() }

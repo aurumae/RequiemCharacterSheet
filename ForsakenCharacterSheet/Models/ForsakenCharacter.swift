@@ -14,7 +14,7 @@ import ChroniclesCore
 @Observable
 final class ForsakenCharacter: Codable {
     /// The version of the save format this app writes; docs/forsaken-save-format.md describes it key by key, and
-    /// the fixtures in ForsakenCharacterSheetTests/Fixtures pin it. Once a version has shipped, anything new in the
+    /// the fixtures in shared/fixtures/forsaken/characters pin it. Once a version has shipped, anything new in the
     /// file needs the next number, so an older app refuses the file instead of dropping what it can't read.
     /// - 1: the first Forsaken format. Every file has `"game": "forsaken"`.
     static let currentSchemaVersion = 1

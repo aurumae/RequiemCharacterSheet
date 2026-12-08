@@ -146,7 +146,9 @@ class ContractTests(unittest.TestCase):
                     "banes": [{"id": "new-bane", "name": "New bane", "summary": "A description.", "source": {"book": "new", "page": 1}}]}
             path.write_text(json.dumps(book))
             inventory = policy.validate_catalogs(root, self.m, self.catalog)
-            self.assertEqual("new", inventory["books"][-1])
+            self.assertIn("new", inventory["books"])
+            self.assertEqual("vtr2e-core", inventory["books"][0])
+            self.assertLess(inventory["books"].index("new"), inventory["books"].index("nmd-bloodlines-the-resurrected"))
             book["banes"][0]["inventedMechanic"] = True; path.write_text(json.dumps(book))
             with self.assertRaisesRegex(ValueError, "Unclassified catalog field"): policy.validate_catalogs(root, self.m, self.catalog)
             del book["banes"][0]["inventedMechanic"]

@@ -1,0 +1,394 @@
+{
+  "format": 1,
+  "capabilities": {
+    "save.base": {
+      "tests": {
+        "ios": {
+          "file": "ForsakenCharacterSheetTests/ForsakenContractTests.swift",
+          "name": "exchangesSavedCharactersThroughTheProductionStore"
+        },
+        "android": {
+          "file": "android/forsaken/src/test/kotlin/ie/forsaken/rules/ForsakenContractTest.kt",
+          "name": "exchangesSavedCharactersThroughTheProductionStore"
+        }
+      }
+    },
+    "save.creation-state": {
+      "tests": {
+        "ios": {
+          "file": "ForsakenCharacterSheetTests/SaveFormatTests.swift",
+          "name": "openingASavedCreationLeavesItsGrantsAlone"
+        },
+        "android": {
+          "file": "android/forsaken/src/test/kotlin/ie/forsaken/rules/ForsakenSaveTest.kt",
+          "name": "openingASavedCreationLeavesItsGrantsAlone"
+        }
+      }
+    },
+    "catalog.base": {
+      "tests": {
+        "ios": {
+          "file": "ForsakenCharacterSheetTests/ForsakenContractTests.swift",
+          "name": "catalogInventoryMatchesAndroid"
+        },
+        "android": {
+          "file": "android/forsaken/src/test/kotlin/ie/forsaken/rules/ForsakenContractTest.kt",
+          "name": "catalogInventoryMatchesSwift"
+        }
+      }
+    },
+    "catalog.combat-reference": {
+      "tests": {
+        "ios": {
+          "file": "ForsakenCharacterSheetTests/ForsakenCharacterSheetTests.swift",
+          "name": "hurtLockerIsSharedWithRequiem"
+        },
+        "android": {
+          "file": "android/forsaken/src/test/kotlin/ie/forsaken/rules/ForsakenParityTest.kt",
+          "name": "hurtLockerIncludesSharedCombatReferenceAndStyleDetails"
+        }
+      }
+    },
+    "catalog.style-tags": {
+      "tests": {
+        "ios": {
+          "file": "ForsakenCharacterSheetTests/ForsakenCharacterSheetTests.swift",
+          "name": "hurtLockerIsSharedWithRequiem"
+        },
+        "android": {
+          "file": "android/forsaken/src/test/kotlin/ie/forsaken/rules/ForsakenParityTest.kt",
+          "name": "hurtLockerIncludesSharedCombatReferenceAndStyleDetails"
+        }
+      }
+    },
+    "catalog.unofficial-books": {
+      "tests": {
+        "ios": {
+          "file": "ForsakenCharacterSheetTests/ForsakenContractTests.swift",
+          "name": "typedNamesNeverLinkUnofficialEntries"
+        },
+        "android": {
+          "file": "android/forsaken/src/test/kotlin/ie/forsaken/rules/ForsakenParityTest.kt",
+          "name": "unofficialNamesStayCustomAcrossImportWhileExplicitChoicesRetainTheirRules"
+        }
+      }
+    },
+    "rules.merit-warnings": {
+      "tests": {
+        "ios": {
+          "file": "ForsakenCharacterSheetTests/ForsakenCharacterSheetTests.swift",
+          "name": "supernaturalMeritsAreForMortals"
+        },
+        "android": {
+          "file": "android/forsaken/src/test/kotlin/ie/forsaken/rules/ForsakenParityTest.kt",
+          "name": "mortalOnlyMeritsWarnFirstAndOrdinaryPlayCanStillAddThem"
+        }
+      }
+    },
+    "rules.core": {
+      "tests": {
+        "ios": {
+          "file": "ForsakenCharacterSheetTests/ForsakenContractTests.swift",
+          "name": "ordinaryPlayMatchesAndroid"
+        },
+        "android": {
+          "file": "android/forsaken/src/test/kotlin/ie/forsaken/rules/ForsakenContractTest.kt",
+          "name": "ordinaryPlayMatchesSwift"
+        }
+      }
+    },
+    "rules.creation": {
+      "tests": {
+        "ios": {
+          "file": "ForsakenCharacterSheetTests/ForsakenCharacterSheetTests.swift",
+          "name": "guidedCharactersStartWithTheFreeMerits"
+        }
+      }
+    }
+  },
+  "platforms": {
+    "ios": {
+      "readSchema": 1,
+      "catalogKinds": [
+        "auspices",
+        "tribes",
+        "lodges",
+        "archetypes",
+        "gifts",
+        "rites",
+        "merits",
+        "conditions",
+        "fetishes",
+        "kuruthTriggers",
+        "tilts",
+        "weapons",
+        "weaponTags",
+        "armor",
+        "equipment"
+      ],
+      "capabilities": [
+        "save.base",
+        "save.creation-state",
+        "catalog.base",
+        "catalog.combat-reference",
+        "catalog.style-tags",
+        "catalog.unofficial-books",
+        "rules.merit-warnings",
+        "rules.core",
+        "rules.creation"
+      ],
+      "pending": {},
+      "writers": {
+        "plain": 1,
+        "play": 1,
+        "creation": 1
+      }
+    },
+    "android": {
+      "readSchema": 1,
+      "catalogKinds": [
+        "auspices",
+        "tribes",
+        "lodges",
+        "archetypes",
+        "gifts",
+        "rites",
+        "merits",
+        "conditions",
+        "fetishes",
+        "kuruthTriggers",
+        "tilts",
+        "weapons",
+        "weaponTags",
+        "armor",
+        "equipment"
+      ],
+      "capabilities": [
+        "save.base",
+        "save.creation-state",
+        "catalog.base",
+        "catalog.combat-reference",
+        "catalog.style-tags",
+        "catalog.unofficial-books",
+        "rules.merit-warnings",
+        "rules.core"
+      ],
+      "pending": {
+        "rules.creation": {
+          "owner": "Android",
+          "handoff": "docs/android-forsaken-plan.md#current-gaps-reviewed-8-december-2026"
+        }
+      },
+      "writers": {
+        "plain": 1,
+        "play": 1,
+        "creation": 1
+      }
+    }
+  },
+  "saveFields": {
+    "armor": "save.base",
+    "aspirations": "save.base",
+    "aspirations.[]": "save.base",
+    "aspirations.[].id": "save.base",
+    "aspirations.[].text": "save.base",
+    "attributes": "save.base",
+    "attributes.[]": "save.base",
+    "attributes.[].attribute": "save.base",
+    "attributes.[].rating": "save.base",
+    "auspice": "save.base",
+    "auspice.catalog": "save.base",
+    "ballisticArmor": "save.base",
+    "beats": "save.base",
+    "blood": "save.base",
+    "blood.catalog": "save.base",
+    "bone": "save.base",
+    "bone.custom": "save.base",
+    "changeLog": "save.base",
+    "changeLog.[]": "save.base",
+    "changeLog.[].date": "save.base",
+    "changeLog.[].duringCreation": "save.base",
+    "changeLog.[].experiences": "save.base",
+    "changeLog.[].from": "save.base",
+    "changeLog.[].id": "save.base",
+    "changeLog.[].name": "save.base",
+    "changeLog.[].to": "save.base",
+    "changeLog.[].trait": "save.base",
+    "changeLog.[].xpMode": "save.base",
+    "changeLog.[].beats": "save.base",
+    "changeLog.[].event": "save.base",
+    "chronicle": "save.base",
+    "concept": "save.base",
+    "conditions": "save.base",
+    "conditions.[]": "save.base",
+    "conditions.[].addedAt": "save.base",
+    "conditions.[].counter": "save.base",
+    "conditions.[].id": "save.base",
+    "conditions.[].note": "save.base",
+    "conditions.[].source": "save.base",
+    "conditions.[].source.catalog": "save.base",
+    "conditions.[].customBeat": "save.base",
+    "conditions.[].customEffect": "save.base",
+    "conditions.[].customPersistent": "save.base",
+    "conditions.[].customResolution": "save.base",
+    "conditions.[].source.custom": "save.base",
+    "createdAt": "save.base",
+    "essence": "save.base",
+    "experiences": "save.base",
+    "extraMoonGifts": "save.base",
+    "extraMoonGifts.[]": "save.base",
+    "extraMoonGifts.[].dots": "save.base",
+    "extraMoonGifts.[].id": "save.base",
+    "extraMoonGifts.[].source": "save.base",
+    "extraMoonGifts.[].source.catalog": "save.base",
+    "extraMoonGifts.[].facets": "save.base",
+    "extraMoonGifts.[].facets.[]": "save.base",
+    "extraMoonGifts.[].source.custom": "save.base",
+    "facets": "save.base",
+    "facets.[]": "save.base",
+    "facets.[].id": "save.base",
+    "facets.[].source": "save.base",
+    "facets.[].source.catalog": "save.base",
+    "facets.[].active": "save.base",
+    "facets.[].withRenown": "save.base",
+    "facets.[].customGift": "save.base",
+    "facets.[].customKind": "save.base",
+    "facets.[].source.custom": "save.base",
+    "favoredForm": "save.base",
+    "favoredForm.attributes": "save.base",
+    "favoredForm.attributes.[]": "save.base",
+    "favoredForm.drawbacks": "save.base",
+    "favoredForm.drawbacks.[]": "save.base",
+    "favoredForm.drawbacks.[].attribute": "save.base",
+    "favoredForm.drawbacks.[].form": "save.base",
+    "fetishes": "save.base",
+    "fetishes.[]": "save.base",
+    "fetishes.[].id": "save.base",
+    "fetishes.[].note": "save.base",
+    "fetishes.[].source": "save.base",
+    "fetishes.[].source.catalog": "save.base",
+    "fetishes.[].customRating": "save.base",
+    "fetishes.[].source.custom": "save.base",
+    "fleshTouchstone": "save.base",
+    "form": "save.base",
+    "game": "save.base",
+    "harmony": "save.base",
+    "healthTrack": "save.base",
+    "healthTrack.[]": "save.base",
+    "id": "save.base",
+    "kuruthTriggerSet": "save.base",
+    "kuruthTriggerSet.catalog": "save.base",
+    "lodge": "save.base",
+    "lodge.catalog": "save.base",
+    "merits": "save.base",
+    "merits.[]": "save.base",
+    "merits.[].id": "save.base",
+    "merits.[].rating": "save.base",
+    "merits.[].source": "save.base",
+    "merits.[].source.catalog": "save.base",
+    "merits.[].qualifier": "save.base",
+    "merits.[].source.custom": "save.base",
+    "modifiedAt": "save.base",
+    "moonFacets": "save.base",
+    "moonFacets.[]": "save.base",
+    "moonGift": "save.base",
+    "moonGift.custom": "save.base",
+    "name": "save.base",
+    "paidDots": "save.base",
+    "paidDots.*": "save.base",
+    "paidDots.*.*": "save.base",
+    "player": "save.base",
+    "primalUrge": "save.base",
+    "renown": "save.base",
+    "renown.cunning": "save.base",
+    "renown.glory": "save.base",
+    "renown.purity": "save.base",
+    "renownFacetCredits": "save.base",
+    "renownFacetCredits.honor": "save.base",
+    "rites": "save.base",
+    "rites.[]": "save.base",
+    "rites.[].active": "save.base",
+    "rites.[].id": "save.base",
+    "rites.[].source": "save.base",
+    "rites.[].source.catalog": "save.base",
+    "rites.[].customRating": "save.base",
+    "rites.[].source.custom": "save.base",
+    "schemaVersion": "save.base",
+    "showsUnofficialContent": "save.base",
+    "size": "save.base",
+    "skills": "save.base",
+    "skills.[]": "save.base",
+    "skills.[].rating": "save.base",
+    "skills.[].skill": "save.base",
+    "skills.[].specialties": "save.base",
+    "skills.[].specialties.[]": "save.base",
+    "spiritTouchstone": "save.base",
+    "totem": "save.base",
+    "totem.advantages": "save.base",
+    "totem.advantages.[]": "save.base",
+    "totem.advantages.[].detail": "save.base",
+    "totem.advantages.[].dots": "save.base",
+    "totem.advantages.[].id": "save.base",
+    "totem.advantages.[].kind": "save.base",
+    "totem.advantages.[].target": "save.base",
+    "totem.aspiration": "save.base",
+    "totem.ban": "save.base",
+    "totem.name": "save.base",
+    "totem.packPoints": "save.base",
+    "tribe": "save.base",
+    "tribe.catalog": "save.base",
+    "willpowerTrack": "save.base",
+    "willpowerTrack.[]": "save.base",
+    "xpMode": "save.base",
+    "auspice.custom": "save.base",
+    "blood.custom": "save.base",
+    "creation": "save.creation-state",
+    "creation.attributePriorities": "save.creation-state",
+    "creation.attributePriorities.*": "save.creation-state",
+    "creation.freeSkill": "save.creation-state",
+    "creation.grantedRenown": "save.creation-state",
+    "creation.grantedRenown.[]": "save.creation-state",
+    "creation.skillPriorities": "save.creation-state",
+    "creation.skillPriorities.*": "save.creation-state",
+    "huntersAspect": "save.base",
+    "kuruthTriggerSet.custom": "save.base",
+    "kuruthTriggers": "save.base",
+    "kuruthTriggers.common": "save.base",
+    "kuruthTriggers.passive": "save.base",
+    "kuruthTriggers.specific": "save.base",
+    "lodge.custom": "save.base"
+  },
+  "scenarios": {
+    "characters/forsaken-v1-play.json": {
+      "schema": 1,
+      "requires": [
+        "save.base"
+      ],
+      "roles": [
+        "current",
+        "transfer"
+      ]
+    },
+    "characters/forsaken-v1-creation.json": {
+      "schema": 1,
+      "requires": [
+        "save.base",
+        "save.creation-state"
+      ],
+      "roles": [
+        "current",
+        "transfer"
+      ]
+    },
+    "ordinary-play-v1.json": {
+      "schema": 1,
+      "requires": [
+        "save.base",
+        "rules.core"
+      ],
+      "roles": [
+        "action"
+      ]
+    }
+  }
+}

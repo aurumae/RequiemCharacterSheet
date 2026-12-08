@@ -16,17 +16,26 @@ dependencies {
 
 // Read the submitted catalogs and fixtures in place. This is not contract enrollment.
 val catalogs = fileTree("../../ForsakenCharacterSheet/Catalogs") { include("*.json") }
-val sharedCore = file("../../RequiemCharacterSheet/Catalogs/cofd-core.json")
+val sharedBooks = listOf("cofd-core", "hurt-locker").map { file("../../RequiemCharacterSheet/Catalogs/$it.json") }
 tasks.processResources {
     from(catalogs) { into("forsaken-catalogs") }
-    from(sharedCore) { into("forsaken-catalogs") }
+    from(sharedBooks) { into("forsaken-catalogs") }
     doLast {
         destinationDir.resolve("forsaken-catalogs/index.txt").writeText(
-            (catalogs.files + sharedCore).map { it.name }.sorted().joinToString("\n"))
+            (catalogs.files + sharedBooks).map { it.name }.sorted().joinToString("\n"))
     }
 }
-sourceSets.test { resources.srcDir("../../ForsakenCharacterSheetTests/Fixtures") }
+sourceSets.test {
+    resources.srcDir("../../shared/fixtures/forsaken")
+}
 tasks.test {
+    providers.gradleProperty("forsakenContractPlan").orNull?.let { systemProperty("forsakenContractPlan", it) }
+    providers.gradleProperty("forsakenExchangeDir").orNull?.let {
+        systemProperty("forsakenExchangeDir", it)
+        outputs.upToDateWhen { false }
+        outputs.doNotCacheIf("exchanges files with Swift") { true }
+    }
     systemProperty("forsakenCatalogDir", file("../../ForsakenCharacterSheet/Catalogs").absolutePath)
+    systemProperty("forsakenSwiftCatalog", file("../../ForsakenCharacterSheet/Models/ForsakenCatalog.swift").absolutePath)
     systemProperty("headingsDir", file("../../shared/forsaken-headings").absolutePath)
 }

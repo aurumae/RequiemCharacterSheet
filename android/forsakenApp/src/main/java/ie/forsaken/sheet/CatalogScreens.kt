@@ -52,8 +52,11 @@ internal fun CatalogBrowser(catalog: ForsakenCatalog, unofficial: Boolean, open:
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun CatalogDetails(entry: ForsakenEntry, catalog: ForsakenCatalog, dismiss: () -> Unit) {
-    val facts = remember(entry, catalog) { catalogDetails(entry, catalog) }
+internal fun CatalogDetails(entry: ForsakenEntry, catalog: ForsakenCatalog, rules: ForsakenRules? = null, dismiss: () -> Unit) {
+    val facts = remember(entry, catalog, rules) {
+        val checks = if (catalog.entry(CatalogKind.merits, entry.id) == entry) rules?.prerequisiteChecks(entry).orEmpty() else emptyList()
+        checks.filter { it.met == false }.map { DetailText("Prerequisite", it.description) } + catalogDetails(entry, catalog)
+    }
     ModalBottomSheet(onDismissRequest = dismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Color.White) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
             ModalHeading(entry.name, "Done", dismiss)

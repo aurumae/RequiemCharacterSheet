@@ -6,7 +6,8 @@ import kotlinx.serialization.json.*
 enum class CatalogKind(val title: String) {
     auspices("Auspices"), tribes("Tribes"), lodges("Lodges"), archetypes("Blood and Bone"), gifts("Gifts"),
     rites("Rites"), merits("Merits"), conditions("Conditions"), fetishes("Fetishes"),
-    kuruthTriggers("Kuruth Triggers"), tilts("Tilts"),
+    kuruthTriggers("Kuruth Triggers"), tilts("Tilts"), weapons("Weapons"), weaponTags("Weapon Tags"),
+    armor("Armor"), equipment("Equipment"),
 }
 
 /** All fields are retained, including nested effects and text-only rules. */
@@ -29,7 +30,8 @@ class ForsakenCatalog private constructor(files: List<CatalogFile>) {
     val sourceFiles = files.map { it.name }
     val books = files.associate { it.book.id to it.book }
     private val indexes = CatalogKind.entries.associateWith { kind ->
-        CatalogIndex(files.flatMap { it.entries[kind].orEmpty() }, ForsakenEntry::id, ForsakenEntry::name)
+        CatalogIndex(files.flatMap { it.entries[kind].orEmpty() }, ForsakenEntry::id, ForsakenEntry::name,
+            nameLookup = { books[it.source.book]?.official != false })
     }
     private val facets: Map<String, CatalogFacet> = buildMap {
         all(CatalogKind.gifts).forEach { gift -> gift.array("facets").forEach {
@@ -63,7 +65,8 @@ class ForsakenCatalog private constructor(files: List<CatalogFile>) {
                 require(format in setOf("forsaken-catalog", "requiem-catalog")) { "Unsupported catalog $name" }
                 require(raw.getValue("version").jsonPrimitive.int == 1) { "Unsupported catalog version in $name" }
                 CatalogFile(name, CatalogBook.read(raw.getValue("book").jsonObject), CatalogKind.entries.associateWith { kind ->
-                    if (format == "requiem-catalog" && kind !in listOf(CatalogKind.merits, CatalogKind.conditions)) emptyList()
+                    if (format == "requiem-catalog" && kind !in listOf(CatalogKind.merits, CatalogKind.conditions,
+                        CatalogKind.tilts, CatalogKind.weapons, CatalogKind.weaponTags, CatalogKind.armor, CatalogKind.equipment)) emptyList()
                     else (raw[kind.name] as? JsonArray).orEmpty().map { ForsakenEntry(it.jsonObject) }
                 })
             }.sortedWith(compareBy<CatalogFile> { !it.book.official }

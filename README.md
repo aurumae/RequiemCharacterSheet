@@ -111,9 +111,10 @@ fields and rule values. See [Maintaining iOS-first compatibility](docs/ci-contra
 [Android transfer guide](docs/android-character-transfer.md).
 
 **Forsaken** files are `.wtfcharacter`, at schema 1, described in [its save format](docs/forsaken-save-format.md).
-Two saved characters in `ForsakenCharacterSheetTests/Fixtures/` pin the format, and Android's tests read them there.
-Forsaken hasn't joined the contract or the exchange yet, so a green run says nothing about Forsaken parity between
-the platforms.
+The original saved characters now live unchanged in `shared/fixtures/forsaken/characters/`.
+`shared/save-contracts.json` registers both games; Forsaken has its own manifest, catalog contract and
+production-store exchange. Guided creation remains a declared pending Android port; supported-mode success
+does not claim full parity or device acceptance.
 
 ## Continuous integration
 

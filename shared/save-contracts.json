@@ -1,0 +1,136 @@
+{
+  "format": 1,
+  "games": {
+    "requiem": {
+      "manifest": "shared/fixtures/contracts.json",
+      "fixtures": "shared/fixtures",
+      "catalogContract": "shared/catalog-contract.json",
+      "catalogInputs": [
+        "RequiemCharacterSheet/Catalogs/*.json"
+      ],
+      "coreCatalog": "vtr2e-core.json",
+      "catalogFormats": [
+        "requiem-catalog"
+      ],
+      "readers": {
+        "ios": {
+          "file": "RequiemCharacterSheet/Models/Character.swift",
+          "pattern": "currentSchemaVersion\\s*=\\s*(\\d+)"
+        },
+        "android": {
+          "file": "android/requiem/src/main/kotlin/ie/requiem/rules/CharacterSave.kt",
+          "pattern": "CURRENT_SCHEMA\\s*=\\s*(\\d+)"
+        }
+      },
+      "catalogSources": {
+        "ios": "RequiemCharacterSheet/Models/Catalog.swift",
+        "android": "android/requiem/src/main/kotlin/ie/requiem/rules/Catalog.kt"
+      },
+      "swiftModule": "RequiemCharacterSheetTests",
+      "requiredTests": {
+        "ios": [
+          {
+            "file": "RequiemCharacterSheetTests/SaveContractTests.swift",
+            "name": "declarationsMatchActualReaderAndConditionalWriters"
+          },
+          {
+            "file": "RequiemCharacterSheetTests/SaveContractTests.swift",
+            "name": "everyNewerScenarioIsRejectedWithoutChangingStorage"
+          }
+        ],
+        "android": [
+          {
+            "file": "android/requiem/src/test/kotlin/ie/requiem/rules/CompatibilityTest.kt",
+            "name": "declarationsMatchActualReaderAndConditionalWriters"
+          },
+          {
+            "file": "android/app/src/test/java/ie/requiem/sheet/CharacterTransferTest.kt",
+            "name": "everyNewerScenarioIsRejectedWithoutChangingStorage"
+          }
+        ]
+      },
+      "androidModules": [
+        "requiem",
+        "app"
+      ],
+      "catalogOrder": [
+        "vtr2e-core.json"
+      ],
+      "catalogSort": "filename"
+    },
+    "forsaken": {
+      "manifest": "shared/fixtures/forsaken/contracts.json",
+      "fixtures": "shared/fixtures/forsaken",
+      "catalogContract": "shared/forsaken-catalog-contract.json",
+      "catalogInputs": [
+        "ForsakenCharacterSheet/Catalogs/*.json",
+        "RequiemCharacterSheet/Catalogs/cofd-core.json",
+        "RequiemCharacterSheet/Catalogs/hurt-locker.json"
+      ],
+      "coreCatalog": "wtf2e-core.json",
+      "catalogFormats": [
+        "forsaken-catalog",
+        "requiem-catalog"
+      ],
+      "readers": {
+        "ios": {
+          "file": "ForsakenCharacterSheet/Models/ForsakenCharacter.swift",
+          "pattern": "currentSchemaVersion\\s*=\\s*(\\d+)"
+        },
+        "android": {
+          "file": "android/forsaken/src/main/kotlin/ie/forsaken/rules/ForsakenCodec.kt",
+          "pattern": "currentSchema\\s*=\\s*(\\d+)"
+        }
+      },
+      "catalogSources": {
+        "ios": "ForsakenCharacterSheet/Models/ForsakenCatalog.swift",
+        "android": "android/forsaken/src/main/kotlin/ie/forsaken/rules/ForsakenCatalog.kt"
+      },
+      "swiftModule": "ForsakenCharacterSheetTests",
+      "requiredTests": {
+        "ios": [
+          {
+            "file": "ForsakenCharacterSheetTests/ForsakenContractTests.swift",
+            "name": "declarationsMatchActualReaderAndConditionalWriters"
+          },
+          {
+            "file": "ForsakenCharacterSheetTests/ForsakenContractTests.swift",
+            "name": "everyNewerScenarioIsRejectedWithoutChangingStorage"
+          }
+        ],
+        "android": [
+          {
+            "file": "android/forsaken/src/test/kotlin/ie/forsaken/rules/ForsakenContractTest.kt",
+            "name": "declarationsMatchActualReaderAndConditionalWriters"
+          },
+          {
+            "file": "android/forsaken/src/test/kotlin/ie/forsaken/rules/ForsakenContractTest.kt",
+            "name": "everyNewerScenarioIsRejectedWithoutChangingStorage"
+          }
+        ]
+      },
+      "androidModules": [
+        "forsaken",
+        "forsakenApp"
+      ],
+      "sharedBooksSource": "ForsakenCharacterSheet/Models/ForsakenCatalog.swift",
+      "catalogOrder": [
+        "wtf2e-core.json",
+        "cofd-core.json"
+      ],
+      "catalogSort": "stem"
+    }
+  },
+  "fixtureMoves": [
+    {
+      "from": "ForsakenCharacterSheetTests/Fixtures/forsaken-v1-play.json",
+      "to": "shared/fixtures/forsaken/characters/forsaken-v1-play.json",
+      "sha256": "21767e18dd701730f2ce4c310034ab6b4c63a56113bec93f9019818d84f87a5b"
+    },
+    {
+      "from": "ForsakenCharacterSheetTests/Fixtures/forsaken-v1-creation.json",
+      "to": "shared/fixtures/forsaken/characters/forsaken-v1-creation.json",
+      "sha256": "5dd22093bf972886d19efd0b99a7909b8724c01d11c4c9a8926c9053a540a221"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import kotlinx.serialization.json.*
 
 data class DetailText(val title: String, val text: String)
 
-/** Catalog prose and facts only. Numeric effects/prerequisites are not evaluated by the preview. */
+/** Catalog prose and facts; character-dependent checks are supplied by the sheet. */
 fun catalogDetails(entry: ForsakenEntry, catalog: ForsakenCatalog): List<DetailText> = buildList {
     fun line(label: String, text: String?) { if (!text.isNullOrBlank()) add(DetailText(label, text)) }
     line("", entry.summary)
@@ -23,6 +23,7 @@ fun catalogDetails(entry: ForsakenEntry, catalog: ForsakenCatalog): List<DetailT
     if (entry.flag("persistent")) line("", "Persistent Condition")
     if (entry.flag("repeatable")) line("", "May be taken more than once")
     line("Ratings", entry.strings("ratings").joinToString(", "))
+    line("Style Tag(s)", entry.strings("styleTags").joinToString(", "))
     line("Skills", entry.strings("skills").joinToString(", ", transform = ::traitName))
     line("Secondary Renown", entry.strings("secondaryRenown").joinToString(", ", transform = ::traitName))
     line("Forms", entry.strings("effectForms").joinToString(", ", transform = ::traitName))

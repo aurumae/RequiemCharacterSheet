@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F056A0010000000000000001 /* forsaken-fixtures in Resources */ = {isa = PBXBuildFile; fileRef = F056A0010000000000000002 /* forsaken-fixtures */; };
 		A1F143D41BC34BF6B184F400 /* SaveContractTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F143D41BC34BF6B184F401 /* SaveContractTests.swift */; };
 		A1F143D41BC34BF6B184F402 /* fixtures in Resources */ = {isa = PBXBuildFile; fileRef = A1F143D41BC34BF6B184F403 /* fixtures */; };
 		BC2B442430965FB100720F0C /* CharacterDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC2B442330965FB100720F0C /* CharacterDecodingTests.swift */; };
@@ -224,6 +225,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		F056A0010000000000000002 /* forsaken-fixtures */ = {isa = PBXFileReference; lastKnownFileType = folder; name = forsaken-fixtures; path = shared/fixtures/forsaken; sourceTree = SOURCE_ROOT; };
 		A1F143D41BC34BF6B184F401 /* SaveContractTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveContractTests.swift; sourceTree = "<group>"; };
 		A1F143D41BC34BF6B184F403 /* fixtures */ = {isa = PBXFileReference; lastKnownFileType = folder; name = fixtures; path = shared/fixtures; sourceTree = SOURCE_ROOT; };
 		BC2B442330965FB100720F0C /* CharacterDecodingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterDecodingTests.swift; sourceTree = "<group>"; };
@@ -645,6 +647,7 @@
 				BC2B447B309AC93B00720F0C /* CreationTests.swift */,
 				A1F143D41BC34BF6B184F401 /* SaveContractTests.swift */,
 				A1F143D41BC34BF6B184F403 /* fixtures */,
+				F056A0010000000000000002 /* forsaken-fixtures */,
 				BC2B4485309C0E9200720F0C /* BloodlineTests.swift */,
 				BCAFCCDB309EA90A00A5D9F1 /* SpecialtyTests.swift */,
 				BC460D9430A194F00062F53F /* ConditionTests.swift */,
@@ -873,6 +876,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F056A0010000000000000001 /* forsaken-fixtures in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

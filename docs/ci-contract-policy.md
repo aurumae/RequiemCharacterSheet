@@ -1,16 +1,21 @@
 # Maintaining iOS-first compatibility
 
-The implemented contract is `shared/fixtures/contracts.json`. Both test suites read
-it. `shared/catalog-contract.json` classifies catalog fields, their types and rule
-values. `scripts/contract_policy.py` validates these declarations against the code,
-catalogs, fixtures, PR base and executed test reports. Ordinary additive books need
-no source-code count update.
+`shared/save-contracts.json` registers Requiem and Forsaken independently. Each game
+has a manifest, catalog contract, fixture root, reader probes and suite-qualified
+capability evidence. Requiem retains `shared/fixtures/contracts.json` and
+`shared/catalog-contract.json`; Forsaken uses `shared/fixtures/forsaken/contracts.json`
+and `shared/forsaken-catalog-contract.json`. Every fixture has exactly one owner;
+metadata is excluded explicitly, and existing fixtures remain immutable. Ordinary
+additive books need no source-code count update. Each game's catalog order follows
+its Swift loader, including their different Dark Eras filename ordering.
 
 Run `scripts/check-save-contract` for supported bidirectional exchange, or add
 `--strict` when claiming current cross-platform parity. This runs the complete Swift
 host suite, Kotlin rules and Android storage suites, then Swift consumption of real
 Android exports. Reports, the selected scenarios and produced files stay under
 `.contract-reports/`. `REQUIEM_REPORT_DIR` can choose another artifact directory.
+Use `--game requiem` or `--game forsaken` to limit an exchange; the default runs all
+enrolled games. Per-game plans, inventories and exports have separate directories.
 The same generated plan controls both producers and consumers. Local supported tests
 still run even when their external exchange is not selected.
 
@@ -26,13 +31,19 @@ Android hasn't caught up.
   run's default) claims parity, and the policy unit tests must never assert it of the live manifest.
 - A test named in the manifest can be renamed on iOS, with the manifest updated in the same commit. The PR-base
   comparison rejects a renamed capability test, so do it in a push to `main`.
-- Forsaken is outside the contract until phase 3's canonical writer/rules and coordinated enrollment. Android's
-  phase 2 `:forsaken` module tests decoding and raw transfer only. Its catalogs aren't validated here and its
-  fixtures must stay out of `shared/fixtures/`, where every file has to be classified as a Requiem scenario. Its
-  own rules tests, with the fixtures that pin its save format (`docs/forsaken-save-format.md`), run in the `ios` job,
-  and since 18 November in `swift test` too, as `Package.swift` builds Forsaken's models on the host.
-  Android reads those fixtures in place in its viewer/storage tests. This does not certify Forsaken parity or
-  add it to the Requiem exchange. The `android` job builds, tests, lints and packages both Android applications.
+- Forsaken's schema-1 reader/writer, raw transfer, ordinary-play store edits and
+  shared catalogs are enrolled. Guided creation is explicitly pending on Android;
+  its saved state is preserved and imported creation sheets remain read-only until
+  the editing port lands. Codec preservation does not claim creation behavior.
+  The two original fixtures moved byte-for-byte to `shared/fixtures/forsaken/characters/`;
+  the registry records their source paths and hashes. The policy only permits that
+  specific adoption move, never a general rewrite bypass.
+- Forsaken exchange exercises Swift's production file store, Kotlin's production
+  file store and Swift's consumer, including an action trace with explicit prices,
+  refunds, Renown credits, wounds, specialties, lodge lore and Conditions. Missing
+  exports, missing reports, skipped/failed tests, wrong-game evidence or an incomplete
+  consumer receipt fail the run. Both Android apps' tests and both iOS suites remain
+  required when selected.
 
 ## Adding an iOS feature before its Android port
 
@@ -145,3 +156,14 @@ red: re-run it later with `gh run rerun <run id> --failed`. The decision is in t
 The retry workflow's own runs are listed on `main`, so name the workflow when asking for the latest result:
 `gh run list --workflow save-contract.yml --branch main --limit 1`. To see what it would do with a run without
 re-running it: `python3 scripts/ci_retry.py <run id> --dry-run`, or run the workflow by hand with a run id.
+
+## CI actions and maintenance
+
+The December Forsaken enrollment updates deprecated Node 20 actions to verified
+Node 24 releases, pinned by commit: [checkout 7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1),
+[setup-java 6.3.0](https://github.com/actions/setup-java/releases/tag/v6.3.0) and
+[upload-artifact 7.0.2](https://github.com/actions/upload-artifact/releases/tag/v7.0.2).
+Java compiler annotations stay enabled explicitly. Runner pools, Java 21, the iOS
+UI-test exclusion, required result aggregation and bounded infrastructure retries
+are retained. Review supported images/toolchains, action runtimes and timeout
+headroom with future build changes; do not broaden retries to mask test failures.

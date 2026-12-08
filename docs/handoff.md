@@ -3450,3 +3450,52 @@ are checked before publication. **Commits:** this documentation commit follows
 Unrelated IDE/Gradle files are preserved. **Follow-up:** finish phase 3's registry,
 catalog catch-up and exchange, then phase 4 guided creation for all three factions,
 then acceptance. This status request does not start those implementation tasks.
+
+
+## 2026-12-08 21:30 UTC · Astra (Android) · Enroll Forsaken catalogs and ordinary-play save exchange
+
+The user authorized the remaining parity stages, followed by their S24 FE testing.
+Merged review PR #24 as `72aca1b`; main run `48161062372` passed all required jobs.
+This first implementation stage adds Hurt Locker and shared combat-reference kinds,
+Style Tags, mortal/human Merit warnings in play/details, ordinary-play selection
+with warnings, and unofficial typed-name lookup protection. Totem-granted choices
+retain the reference's availability restriction. Catalog resource tests now compare
+with Swift's shared-book declaration, so another iOS-only book cannot pass unnoticed.
+
+`shared/save-contracts.json` now registers both games. Requiem keeps its paths,
+capability IDs, scenarios and inventory. Forsaken has separate save/catalog contracts,
+source/reader/writer probes and suite-qualified evidence. Exact fixture ownership,
+immutable history, registry regression checks and complete consumer receipts prevent
+wrong-game tests, missing exports or missing consumers from passing. The original
+Forsaken fixtures moved byte-for-byte to `shared/fixtures/forsaken/characters/`; the
+registry pins their original paths/hashes. Updated SwiftPM/Xcode resource lookup,
+both Android apps' fixture inputs, and Requiem's foreign-game refusal test paths.
+
+Added production-store Swift/Kotlin exchange tests and a versioned ordinary-play
+action sequence with explicit prices/refunds, Renown Facet credits, active effects,
+shifting wounds, Specialty changes, lodge lore and Conditions. The driver defaults
+to all games and supports `--game`; existing Requiem environment overrides remain.
+Guided creation behavior is declared pending on Android; preservation of imported
+creation state is separately supported. The editor remains read-only for those
+files until phase 4. No save schema or catalog content was changed.
+
+CI now collects both games' evidence and uses pinned Node 24 releases of checkout
+7.0.1, setup-java 6.3.0 and upload-artifact 7.0.2 (official release references in
+`docs/ci-contract-policy.md`). Java compiler annotations stay enabled; runner pools,
+required checks, timeout, UI-test exclusion and bounded capacity retries remain.
+
+**Validation:** 24 policy tests pass; Requiem has 12 books/16 scenarios/no pending
+capabilities, Forsaken 10 books/three scenarios/creation pending. All 159 local JVM
+tests pass (6 core, 82 Requiem, 51 Forsaken, 13 Requiem storage, 7 Forsaken storage).
+Forsaken debug/release lint, debug/test APKs and unsigned release bundle pass.
+Requiem inventory matches the previous successful main exchange exactly. Fixture
+hashes, whitespace and append-only history are checked. Hosted Swift compilation,
+bidirectional exchange and both iOS suites remain required on this PR; Linux cannot
+claim those checks. Local logs: `/tmp/forsaken-contract-validation.log` and
+`/tmp/forsaken-contract-policy/`. **Commits:** this commit follows `72aca1b`,
+`45c9821`, `d7884c0` and `6dbad46`. **Shared:** new registry/manifests and action
+fixture; byte-preserving fixture move; Swift tests, Xcode project, `Package.swift`,
+scripts, workflows and documentation changed. Production Swift only has a corrected
+fixture-path comment. No font/artwork or save-format change. Unrelated IDE/Gradle
+files are preserved. **Follow-up:** pass hosted validation, implement guided creation
+for all factions, then produce the S24 FE test build and acceptance checklist.

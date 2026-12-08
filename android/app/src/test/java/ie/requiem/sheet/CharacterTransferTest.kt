@@ -19,7 +19,7 @@ class CharacterTransferTest {
         val original = store.importCharacter(store.prepareImport(fixture()))
         val message = "This character is from another game. Open it in that game's app."
         val forsaken = listOf("play", "creation").map {
-            javaClass.getResource("/forsaken-v1-$it.json")!!.readBytes()
+            javaClass.getResource("/forsaken/characters/forsaken-v1-$it.json")!!.readBytes()
         }
         val unknown = """{"game":"unreleased-game","schemaVersion":999,"name":"Other game"}""".toByteArray()
         for (bytes in forsaken + listOf(unknown)) {

@@ -8,7 +8,7 @@ import org.junit.Test
 class ForsakenReaderTest {
     private val catalog = ForsakenCatalog.bundled
     private val codec = ForsakenPreviewCodec(catalog)
-    private fun fixture(name: String) = javaClass.getResource("/forsaken-v1-$name.json")!!.readText()
+    private fun fixture(name: String) = javaClass.getResource("/characters/forsaken-v1-$name.json")!!.readText()
 
     @Test fun submittedFixturesCoverEverySchemaOneFieldAndRawSnapshotRetainsThem() {
         val keys = setOf("play", "creation").flatMap { name ->

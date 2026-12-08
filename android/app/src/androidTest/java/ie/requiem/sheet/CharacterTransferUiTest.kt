@@ -176,7 +176,7 @@ class CharacterTransferUiTest {
         val directory = File(context.filesDir, "Characters")
         val before = directory.listFiles()?.associate { it.name to it.readBytes().toList() }.orEmpty()
         val foreign = listOf("play", "creation").map { name ->
-            instrumentation.context.assets.open("forsaken-v1-$name.json").use { it.readBytes() }
+            instrumentation.context.assets.open("forsaken/characters/forsaken-v1-$name.json").use { it.readBytes() }
         } + listOf("""{"game":"unknown","name":"Other","schemaVersion":999}""".toByteArray())
         for (bytes in foreign) {
             receive(bytes)

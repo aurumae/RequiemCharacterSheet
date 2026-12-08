@@ -11,6 +11,7 @@ import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+import contract_registry as registry
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = "shared/fixtures/contracts.json"
@@ -52,7 +53,7 @@ def select(manifest, strict=False):
                        for p, v in platforms.items()}}
 
 
-def validate_manifest(root, m):
+def validate_manifest(root, m, config=registry.REQUIEM, game="requiem"):
     require(m["format"] == 1 and set(m["platforms"]) == {"ios", "android"}, "Unknown contract manifest format/platform")
     capabilities = set(m["capabilities"])
     require(set(m["saveFields"].values()) <= capabilities, "Unknown save-field capability")
@@ -68,23 +69,24 @@ def validate_manifest(root, m):
             handoff = gap["handoff"].split("#")[0]
             require((root / handoff).is_file(), f"Missing handoff: {handoff}")
         require(v["readSchema"] >= max(v["writers"].values()), f"{p} writes unreadable saves")
-    kotlin = next(root.glob("android/*/src/main/kotlin/ie/requiem/rules/CharacterSave.kt"))
-    swift = root / "RequiemCharacterSheet/Models/Character.swift"
-    for p, text, pattern in [("android", kotlin.read_text(), r"CURRENT_SCHEMA\s*=\s*(\d+)"),
-                             ("ios", swift.read_text(), r"currentSchemaVersion\s*=\s*(\d+)")]:
-        require(int(re.search(pattern, text)[1]) == m["platforms"][p]["readSchema"], f"{p} decoder disagrees with manifest")
-    kotlin_catalog = next(root.glob("android/*/src/main/kotlin/ie/requiem/rules/Catalog.kt")).read_text()
-    kotlin_kinds = re.search(r"enum class CatalogKind\s*\{([^}]+)", kotlin_catalog)[1]
-    swift_kinds = re.findall(r"let (\w+): CatalogIndex<", (root / "RequiemCharacterSheet/Models/Catalog.swift").read_text())
-    require(set(re.findall(r"\w+", kotlin_kinds)) == set(m["platforms"]["android"]["catalogKinds"]), "Android catalog declarations disagree")
+    for p, probe in config["readers"].items():
+        match = re.search(probe["pattern"], (root / probe["file"]).read_text())
+        require(match and int(match[1]) == m["platforms"][p]["readSchema"], f"{game}/{p} decoder disagrees with manifest")
+        for ref in config["requiredTests"][p]: test_reference(root, ref)
+    kotlin_catalog = (root / config["catalogSources"]["android"]).read_text()
+    kotlin_kinds = re.search(r"enum class CatalogKind(?:\([^)]*\))?\s*\{([^}]+)", kotlin_catalog)[1]
+    names = re.findall(r"(\w+)\s*\(", kotlin_kinds) if "(" in kotlin_kinds else re.findall(r"\w+", kotlin_kinds)
+    swift_kinds = re.findall(r"let (\w+): CatalogIndex<", (root / config["catalogSources"]["ios"]).read_text())
+    require(set(names) == set(m["platforms"]["android"]["catalogKinds"]), "Android catalog declarations disagree")
     require(set(swift_kinds) == set(m["platforms"]["ios"]["catalogKinds"]), "iOS catalog declarations disagree")
-    files = {str(p.relative_to(root / "shared/fixtures")) for p in (root / "shared/fixtures").rglob("*.json") if p.name != "contracts.json"}
+    files = registry.fixture_files(root, config)
     require(files == {p for p in m["scenarios"] if p.endswith(".json")}, "Every fixture/action file must be classified")
     for path, s in m["scenarios"].items():
         require(set(s["requires"]) <= capabilities, f"Unknown requirements: {path}")
         require(set(s["roles"]) <= {"current", "historical", "transfer", "action", "generated"}, f"Unknown scenario role: {path}")
         if path.startswith("characters/"):
-            data = read(root, "shared/fixtures/" + path)
+            data = read(root, config["fixtures"] + "/" + path)
+            require(data.get("game", "requiem") == game, f"Wrong fixture game: {game}/{path}")
             require(data.get("schemaVersion", 1) == s["schema"], f"Wrong schema metadata: {path}")
             if "current" in s["roles"]:
                 def fields(value, field=""):
@@ -114,7 +116,7 @@ def value_type(value):
     return "string"
 
 
-def validate_catalogs(root, manifest, contract):
+def validate_catalogs(root, manifest, contract, config=registry.REQUIEM, game="requiem"):
     fields = contract["fields"]
     capabilities = manifest["capabilities"]
     def classified(cap, path):
@@ -139,13 +141,13 @@ def validate_catalogs(root, manifest, contract):
             enums = contract["enumCapabilities"][path]
             require(str(value) in enums, f"Unclassified rule value: {path}={value}")
             require(enums[str(value)] in capabilities, f"Unknown rule capability: {path}={value}")
-    files = sorted((root / "RequiemCharacterSheet/Catalogs").glob("*.json"), key=lambda p: (p.name != "vtr2e-core.json", p.name))
-    require(files and files[0].name == "vtr2e-core.json", "Missing Requiem core catalog")
+    files = registry.catalog_files(root, config)
+    require(files and files[0].name == config["coreCatalog"], f"Missing {game} core catalog")
     books, entries = {}, {}
     kinds = set().union(*(set(v["catalogKinds"]) for v in manifest["platforms"].values()))
     for f in files:
         data = json.loads(f.read_text())
-        require(data.get("format") == "requiem-catalog" and data.get("version") == 1, f"Invalid catalog format: {f.name}")
+        require(data.get("format") in config["catalogFormats"] and data.get("version") == 1, f"Invalid catalog format: {f.name}")
         walk(data)
         book = data["book"]
         require(book["id"] not in books and book["name"].strip(), f"Duplicate/empty book: {f.name}")
@@ -163,7 +165,7 @@ def validate_catalogs(root, manifest, contract):
                 entries.setdefault(kind, {}).setdefault(e["id"], e)  # first/core wins, like both apps
     def reference(kind, value, where):
         require(value in entries.get(kind, {}), f"Unknown {kind} reference {value}: {where}")
-    prerequisite_kinds = {"clan":"clans", "bloodline":"bloodlines", "covenant":"covenants", "notCovenant":"covenants", "merit":"merits", "discipline":"disciplines"}
+    prerequisite_kinds = {"clan":"clans", "bloodline":"bloodlines", "covenant":"covenants", "notCovenant":"covenants", "merit":"merits", "discipline":"disciplines", "tribe":"tribes", "notTribe":"tribes", "auspice":"auspices"}
     for kind, group in entries.items():
         for id, e in group.items():
             require(e["source"]["book"] in books, f"Unknown source book: {id}")
@@ -186,17 +188,33 @@ def validate_catalogs(root, manifest, contract):
                             f"{merit} is not a {rule['template']} Merit: {id}")
             # A Ritual Discipline no covenant keeps to itself names none, e.g. Necromancy
             if "covenant" in e.get("ritualRules", {}): reference("covenants", e["ritualRules"]["covenant"], id)
+            if game == "forsaken":
+                for key, target in {"moonGift":"gifts", "replaces":"gifts", "auspice":"auspices"}.items():
+                    if key in e: reference(target, e[key], id)
+                for key, target in {"giftAffinities":"gifts", "auspices":"auspices", "tribes":"tribes", "merits":"merits", "rites":"rites", "fetishes":"fetishes"}.items():
+                    for value in e.get(key, []): reference(target, value, id)
+                for aspect in e.get("huntersAspects", []) + ([e["huntersAspect"]] if isinstance(e.get("huntersAspect"), dict) else []):
+                    reference("conditions", aspect["condition"], id)
+                for tag in e.get("tags", []):
+                    if kind == "weapons": reference("weaponTags", tag["id"], id)
+                facet_ids = set()
+                for facet in e.get("facets", []):
+                    require(facet["id"] not in facet_ids and facet["source"]["book"] in books, f"Invalid facet: {id}/{facet['id']}")
+                    facet_ids.add(facet["id"])
     return {"books": list(books), **{k: list(entries.get(k, {})) for k in kinds}}
 
 
-def check_base(root, base, m, catalog):
+def check_base(root, base, m, catalog, config=registry.REQUIEM):
     def git(*args): return subprocess.check_output(["git", "-C", str(root), *args])
     paths = git("ls-tree", "-r", "--name-only", base, "shared/fixtures").decode().splitlines()
+    old_registry = git("ls-tree", "--name-only", base, registry.REGISTRY).decode().strip()
+    old_configs = json.loads(git("show", f"{base}:{registry.REGISTRY}"))["games"] if old_registry else {"requiem": registry.REQUIEM}
+    metadata = {c["manifest"] for c in old_configs.values()}
     for path in paths:
-        if path != MANIFEST and path.endswith(".json"):
+        if path not in metadata and path.endswith(".json"):
             require((root / path).is_file() and (root / path).read_bytes() == git("show", f"{base}:{path}"), f"Historical fixture changed: {path}; add a versioned example")
-    if MANIFEST not in paths: return  # first adoption still protects historical fixtures
-    old = json.loads(git("show", f"{base}:{MANIFEST}"))
+    if config["manifest"] not in paths: return  # first adoption still protects historical fixtures
+    old = json.loads(git("show", f"{base}:{config['manifest']}"))
     for p, v in old["platforms"].items():
         new = m["platforms"][p]
         require(v["readSchema"] <= new["readSchema"], f"{p} dropped readable schema support")
@@ -210,25 +228,26 @@ def check_base(root, base, m, catalog):
         for p in old["platforms"]:
             if cap in old["platforms"][p]["capabilities"]:
                 require(definition["tests"][p]["name"] == m["capabilities"][cap]["tests"][p]["name"], f"Removed capability test: {p}/{cap}")
-    old_catalog = json.loads(git("show", f"{base}:{CATALOG}"))
+    old_catalog = json.loads(git("show", f"{base}:{config['catalogContract']}"))
     for path, declaration in old_catalog["fields"].items():
         require(catalog["fields"].get(path) == declaration, f"Existing catalog contract changed: {path}")
     for path, values in old_catalog["enumCapabilities"].items():
         require(values.items() <= catalog["enumCapabilities"].get(path, {}).items(), f"Existing rule classification changed: {path}")
 
 
-def evidence(root, manifest, platform, reports):
+def evidence(root, manifest, platform, reports, config=registry.REQUIEM):
     passed = set()
     for path in reports:
         for test in ET.parse(path).getroot().iter("testcase"):
             if not any(test.find(tag) is not None for tag in ("failure", "error", "skipped")):
-                passed.add(test.get("name", "").split("(")[0])
+                passed.add((test.get("classname", ""), test.get("name", "").split("(")[0]))
     require(passed, f"No executed {platform} tests in evidence")
-    expected = {manifest["capabilities"][cap]["tests"][platform]["name"] for cap in manifest["platforms"][platform]["capabilities"]}
-    expected |= {"declarationsMatchActualReaderAndConditionalWriters", "everyNewerScenarioIsRejectedWithoutChangingStorage"}
+    refs = [manifest["capabilities"][cap]["tests"][platform] for cap in manifest["platforms"][platform]["capabilities"]]
+    refs += config["requiredTests"][platform]
     for cap in manifest["platforms"][platform]["pending"]:
         fallback = manifest["capabilities"][cap].get("fallbacks", {}).get(platform)
-        if fallback: expected.add(fallback["test"]["name"])
+        if fallback: refs.append(fallback["test"])
+    expected = {registry.test_identity(root, config, platform, ref) for ref in refs}
     require(expected <= passed, f"Supported {platform} capabilities lack passing tests: {sorted(expected - passed)}")
 
 
@@ -240,26 +259,46 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("--evidence", choices=["ios", "android"])
     parser.add_argument("--reports", nargs="*", type=Path, default=[])
+    parser.add_argument("--game", help="Limit checks to one enrolled game (default: all)")
     args = parser.parse_args()
-    m, catalog = read(args.root, MANIFEST), read(args.root, CATALOG)
-    validate_manifest(args.root, m)
-    inventory = validate_catalogs(args.root, m, catalog)
-    if args.base: check_base(args.root, args.base, m, catalog)
-    plan = select(m, args.strict)
-    if args.evidence: evidence(args.root, m, args.evidence, args.reports)
-    if args.output:
-        args.output.mkdir(parents=True, exist_ok=True)
-        (args.output / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
-        (args.output / "inventory.json").write_text(json.dumps(inventory, indent=2) + "\n")
-        lines = ["# Compatibility report", "", f"Selected {len(plan['scenarios'])} shared scenarios and {len(plan['catalogKinds'])} catalog categories.", ""]
+    enrolled = registry.load(args.root)
+    registry.ownership(args.root, enrolled)
+    if args.base: registry.check_base(args.root, args.base, enrolled)
+    games = [args.game] if args.game else list(enrolled["games"])
+    require(set(games) <= set(enrolled["games"]), f"Unknown game: {args.game}")
+    summaries = ["# Compatibility report", ""]
+    for game in games:
+        config = enrolled["games"][game]
+        m, catalog = read(args.root, config["manifest"]), read(args.root, config["catalogContract"])
+        validate_manifest(args.root, m, config, game)
+        inventory = validate_catalogs(args.root, m, catalog, config, game)
+        if args.base: check_base(args.root, args.base, m, catalog, config)
+        plan = select(m, args.strict)
+        plan["game"] = game
+        plan["identities"] = {name: f"{game}/{name}" for name in plan["scenarios"]}
+        if args.evidence: evidence(args.root, m, args.evidence, args.reports, config)
+        lines = [f"## {game}", "", f"Selected {len(plan['scenarios'])} shared scenarios and {len(plan['catalogKinds'])} catalog categories.", ""]
         for p, v in m["platforms"].items():
             lines.append(f"- {p}: reads schemas 1–{v['readSchema']}; {len(v['capabilities'])} supported capabilities; {len(v['pending'])} pending.")
-            for cap, gap in v["pending"].items(): lines.append(f"  - {cap}: {gap['owner']} · [{gap['handoff']}]({gap['handoff']})")
-        lines += ["", "Not exercised in bidirectional exchange: " + (", ".join(plan["unexercised"]) or "none"), "",
-                  "Each platform must also pass safe rejection of newer saves and its complete local supported suite.",
-                  "This report describes automated contract coverage, not physical-device or visual acceptance."]
-        (args.output / "summary.md").write_text("\n".join(lines) + "\n")
-    print(f"Contract policy passed: {len(inventory['books'])} books, {len(plan['scenarios'])} shared scenarios, {sum(len(x) for x in plan['pending'].values())} pending capabilities")
+            for cap, gap in v["pending"].items(): lines.append(f"  - {game}/{cap}: {gap['owner']} · [{gap['handoff']}]({gap['handoff']})")
+        lines += ["", "Not exercised in bidirectional exchange: " + (", ".join(f"{game}/{name}" for name in plan["unexercised"]) or "none"), ""]
+        summaries += lines
+        if args.output:
+            destination = args.output / game
+            destination.mkdir(parents=True, exist_ok=True)
+            (destination / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
+            (destination / "inventory.json").write_text(json.dumps(inventory, indent=2) + "\n")
+            (destination / "summary.md").write_text("\n".join(lines) + "\n")
+            # Keep the original Requiem output paths for existing callers.
+            if game == "requiem":
+                for name in ["plan.json", "inventory.json"]:
+                    (args.output / name).write_bytes((destination / name).read_bytes())
+        print(f"Contract policy passed ({game}): {len(inventory['books'])} books, {len(plan['scenarios'])} shared scenarios, {sum(len(x) for x in plan['pending'].values())} pending capabilities")
+    if args.output:
+        args.output.mkdir(parents=True, exist_ok=True)
+        summaries += ["Each platform must pass safe rejection and its complete supported suite.",
+                      "Automated contract coverage does not certify physical-device or visual acceptance."]
+        (args.output / "summary.md").write_text("\n".join(summaries) + "\n")
 
 
 if __name__ == "__main__":

@@ -22,13 +22,7 @@ struct SaveFormatTests {
     private nonisolated static let fixtures = ["forsaken-v1-play", "forsaken-v1-creation"]
 
     private func data(_ name: String) throws -> Data {
-        #if SWIFT_PACKAGE
-        let bundle = Bundle.module
-        #else
-        let bundle = Bundle(for: FixtureBundle.self)
-        #endif
-        let url = try #require(bundle.url(forResource: name, withExtension: "json"), "\(name)")
-        return try Data(contentsOf: url)
+        try ForsakenFixtures.resource("characters/" + name + ".json")
     }
 
     private func object(_ data: Data) throws -> NSDictionary {

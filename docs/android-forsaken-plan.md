@@ -37,15 +37,23 @@ Forsaken `0.2.0-preview.3` (code 4) has ordinary-play edits, werewolf calculatio
 and a canonical schema-1 writer, while untouched imports retain their bytes.
 Guided creation is read-only. Preview 3 ports Claude's two rule fixes and the
 ordinary-play visual corrections. User/device appearance acceptance and the
-coordinated contract/exchange implementation remain phase-3 work.
+physical-device checks remain acceptance work. The December continuation implements
+the phase-3 catalog catch-up and contract/exchange enrollment; hosted validation is
+recorded in the handoff. Guided creation follows as phase 4.
 
-The save contract currently covers **Requiem only**. A green supported-mode run
-does not certify Forsaken parity. Pushes and schedules allow declared pending ports;
+The save contract now registers **both games**. Android guided creation remains
+explicitly pending, so a green supported-mode run does not certify full Forsaken parity. Pushes and schedules allow declared pending ports;
 manual strict mode claims full declared parity. Both iOS app schemes run in CI.
 The previously reported CI failures have subsequent fixes; this plan does not use
 the 13 November failure log as evidence of the present state.
 
 ### Current gaps, reviewed 8 December 2026
+
+**Implementation update:** the first item below is implemented in the December
+continuation: shared books/kinds, warnings, lookup protection, registry ownership,
+immutable fixture migration and real-store exchange. The following list retains
+the reviewed order; hosted validation and subsequent creation work are recorded
+in the append-only handoff.
 
 1. **Finish phase 3's contract and catalog work.** Implement the agreed multi-game
    registry and Forsaken production-store exchange below, retaining Requiem's

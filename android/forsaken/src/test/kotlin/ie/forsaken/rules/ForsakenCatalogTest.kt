@@ -10,7 +10,10 @@ class ForsakenCatalogTest {
     private val catalog = ForsakenCatalog.bundled
 
     @Test fun allAuthoritativeCatalogSourcesAreBundledInSwiftOrder() {
-        val names = File(System.getProperty("forsakenCatalogDir")).listFiles()!!.filter { it.extension == "json" }.map { it.name }.toSet() + "cofd-core.json"
+        val swift = File(System.getProperty("forsakenSwiftCatalog")).readText()
+        val shared = Regex("sharedBooks = \\[(.*?)\\]").find(swift)!!.groupValues[1]
+        val sharedNames = Regex("\"([^\"]+)\"").findAll(shared).map { "${it.groupValues[1]}.json" }.toSet()
+        val names = File(System.getProperty("forsakenCatalogDir")).listFiles()!!.filter { it.extension == "json" }.map { it.name }.toSet() + sharedNames
         assertEquals(names, catalog.sourceFiles.toSet())
         assertEquals(listOf("wtf2e-core.json", "cofd-core.json"), catalog.sourceFiles.take(2))
         assertTrue(catalog.sourceFiles.indexOf("dark-eras.json") < catalog.sourceFiles.indexOf("dark-eras-2.json"))
@@ -34,7 +37,7 @@ class ForsakenCatalogTest {
         assertTrue(catalogDetails(hunt, catalog).any { it.text == hunt.noteOptions.last().summary })
     }
 
-    @Test fun sharedCatalogOnlyContributesMeritsAndConditionsAndFirstEntryWins() {
+    @Test fun sharedCatalogContributesOnlyCommonKindsAndFirstEntryWins() {
         fun file(format: String, book: String, label: String) = """{"format":"$format","version":1,"book":{"id":"$book","name":"$book"},"tribes":[{"id":"example","name":"$label","summary":"Tribe","source":{"book":"$book"}}],"merits":[{"id":"same","name":"$label","summary":"Merit","source":{"book":"$book"}}]}"""
         val c = ForsakenCatalog.fromFiles(mapOf("wtf2e-core.json" to file("forsaken-catalog", "core", "First"),
             "cofd-core.json" to file("requiem-catalog", "cofd", "Second")))

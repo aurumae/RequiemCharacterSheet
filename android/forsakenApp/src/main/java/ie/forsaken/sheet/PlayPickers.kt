@@ -62,7 +62,7 @@ internal fun pickerTitle(type: String) = when(type) {
                     PlayPick(entry,entry.text("category")?.replaceFirstChar(Char::uppercaseChar).orEmpty(),
                         entry.array("ratings").joinToString(" or ")+" dots",
                         when { owned -> "Already owned"; unavailable!=null -> unavailable; specialty -> "Needs a Skill Specialty first"
-                            !granted -> rules.prerequisiteChecks(entry).prerequisiteWarning(); else -> "" },owned || unavailable!=null || specialty)
+                            !granted -> rules.prerequisiteChecks(entry).prerequisiteWarning(); else -> "" },owned || (granted && unavailable!=null) || specialty)
                 }
                 "extraMoon","moon" -> {
                     val own=entry.text("auspice")==rules.effectiveAuspice?.id

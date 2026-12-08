@@ -18,7 +18,7 @@ let package = Package(
         .testTarget(name: "RequiemCharacterSheetTests", dependencies: ["RequiemCharacterSheet", "ChroniclesCore"],
                     path: "RequiemCharacterSheetTests"),
         // Forsaken's models and catalogs, as its Xcode app builds them. Its catalog also reads Requiem's
-        // cofd-core.json from the checkout (see ForsakenCatalog.swift).
+        // shared books from the checkout (see ForsakenCatalog.swift).
         .target(
             name: "ForsakenCharacterSheet", dependencies: ["ChroniclesCore"], path: "ForsakenCharacterSheet",
             exclude: ["App", "Assets.xcassets", "Fonts", "Info.plist", "Views"],
@@ -27,8 +27,7 @@ let package = Package(
         ),
         // SheetSectionTests needs the app's views and artwork, so it runs in Xcode only.
         .testTarget(name: "ForsakenCharacterSheetTests", dependencies: ["ForsakenCharacterSheet", "ChroniclesCore"],
-                    path: "ForsakenCharacterSheetTests", exclude: ["SheetSectionTests.swift"],
-                    resources: [.process("Fixtures")])
+                    path: "ForsakenCharacterSheetTests", exclude: ["SheetSectionTests.swift"])
     ],
     swiftLanguageModes: [.v5]
 )

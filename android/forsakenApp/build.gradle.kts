@@ -14,8 +14,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true; buildConfig = true }
-    sourceSets["test"].resources.srcDir("../../ForsakenCharacterSheetTests/Fixtures")
-    sourceSets["androidTest"].assets.srcDir("../../ForsakenCharacterSheetTests/Fixtures")
+    sourceSets["test"].resources.srcDir("../../shared/fixtures/forsaken/characters")
+    sourceSets["androidTest"].assets.srcDir("../../shared/fixtures/forsaken/characters")
     sourceSets["androidTest"].assets.srcDir("../../shared/forsaken-headings")
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
