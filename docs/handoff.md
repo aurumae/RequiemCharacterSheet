@@ -3414,3 +3414,39 @@ same Swift simplification as `7a37471`. **Commits:** this candidate follows `7a3
 here; no further app source, catalog, font, save format, fixture, package or script
 changes. **Follow-up:** compare actual runner/test outcomes before choosing the
 final CI configuration, then verify the merged main run.
+
+
+## 2026-12-08 21:00 UTC · Astra (Android) · Review Forsaken parity and retain CI resilience guidance
+
+**CI follow-up closed:** PR #23's Intel candidate (`5d039ff`) passed run
+`48152655830`, was merged as `d7884c0`, and main run `48154740078` passed every
+selected check including `CI result`. Superseded PR #22 was closed. This completes
+the 20:20 entry's comparison/merge/main-verification follow-up. The user asks us to
+futureproof CI as we continue: `AGENTS.md` now records checking supported runners,
+toolchains/actions and timeout headroom when changing build/workflow configuration,
+preserving required gates, focused regression coverage and bounded infrastructure
+retries. No further CI configuration change is made in this review.
+
+**Forsaken status:** preview `0.2.0-preview.3` (code 4), including the ordinary-play
+visual corrections and custom Wolf Facet/Totem fixes, is on main through PR #18
+(`6dbad46`). Updated `docs/android-forsaken-plan.md` to replace the stale integration
+status and CofD-core-only catalog proposal. Ordinary-play editing is implemented;
+guided creation is disabled and imported creation sheets remain read-only. Current
+Android resources omit Hurt Locker, shared Tilts/combat-reference types, the newer
+Merit warnings and unofficial typed-name lookup protection. The visibility switch
+already exists. Forsaken still lacks the agreed multi-game contract enrollment and
+SwiftPM/Kotlin production-store exchange; the green exchange job covers Requiem.
+Physical-device/TalkBack, real-device exchange and user appearance acceptance remain
+open. Official Play delivery remains deferred.
+
+**Validation:** reviewed current Swift/Kotlin code, resource tasks, the approved
+plan/design decisions and November follow-ups; reconfirmed successful main CI at
+`d7884c0`. The December integration recorded 43 Forsaken JVM rules/codec, seven
+storage and 13 instrumentation/resource tests passing. No app tests rerun for this
+documentation review. Policy checks, whitespace and append-only handoff preservation
+are checked before publication. **Commits:** this documentation commit follows
+`d7884c0` and `6dbad46`. **Shared:** no app code, catalog, font, save format, fixtures,
+`Package.swift`, scripts or workflow changes; instructions, plan and handoff only.
+Unrelated IDE/Gradle files are preserved. **Follow-up:** finish phase 3's registry,
+catalog catch-up and exchange, then phase 4 guided creation for all three factions,
+then acceptance. This status request does not start those implementation tasks.

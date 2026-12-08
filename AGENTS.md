@@ -59,3 +59,7 @@ or release task, even when continuing an existing conversation:
   addressing runner performance or UI-test timeouts first.
 - Run checks appropriate to the change. The host Swift package uses production Models,
   Persistence and Utilities; keep UIKit/SwiftUI out of those host-buildable directories.
+- Carry CI resilience into ongoing work. When changing build or workflow configuration,
+  check runner/toolchain/action support and timeout headroom, preserve required gates,
+  and distinguish infrastructure failures from compilation or test failures. Add focused
+  regression coverage for fixed failures where practical; infrastructure retries stay bounded.

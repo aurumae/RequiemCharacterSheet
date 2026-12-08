@@ -6,17 +6,19 @@ Reference: iOS Forsaken 1.0 submitted on 17 November, repository `17f8db8`, and 
 This replaces the old ordering that put Requiem's Play acceptance ahead of Forsaken.
 Requiem and Forsaken release independently. **8 December update:** official Android
 releases are deferred; parity takes priority. Requiem's six planned ports have reached
-main, and Forsaken preview 3 is being integrated next. The phase order below remains
+main, and Forsaken preview 3 is merged in PR #18 (`6dbad46`). The phase order below remains
 applicable; Play delivery work waits until releases resume.
-Current reference update: `6e35686` (18 November) makes Forsaken host-buildable,
+The 18 November reference update `6e35686` makes Forsaken host-buildable,
 answers the contract/reference questions and fixes two rules for the next iOS update.
+The current iOS 1.1 source also includes the 30 November shared-catalog and lookup
+changes; Android has not yet ported all of them (see the current gaps below).
 The user's [iOS screenshot review](android-forsaken-visual-reference.md) now guides
 Android's visual corrections; appearance is not yet accepted.
 
 ## What is already built
 
 iOS has the complete first-release Forsaken sheet, guided creation, eight Forsaken
-catalog files plus the shared CofD core catalog, and schema-1 `.wtfcharacter` saves.
+catalog files plus shared CofD core and Hurt Locker catalogs, and schema-1 `.wtfcharacter` saves.
 The game models/views, shared `Chronicles/Core` and `Chronicles/UI`, Forsaken rules
 tests and `SaveFormatTests.swift` are the implementation reference. Forsaken now
 builds in SwiftPM with 82 host tests; artwork/section UI tests remain in Xcode.
@@ -42,6 +44,35 @@ does not certify Forsaken parity. Pushes and schedules allow declared pending po
 manual strict mode claims full declared parity. Both iOS app schemes run in CI.
 The previously reported CI failures have subsequent fixes; this plan does not use
 the 13 November failure log as evidence of the present state.
+
+### Current gaps, reviewed 8 December 2026
+
+1. **Finish phase 3's contract and catalog work.** Implement the agreed multi-game
+   registry and Forsaken production-store exchange below, retaining Requiem's
+   existing checks. Android currently bundles only CofD core alongside the eight
+   Forsaken catalogs. Port Hurt Locker, the shared Tilts and combat-reference kinds,
+   the supernatural-Merit "Only for mortals" warning and human-only prerequisite
+   presentation, and iOS's exclusion of unofficial entries from typed-name lookup.
+   The unofficial-content visibility switch already exists. Enroll the catalog
+   inputs and behavior in the contract so an outdated bundled-file test cannot
+   silently certify a growing gap. Do not add Beast: iOS intentionally excludes it
+   from Forsaken. Character-file exchange is not certified by the current green
+   Requiem-only exchange job.
+2. **Implement phase 4 guided creation.** Ordinary-play blank sheets are editable,
+   but guided creation is disabled and imported creation sheets are read-only.
+   Port the seven steps, budgets, free grants and grant provenance, identity edits,
+   and completion/leave behavior for Forsaken, Ghost Wolves and Pure. Preserve
+   existing imported creation state until those operations are implemented.
+3. **Complete acceptance.** Real iOS/Android file exchange, physical-phone and
+   TalkBack checks, lifecycle/upgrade retention, and user appearance acceptance
+   remain distinct from the emulator and automated test results. Official Play
+   delivery stays deferred.
+
+The December integration recorded 43 Forsaken JVM rules/codec tests, seven storage
+tests and 13 instrumentation/resource tests passing, plus portrait, enlarged-text
+and landscape visual journeys. Main at `d7884c0` passes all selected CI checks
+([run 48154740078](https://github.com/aurumae/RequiemCharacterSheet/actions/runs/48154740078));
+that evidence does not remove the gaps above.
 
 ## Module layout
 
@@ -238,8 +269,10 @@ supported consumer merely because it decodes the schema.
 
 ### Catalog contract
 
-Use the eight existing Forsaken files plus only shared `cofd-core.json`; do not
-copy/rewrite catalogs or mix both games' same-named Dark Eras files. Match Swift's
+Use the eight existing Forsaken files plus shared `cofd-core.json` and
+`hurt-locker.json`, matching the current iOS inputs. The 30 November shared-book
+decision supersedes the earlier CofD-core-only proposal. Do not copy/rewrite
+catalogs or mix both games' same-named Dark Eras files. Match Swift's
 order: Werewolf core, CofD core, remaining filename stems, then unofficial sources;
 the first duplicate ID wins within each entry kind. Official books remain visible.
 Unofficial visibility is per character, off by default, and hiding it never deletes
@@ -247,7 +280,8 @@ owned material. Requiem gains no unofficial save key without a separate schema d
 
 Classify every catalog field/type and semantic value, including nested Gift Facets,
 effects and their form restrictions, prerequisite kinds, `replaces`, lodge lore,
-Pure secondary Renown/skills/aspects, note-option groups, Tilts, book `official` and
+Pure secondary Renown/skills/aspects, note-option groups, Tilts, weapons, weapon tags,
+armor, equipment, book `official` and
 `url`. Validate references within the appropriate game/catalog set, including
 shared merits/conditions, and retain the existing anti-regression guarantees.
 Additive books should not require a hard-coded book-count edit.
