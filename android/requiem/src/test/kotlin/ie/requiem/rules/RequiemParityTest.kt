@@ -5,6 +5,43 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class RequiemParityTest {
+    @Test fun templateMeritGrantsAreScopedAndCreationEnforcesThemWhilePlayWarns() {
+        val catalog = Catalog(mapOf("vtr2e-core.json" to """{
+          "format":"requiem-catalog","version":1,"book":{"id":"test","name":"Test"},
+          "bloodlines":[{"id":"donor","name":"Donor","templateAccess":[{"template":"beast","merits":["exclusive","limited"]}]},
+            {"id":"alias","name":"Alias","countsAs":"donor"}],
+          "clans":[{"id":"clan","name":"Clan","templateAccess":[{"template":"beast","merits":["other"]}]}],
+          "merits":[{"id":"exclusive","name":"Exclusive","ratings":[1],"prerequisites":[{"kind":"template","id":"beast","text":"Beast"}]},
+            {"id":"limited","name":"Limited","ratings":[1],"prerequisites":[{"kind":"template","id":"beast","text":"Beast"},{"kind":"attribute","id":"strength","minimum":3}]},
+            {"id":"other","name":"Other","ratings":[1],"prerequisites":[{"kind":"template","id":"beast","text":"Beast"}]},
+            {"id":"vampire","name":"Vampire","ratings":[1],"prerequisites":[{"kind":"template","id":"vampire"}]}]
+        }"""))
+        val exclusive = catalog.entry(CatalogKind.merits, "exclusive")!!
+        val add = SheetEdit.AddEntry(EntryKind.Merit, exclusive.source())
+        val plain = CharacterSave()
+        assertEquals("Only for Beasts", plain.prerequisites(exclusive, catalog).warningText())
+        assertTrue(plain.prerequisites(exclusive, catalog).single().unavailable)
+        assertNotNull(plain.copy(creation = CreationState()).creationEntryRejection(add, catalog))
+        val guided = plain.copy(creation = CreationState())
+        assertSame(guided, guided.edit(add, catalog))
+        assertEquals(1, plain.edit(add, catalog).merits.size)
+        val donor = plain.copy(bloodline = TraitSource(catalog = "donor"))
+        assertEquals(PrerequisiteCheck("Bloodline: Donor", true), donor.prerequisites(exclusive, catalog).single())
+        assertNull(donor.copy(creation = CreationState()).creationEntryRejection(add, catalog))
+        assertEquals(1, donor.copy(creation = CreationState()).edit(add, catalog).merits.size)
+        assertEquals(listOf(true, false), donor.prerequisites(catalog.entry(CatalogKind.merits, "limited")!!, catalog).map { it.met })
+        assertFalse(donor.prerequisites(catalog.entry(CatalogKind.merits, "other")!!, catalog).single().met!!)
+        assertFalse(donor.copy(bloodline = TraitSource(catalog = "alias")).prerequisites(exclusive, catalog).single().met!!)
+        assertEquals(PrerequisiteCheck("Clan: Clan", true), plain.copy(clan = TraitSource(catalog = "clan"))
+            .prerequisites(catalog.entry(CatalogKind.merits, "other")!!, catalog).single())
+        assertEquals(PrerequisiteCheck("Kindred", true), plain.prerequisites(catalog.entry(CatalogKind.merits, "vampire")!!, catalog).single())
+        val retained = donor.copy(showsUnofficialContent = true).edit(add, catalog).edit(SheetEdit.UnofficialContent(false), catalog)
+        assertTrue(retained.prerequisites(exclusive, catalog).single().met!!)
+        val removed = retained.edit(SheetEdit.Identity(CharacterDetail.Bloodline, TraitSource(custom = "")), catalog)
+        assertFalse(removed.prerequisites(exclusive, catalog).single().met!!)
+        assertEquals(retained.merits, removed.merits)
+    }
+
     @Test fun covenantFreeSorceryMatchesCreationCastingFactsAndRecordedRitualPrices() {
         val catalog = Catalog(mapOf("vtr2e-core.json" to """{
           "format":"requiem-catalog","version":1,"book":{"id":"test","name":"Test"},

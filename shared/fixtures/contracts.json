@@ -97,7 +97,8 @@
         "save.unofficial-content",
         "catalog.unofficial-books",
         "rules.bloodline-lineage",
-        "rules.necromancy"
+        "rules.necromancy",
+        "rules.template-merits"
       ],
       "pending": {
         "catalog.combat-reference": {
@@ -111,10 +112,6 @@
         "catalog.bloodline-gifts": {
           "owner": "Android",
           "handoff": "docs/handoff.md#2026-11-30-1445-utc--claude-ios--unofficial-content-in-requiem-schema-13-and-bloodlines-the-resurrected"
-        },
-        "rules.template-merits": {
-          "owner": "Android",
-          "handoff": "docs/handoff.md#2026-12-08-0520-utc--claude-ios--beast-the-primordials-merits-and-who-may-take-another-games"
         }
       },
       "writers": {
@@ -418,17 +415,13 @@
         "ios": {
           "file": "RequiemCharacterSheetTests/CatalogTests.swift",
           "name": "aBloodlineOpensAnotherGamesMeritToItsMembers"
+        },
+        "android": {
+          "file": "android/requiem/src/test/kotlin/ie/requiem/rules/RequiemParityTest.kt",
+          "name": "templateMeritGrantsAreScopedAndCreationEnforcesThemWhilePlayWarns"
         }
       },
-      "fallbacks": {
-        "android": {
-          "behavior": "advisory-text",
-          "test": {
-            "file": "android/requiem/src/test/kotlin/ie/requiem/rules/CatalogFallbackTest.kt",
-            "name": "unknownCatalogFieldsAndRuleValuesRemainAdvisoryText"
-          }
-        }
-      }
+      "fallbacks": {}
     }
   },
   "scenarios": {

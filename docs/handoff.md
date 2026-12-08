@@ -2898,3 +2898,20 @@ named evidence; four capabilities remain. No catalog/font/schema/fixture-byte/
 Swift/package/script/workflow change. **Commits:** this commit follows `4c49844`.
 **Follow-up:** item 5 ports template-Merit access; integrated exchange/UI checks
 remain scheduled after item 6.
+
+
+## 2026-12-08 11:32 UTC · Astra (Android) · Requiem parity item 5: template-Merit eligibility
+
+Template prerequisites now show iOS's unavailability warnings and respect only the
+named grants on the current clan/bloodline. `countsAs` does not inherit a grant;
+hiding unofficial books does not remove a retained bloodline's grant. Other
+prerequisites remain applicable. Guided creation refuses an ineligible purchase;
+ordinary play permits it with the warning, matching the reference.
+
+Validation: full Requiem rules suite and policy pass. Synthetic tests cover scoped
+clan/bloodline grants, aliases, unrelated prerequisites, identity changes, own
+vampire template, switch-off retention and creation versus play. **Shared:** promoted
+`rules.template-merits`; three capabilities remain. No catalog/font/schema/fixture
+bytes, Swift/package/script/workflow changes. **Commits:** this commit follows
+`4a7a489`. **Follow-up:** item 6 adds the remaining catalog/detail coverage, then
+strict real-store exchange and integrated UI/build verification.
