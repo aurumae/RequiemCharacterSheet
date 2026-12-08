@@ -3499,3 +3499,17 @@ scripts, workflows and documentation changed. Production Swift only has a correc
 fixture-path comment. No font/artwork or save-format change. Unrelated IDE/Gradle
 files are preserved. **Follow-up:** pass hosted validation, implement guided creation
 for all factions, then produce the S24 FE test build and acceptance checklist.
+
+
+## 2026-12-08 21:41 UTC · Astra (Android) · Fix Swift contract assertion compilation
+
+PR #25 run `48166534703` completed with Android and policy green, but both macOS
+jobs failed compiling the newly added inventory assertion. Swift Testing's macro
+expansion treated the key-path predicate passed to `contains(where:)` as throwing.
+Use an explicit `allSatisfy` closure with the same nonempty-inventory assertion.
+This is a test compatibility fix; it does not weaken the assertion or change app
+behavior. **Commits:** this commit follows `6b8b147` and `72aca1b`. **Validation:**
+Android creation work remains local and passes its model/storage checks; hosted
+Swift validation must rerun on this fix. No catalog, save, fixture, font, package,
+script or workflow change in this commit. **Follow-up:** finish the creation port
+and exchange coverage, then emulator acceptance and the S24 FE test build.

@@ -135,7 +135,7 @@ struct ForsakenContractTests {
             for (kind, ids) in expected { #expect(inventory[kind] == ids, "\(kind)") }
             try ForsakenFixtures.write(inventory, "swift-catalog.json")
         }
-        #expect(!inventory.values.contains(where: \.isEmpty))
+        #expect(inventory.values.allSatisfy { !$0.isEmpty })
     }
 
     struct Step: Decodable { let action: String; let id, text: String?; let rating, index: Int?; let enabled: Bool?; let costs: [Int]; let available: Int }
