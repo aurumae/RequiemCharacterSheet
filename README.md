@@ -17,7 +17,7 @@ As recorded in this repository on 18 November 2026. Store review and device test
 | | iOS 26 and later, iPhone | Android 16 and later |
 | --- | --- | --- |
 | **Requiem** | 1.4 is on the App Store. The source is 1.5. | `1.0.0-beta.3` (code 11), built for Play testing. It reads and writes the same saves as iOS 1.5 and has every capability in the save contract. Testing on a phone, a privacy policy and backup rules are still to do before a public release. |
-| **Forsaken** | 1.0 was submitted for App Store review on 17 November 2026. | Forsaken Preview `0.2.0-preview.2` (code 3). Blank sheets and ordinary play can be edited; guided creation is read-only until phase 4 of [the port plan](docs/android-forsaken-plan.md). |
+| **Forsaken** | 1.0 is on the App Store (as of 8 December 2026). The source is 1.1. | Forsaken Preview `0.2.0-preview.2` (code 3). Blank sheets and ordinary play can be edited; guided creation is read-only until phase 4 of [the port plan](docs/android-forsaken-plan.md). |
 
 ## What the apps do
 

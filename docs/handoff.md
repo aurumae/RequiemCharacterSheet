@@ -2574,3 +2574,21 @@ No app code, catalog, font, save format or fixture changed.
 **Validation:** `scripts/check-policy` (17 tests); `scripts/ci_retry.py --dry-run` against the real runs of 9, 16 and
 30 November and 7 December gives the right answer for each. The re-run itself can only be proved by the next run
 that gets no runner; a dry run of the workflow on GitHub follows this push.
+
+## 2026-12-08 04:10 UTC · Claude (iOS) · Forsaken 1.0 is on the App Store; the source is now 1.1
+
+**User, 2026-12-08:** Forsaken Character Sheet 1.0 (iOS) is live on the App Store. The user asked for the version to
+go to 1.1. `MARKETING_VERSION` is 1.1 for the `ForsakenCharacterSheet` target, in both configurations; the build
+number stays 1, and Requiem stays 1.5. The README's status table says so.
+
+**Forsaken's save format is now a shipped one.** 1.0 writes schema 1, so from here a new key in the file needs schema
+2, a new fixture and `docs/forsaken-save-format.md`, as `CLAUDE.md` now says outright. Nothing in the file has changed
+since the submission (`17f8db8`): the two fixtures are untouched and no key was added.
+
+What 1.1 has so far that 1.0 doesn't is in the 30 November entries: Hurt Locker, "Only for mortals" on supernatural
+Merits, and unofficial entries left out of name matching.
+
+No catalog, font, save format, fixture, `Package.swift`, script or workflow change. Nothing for Android to do.
+
+**Validation:** `xcodebuild -showBuildSettings` gives 1.1 for Forsaken in Debug and Release and 1.5 for Requiem;
+`scripts/check-policy`.

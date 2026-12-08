@@ -36,8 +36,8 @@ doesn't start until the iOS app has been submitted to the App Store. CI must sta
 - Forsaken is outside the contract until it is enrolled with Android (phase 3 of `docs/android-forsaken-plan.md`).
   Keep Forsaken fixtures out of `shared/fixtures/` until then: they are in `ForsakenCharacterSheetTests/Fixtures/`,
   where Android's tests read them too, so never change an existing one. `swift test` and CI's `ios` job run
-  Forsaken's tests. A new key in Forsaken's save goes into a new fixture and `docs/forsaken-save-format.md`; once
-  the app has shipped, it also needs the next schema version.
+  Forsaken's tests. A new key in Forsaken's save goes into a new fixture and `docs/forsaken-save-format.md`. 1.0
+  is on the App Store and writes schema 1, so it also needs the next schema version.
 - The Android tests run on this Mac too. `scripts/check-save-contract` does everything CI's exchange job does: the
   policy check, `swift test`, Android's unit tests (`:core`, `:requiem`, `:app`) and the save exchange both ways.
   Run it before pushing a change to anything shared or to `android/`. To run only Android's tests:
