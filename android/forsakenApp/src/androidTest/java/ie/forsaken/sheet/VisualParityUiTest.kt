@@ -49,6 +49,36 @@ class VisualParityUiTest {
         ui.onNode(hasText(title) and hasAnyAncestor(isPopup())).performScrollTo().performClick()
         ui.onAllNodesWithContentDescription(title).onFirst().assertExists()
     }
+    @Test fun guidedCreationRemainsUsableAtEachVisualProfile() {
+        ui.activity.requestedOrientation=if(profile=="landscape") ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        val expected=if(profile=="landscape") Configuration.ORIENTATION_LANDSCAPE else Configuration.ORIENTATION_PORTRAIT
+        ui.waitUntil(10_000) { ui.activity.resources.configuration.orientation==expected }
+        if(ui.onAllNodesWithTag("dark-pack-splash").fetchSemanticsNodes().isNotEmpty()) ui.onNodeWithTag("dark-pack-splash").performClick()
+        ready("character-library")
+        ui.onNodeWithTag("character-library").performScrollToNode(hasText("Guided character creation"))
+        ui.onNodeWithText("Guided character creation").performClick();ready("character-sheet")
+        capture("23-creation-steps")
+        ui.onNodeWithTag("character-sheet").performScrollToNode(hasTestTag("finish-creation"))
+        ui.onNodeWithTag("finish-creation").assertIsDisplayed().assertIsEnabled();capture("24-creation-finish")
+        section("Attributes")
+        ui.onNodeWithTag("character-sheet").performScrollToNode(hasContentDescription("Choose Physical Attribute priority"))
+        ui.onNodeWithContentDescription("Choose Physical Attribute priority").performClick();capture("25-creation-priority")
+        ui.onNode(hasText("Primary") and hasAnyAncestor(isDialog())).performClick()
+        section("Merits")
+        ui.onNodeWithTag("character-sheet").performScrollToNode(hasText("Add Merit"));ui.onNodeWithText("Add Merit").performClick()
+        ui.onNodeWithTag("play-picker-search").performTextInput("My invented merit")
+        ui.onNodeWithTag("play-picker-options").performScrollToNode(hasText("Custom Merit"));ui.onNodeWithText("Custom Merit").performClick()
+        ui.onNodeWithTag("play-input-0").performTextInput("Pack resources")
+        ui.onNodeWithTag("play-input-0").assertIsDisplayed();capture("26-creation-keyboard")
+        ui.onNode(hasText("Save") and hasAnyAncestor(isDialog())).performClick()
+        section("Character Creation")
+        ui.onNodeWithTag("character-sheet").performScrollToNode(hasTestTag("finish-creation"));ui.onNodeWithTag("finish-creation").performClick()
+        capture("27-creation-reminder")
+        ui.onNodeWithText("Finish Anyway").performClick()
+        ui.onNodeWithContentDescription("Bonus Experiences: 0").assertIsDisplayed();capture("28-creation-bonus")
+        ui.onNodeWithText("Cancel").performClick()
+    }
+
     @Test fun referenceScreensKeepNavigationSelectionAndKeyboardEditingUsable() {
         ui.activity.requestedOrientation=if(profile=="landscape") ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         val expected=if(profile=="landscape") Configuration.ORIENTATION_LANDSCAPE else Configuration.ORIENTATION_PORTRAIT

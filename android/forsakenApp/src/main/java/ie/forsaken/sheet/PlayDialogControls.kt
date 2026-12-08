@@ -19,11 +19,12 @@ internal data class DraftField(val label: String, val initial: String = "", val 
     val toggle: Boolean = false)
 
 @Composable internal fun DraftDialog(title: String, fields: List<DraftField>, dismiss: () -> Unit,
-    valid: (List<String>) -> Boolean = { it.firstOrNull()?.isNotBlank() == true }, supportingText: String? = null, save: (List<String>) -> Unit) {
+    valid: (List<String>) -> Boolean = { it.firstOrNull()?.isNotBlank() == true }, supportingText: String? = null, problem: (List<String>) -> String? = { null }, save: (List<String>) -> Unit) {
     var values by rememberSaveable { mutableStateOf(fields.map { it.initial }) }
     AlertDialog(onDismissRequest=dismiss, title={SheetText(title)}, text={
         LazyColumn(verticalArrangement=Arrangement.spacedBy(8.dp)) {
             if(supportingText!=null) item { PlayNote(supportingText) }
+            problem(values)?.let { item { PlayNote(it,true) } }
             items(fields.indices.toList(),key={it}) { index ->
                 val field=fields[index]
                 if(field.toggle) PlaySwitch(field.label,values[index]=="yes",true) { checked -> values=values.toMutableList().also { it[index]=if(checked) "yes" else "no" } }
@@ -32,17 +33,17 @@ internal data class DraftField(val label: String, val initial: String = "", val 
                     keyboardOptions=KeyboardOptions(keyboardType=if(field.numeric) KeyboardType.Number else KeyboardType.Text))
             }
         }
-    }, confirmButton={TextButton(enabled=valid(values),onClick={save(values);dismiss()}) { SheetText("Save") }},
+    }, confirmButton={TextButton(enabled=valid(values) && problem(values)==null,onClick={save(values);dismiss()}) { SheetText("Save") }},
         dismissButton={TextButton(onClick=dismiss) { SheetText("Cancel") }})
 }
 
-internal data class PlayOption(val id: String, val title: String, val detail: String = "")
+internal data class PlayOption(val id: String, val title: String, val detail: String = "", val disabled: Boolean = false)
 
-@Composable internal fun ChoiceDialog(title: String, options: List<PlayOption>, selected: String?, dismiss: () -> Unit, choose: (String) -> Unit) {
+@Composable internal fun ChoiceDialog(title: String, options: List<PlayOption>, selected: String?, dismiss: () -> Unit, dismissLabel: String = "Cancel", choose: (String) -> Unit) {
     AlertDialog(onDismissRequest=dismiss,title={SheetText(title)},text={
         LazyColumn {
             items(options,key={it.id}) { option ->
-                Column(Modifier.fillMaxWidth().clickable(role=Role.RadioButton) { choose(option.id) }
+                Column(Modifier.fillMaxWidth().clickable(enabled=!option.disabled,role=Role.RadioButton) { choose(option.id) }
                     .semantics(mergeDescendants=true) { this.selected=option.id==selected }.padding(vertical=12.dp)) {
                     SheetText(option.title,style=MaterialTheme.typography.titleMedium)
                     if(option.detail.isNotBlank()) SheetText(option.detail,style=MaterialTheme.typography.bodySmall)
@@ -50,7 +51,7 @@ internal data class PlayOption(val id: String, val title: String, val detail: St
                 SheetRule()
             }
         }
-    },confirmButton={TextButton(onClick=dismiss) { SheetText("Cancel") }})
+    },confirmButton={TextButton(onClick=dismiss) { SheetText(dismissLabel) }})
 }
 
 @Composable internal fun PlayConfirm(title: String, message: String, label: String, dismiss: () -> Unit, confirm: () -> Unit) {

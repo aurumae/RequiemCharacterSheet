@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import ie.chronicles.core.*
 import ie.chronicles.ui.*
 import ie.forsaken.rules.*
+import kotlinx.serialization.json.*
 
 internal data class PlayPick(val entry: ForsakenEntry, val group: String="", val detail: String="", val warning: String="", val disabled: Boolean=false, val facet: CatalogFacet?=null, val price: String="")
 
@@ -38,7 +39,7 @@ internal fun pickerTitle(type: String) = when(type) {
     val catalog=rules.catalog; val c=rules.state; val kind=pickerKind(type)
     val options=remember(type,c,catalog,freeRenown) {
         val knownFacets=c.facets.mapNotNull { it.source.catalog }.toSet()
-        if(type in listOf("shadow","wolf","free")) {
+        val choices = if(type in listOf("shadow","wolf","free")) {
             val candidates=if(type=="free" && freeRenown!=null) rules.freeFacetChoices(freeRenown) else catalog.all(CatalogKind.gifts)
                 .filter { it.text("kind")==type }.flatMap { gift -> gift.array("facets").map { CatalogFacet(gift,ForsakenEntry(it as kotlinx.serialization.json.JsonObject)) } }
             candidates.filter { c.showsUnofficialContent || catalog.books[it.gift.source.book]?.official!=false }.map { found ->
@@ -62,7 +63,7 @@ internal fun pickerTitle(type: String) = when(type) {
                     PlayPick(entry,entry.text("category")?.replaceFirstChar(Char::uppercaseChar).orEmpty(),
                         entry.array("ratings").joinToString(" or ")+" dots",
                         when { owned -> "Already owned"; unavailable!=null -> unavailable; specialty -> "Needs a Skill Specialty first"
-                            !granted -> rules.prerequisiteChecks(entry).prerequisiteWarning(); else -> "" },owned || unavailable!=null || specialty)
+                            !granted -> rules.prerequisiteChecks(entry).prerequisiteWarning(); else -> "" },owned || (granted && unavailable!=null) || specialty)
                 }
                 "extraMoon","moon" -> {
                     val own=entry.text("auspice")==rules.effectiveAuspice?.id
@@ -83,6 +84,17 @@ internal fun pickerTitle(type: String) = when(type) {
                 }
                 else -> PlayPick(entry)
             }
+        }
+        choices.map { choice ->
+            val pending = when(type) {
+                "shadow","wolf","free" -> choice.facet?.let { PendingCreationTrait.Facet(it) }
+                "merit" -> PendingCreationTrait.Merit(choice.entry,choice.entry.array("ratings").map { it.jsonPrimitive.int }.minOrNull() ?: 1)
+                "rite" -> PendingCreationTrait.Rite(choice.entry.number("rating") ?: 1)
+                else -> null
+            }
+            val reason = if(type=="extraMoon" && c.creation!=null) "Additional Moon Gifts are learned after creation"
+                else pending?.let(rules::creationReason)
+            if(reason==null) choice else choice.copy(warning=reason,disabled=true)
         }
     }
     val search=CatalogSearch(query)

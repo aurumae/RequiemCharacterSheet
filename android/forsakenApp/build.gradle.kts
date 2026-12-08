@@ -9,13 +9,13 @@ android {
         applicationId = "com.omccolgan.ForsakenCharacterSheet"
         minSdk = 36
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.2.0-preview.3"
+        versionCode = 5
+        versionName = "1.0.0-parity.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true; buildConfig = true }
-    sourceSets["test"].resources.srcDir("../../ForsakenCharacterSheetTests/Fixtures")
-    sourceSets["androidTest"].assets.srcDir("../../ForsakenCharacterSheetTests/Fixtures")
+    sourceSets["test"].resources.srcDir("../../shared/fixtures/forsaken/characters")
+    sourceSets["androidTest"].assets.srcDir("../../shared/fixtures/forsaken/characters")
     sourceSets["androidTest"].assets.srcDir("../../shared/forsaken-headings")
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

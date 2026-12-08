@@ -1,0 +1,2015 @@
+{
+  "fields": {
+    "format": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "version": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "book": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "book.id": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "book.name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].source": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].source.book": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].source.page": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].moon": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].renown": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].skills": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].skills.[]": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].huntersAspect": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].huntersAspect.name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].huntersAspect.condition": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].moonGift": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].giftAffinities": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].giftAffinities.[]": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].benefit": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].benefit.name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].benefit.summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "auspices.[].benefit.page": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].source": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].source.book": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].source.page": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].kind": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].renown": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].giftAffinities": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].giftAffinities.[]": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].oath": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].oath.name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].oath.summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].firstTongueName": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].source": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].source.book": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].source.page": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].auspices": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].auspices.[]": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].benefit": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].effects": {
+      "types": [
+        "array"
+      ],
+      "capability": "rules.core"
+    },
+    "lodges.[].effects.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "rules.core"
+    },
+    "lodges.[].effects.[].type": {
+      "types": [
+        "string"
+      ],
+      "capability": "rules.core"
+    },
+    "lodges.[].effects.[].amount": {
+      "types": [
+        "string"
+      ],
+      "capability": "rules.core"
+    },
+    "archetypes": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "archetypes.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "archetypes.[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "archetypes.[].name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "archetypes.[].source": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "archetypes.[].source.book": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "archetypes.[].source.page": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "archetypes.[].kind": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "archetypes.[].summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].source": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].source.book": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].source.page": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].kind": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].auspice": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].facets": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].facets.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].facets.[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].facets.[].name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].facets.[].source": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].facets.[].source.book": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].facets.[].source.page": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].facets.[].summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].facets.[].dots": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].facets.[].cost": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].facets.[].action": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].facets.[].dicePool": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].facets.[].duration": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].facets.[].effects": {
+      "types": [
+        "array"
+      ],
+      "capability": "rules.core"
+    },
+    "gifts.[].facets.[].effects.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "rules.core"
+    },
+    "gifts.[].facets.[].effects.[].type": {
+      "types": [
+        "string"
+      ],
+      "capability": "rules.core"
+    },
+    "gifts.[].facets.[].effects.[].amount": {
+      "types": [
+        "string"
+      ],
+      "capability": "rules.core"
+    },
+    "gifts.[].facets.[].passive": {
+      "types": [
+        "boolean"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].facets.[].renown": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].facets.[].effectForms": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].facets.[].effectForms.[]": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "gifts.[].facets.[].effects.[].attribute": {
+      "types": [
+        "string"
+      ],
+      "capability": "rules.core"
+    },
+    "rites": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "rites.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "rites.[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "rites.[].name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "rites.[].kind": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "rites.[].rating": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "rites.[].source": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "rites.[].source.book": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "rites.[].source.page": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "rites.[].summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "rites.[].action": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "rites.[].dicePool": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "rites.[].targetSuccesses": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "rites.[].duration": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "rites.[].symbols": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "rites.[].interval": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "rites.[].cost": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "rites.[].effects": {
+      "types": [
+        "array"
+      ],
+      "capability": "rules.core"
+    },
+    "rites.[].effects.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "rules.core"
+    },
+    "rites.[].effects.[].type": {
+      "types": [
+        "string"
+      ],
+      "capability": "rules.core"
+    },
+    "rites.[].effects.[].attribute": {
+      "types": [
+        "string"
+      ],
+      "capability": "rules.core"
+    },
+    "rites.[].effects.[].amount": {
+      "types": [
+        "object"
+      ],
+      "capability": "rules.core"
+    },
+    "rites.[].effects.[].amount.fixed": {
+      "types": [
+        "number"
+      ],
+      "capability": "rules.core"
+    },
+    "merits": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].category": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].source": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].source.book": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].source.page": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].ratings": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].ratings.[]": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].qualifier": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].qualifier.prompt": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].qualifier.options": {
+      "types": [
+        "array",
+        "null"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].qualifier.options.[]": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].repeatable": {
+      "types": [
+        "boolean"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].prerequisites": {
+      "types": [
+        "array"
+      ],
+      "capability": "rules.core"
+    },
+    "merits.[].prerequisites.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "rules.core"
+    },
+    "merits.[].prerequisites.[].kind": {
+      "types": [
+        "string"
+      ],
+      "capability": "rules.core"
+    },
+    "merits.[].prerequisites.[].text": {
+      "types": [
+        "string"
+      ],
+      "capability": "rules.core"
+    },
+    "merits.[].summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].prerequisites.[].minimum": {
+      "types": [
+        "number"
+      ],
+      "capability": "rules.core"
+    },
+    "merits.[].prerequisites.[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "rules.core"
+    },
+    "merits.[].styleManeuvers": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].styleManeuvers.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].styleManeuvers.[].dots": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].styleManeuvers.[].name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].styleManeuvers.[].summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].qualifier.fromSpecialties": {
+      "types": [
+        "boolean"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].effects": {
+      "types": [
+        "array"
+      ],
+      "capability": "rules.core"
+    },
+    "merits.[].effects.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "rules.core"
+    },
+    "merits.[].effects.[].type": {
+      "types": [
+        "string"
+      ],
+      "capability": "rules.core"
+    },
+    "merits.[].effects.[].amount": {
+      "types": [
+        "string",
+        "object"
+      ],
+      "capability": "rules.core"
+    },
+    "conditions": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].source": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].source.book": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].source.page": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].persistent": {
+      "types": [
+        "boolean"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].resolution": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].beat": {
+      "types": [
+        "null",
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].possibleSources": {
+      "types": [
+        "string",
+        "null"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].notePrompt": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].affects": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].affects.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].affects.[].targets": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].affects.[].targets.[]": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].affects.[].text": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].noteOptions": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].noteOptions.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].noteOptions.[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].noteOptions.[].name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].noteOptions.[].group": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].noteOptions.[].source": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].noteOptions.[].source.book": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].noteOptions.[].source.page": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].noteOptions.[].summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].beatOnResolve": {
+      "types": [
+        "boolean"
+      ],
+      "capability": "catalog.base"
+    },
+    "conditions.[].repeatable": {
+      "types": [
+        "boolean"
+      ],
+      "capability": "catalog.base"
+    },
+    "fetishes": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "fetishes.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "fetishes.[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "fetishes.[].name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "fetishes.[].source": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "fetishes.[].source.book": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "fetishes.[].source.page": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "fetishes.[].kind": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "fetishes.[].rating": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "fetishes.[].summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "fetishes.[].activation": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "fetishes.[].effect": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "kuruthTriggers": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "kuruthTriggers.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "kuruthTriggers.[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "kuruthTriggers.[].name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "kuruthTriggers.[].source": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "kuruthTriggers.[].source.book": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "kuruthTriggers.[].source.page": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.base"
+    },
+    "kuruthTriggers.[].summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "kuruthTriggers.[].passive": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "kuruthTriggers.[].common": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "kuruthTriggers.[].specific": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "tilts": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "tilts.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "tilts.[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "tilts.[].name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "tilts.[].source": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "tilts.[].source.book": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "tilts.[].source.page": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "tilts.[].kind": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "tilts.[].summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "tilts.[].cause": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "tilts.[].ending": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "merits.[].prerequisitesAnyOf": {
+      "types": [
+        "array"
+      ],
+      "capability": "rules.core"
+    },
+    "merits.[].prerequisitesAnyOf.[]": {
+      "types": [
+        "array"
+      ],
+      "capability": "rules.core"
+    },
+    "merits.[].prerequisitesAnyOf.[].[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "rules.core"
+    },
+    "merits.[].prerequisitesAnyOf.[].[].kind": {
+      "types": [
+        "string"
+      ],
+      "capability": "rules.core"
+    },
+    "merits.[].prerequisitesAnyOf.[].[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "rules.core"
+    },
+    "merits.[].prerequisitesAnyOf.[].[].minimum": {
+      "types": [
+        "number"
+      ],
+      "capability": "rules.core"
+    },
+    "merits.[].unavailableToKindred": {
+      "types": [
+        "boolean"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].effects.[].amount.fixed": {
+      "types": [
+        "number"
+      ],
+      "capability": "rules.core"
+    },
+    "gifts.[].replaces": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "fetishes.[].spirit": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "merits.[].styleTags": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.style-tags"
+    },
+    "merits.[].styleTags.[]": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.style-tags"
+    },
+    "conditions.[].counter": {
+      "types": [
+        "boolean"
+      ],
+      "capability": "catalog.base"
+    },
+    "weapons": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].source": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].source.book": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].source.page": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].kind": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].damage": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].initiative": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].strength": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].size": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].availability": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].range": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].capacity": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].example": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].effect": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].tags": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].tags.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].tags.[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].group": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].blastArea": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].force": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].tags.[].detail": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weapons.[].tags.[].rating": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weaponTags": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weaponTags.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weaponTags.[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weaponTags.[].name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weaponTags.[].source": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weaponTags.[].source.book": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weaponTags.[].source.page": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "weaponTags.[].summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "armor": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "armor.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "armor.[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "armor.[].name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "armor.[].source": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "armor.[].source.book": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "armor.[].source.page": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "armor.[].era": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "armor.[].general": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "armor.[].ballistic": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "armor.[].strength": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "armor.[].defense": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "armor.[].speed": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "armor.[].availability": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "armor.[].coverage": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "armor.[].coverage.[]": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "armor.[].summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "equipment": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "equipment.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "equipment.[].id": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "equipment.[].name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "equipment.[].source": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "equipment.[].source.book": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "equipment.[].source.page": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "equipment.[].category": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "equipment.[].durability": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "equipment.[].size": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "equipment.[].structure": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "equipment.[].availability": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "equipment.[].summary": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "equipment.[].dieBonus": {
+      "types": [
+        "number"
+      ],
+      "capability": "catalog.combat-reference"
+    },
+    "tribes.[].secondaryRenown": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].secondaryRenown.[]": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].skills": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].skills.[]": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].huntersAspects": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].huntersAspects.[]": {
+      "types": [
+        "object"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].huntersAspects.[].name": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "tribes.[].huntersAspects.[].condition": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].totem": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].blessing": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].aspiration": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].ban": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].merits": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].merits.[]": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].fetishes": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].fetishes.[]": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].tools": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].rites": {
+      "types": [
+        "array"
+      ],
+      "capability": "catalog.base"
+    },
+    "lodges.[].rites.[]": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.base"
+    },
+    "book.official": {
+      "types": [
+        "boolean"
+      ],
+      "capability": "catalog.unofficial-books"
+    },
+    "book.url": {
+      "types": [
+        "string"
+      ],
+      "capability": "catalog.unofficial-books"
+    }
+  },
+  "enumCapabilities": {
+    "auspices.[].renown": {
+      "glory": "catalog.base",
+      "honor": "catalog.base",
+      "cunning": "catalog.base",
+      "wisdom": "catalog.base",
+      "purity": "catalog.base"
+    },
+    "tribes.[].kind": {
+      "forsaken": "catalog.base",
+      "ghost-wolf": "catalog.base",
+      "pure": "catalog.base"
+    },
+    "tribes.[].renown": {
+      "glory": "catalog.base",
+      "wisdom": "catalog.base",
+      "purity": "catalog.base",
+      "cunning": "catalog.base",
+      "honor": "catalog.base"
+    },
+    "lodges.[].effects.[].type": {
+      "essenceMaximum": "rules.core"
+    },
+    "archetypes.[].kind": {
+      "blood": "catalog.base",
+      "bone": "catalog.base"
+    },
+    "gifts.[].kind": {
+      "moon": "catalog.base",
+      "wolf": "catalog.base",
+      "shadow": "catalog.base"
+    },
+    "gifts.[].facets.[].effects.[].type": {
+      "health": "rules.core",
+      "speed": "rules.core",
+      "attribute": "rules.core",
+      "initiative": "rules.core",
+      "willpower": "rules.core",
+      "essenceMaximum": "rules.core"
+    },
+    "gifts.[].facets.[].renown": {
+      "cunning": "catalog.base",
+      "glory": "catalog.base",
+      "honor": "catalog.base",
+      "purity": "catalog.base",
+      "wisdom": "catalog.base"
+    },
+    "gifts.[].facets.[].effectForms.[]": {
+      "urshul": "catalog.base",
+      "urhan": "catalog.base"
+    },
+    "rites.[].kind": {
+      "wolf": "catalog.base",
+      "pack": "catalog.base"
+    },
+    "rites.[].effects.[].type": {
+      "attribute": "rules.core",
+      "essenceMaximum": "rules.core",
+      "armor": "rules.core"
+    },
+    "merits.[].category": {
+      "werewolf": "catalog.base",
+      "fighting": "catalog.base",
+      "social": "catalog.base",
+      "mental": "catalog.base",
+      "physical": "catalog.base",
+      "human": "rules.merit-warnings",
+      "supernatural": "rules.merit-warnings"
+    },
+    "merits.[].prerequisites.[].kind": {
+      "other": "rules.core",
+      "harmony": "rules.core",
+      "attribute": "rules.core",
+      "renown": "rules.core",
+      "merit": "rules.core",
+      "notTribe": "rules.core",
+      "skill": "rules.core",
+      "tribe": "rules.core",
+      "primalUrge": "rules.core",
+      "willpower": "rules.core"
+    },
+    "merits.[].effects.[].type": {
+      "speed": "rules.core",
+      "initiative": "rules.core",
+      "size": "rules.core",
+      "defenseSkillFromQualifier": "rules.core"
+    },
+    "fetishes.[].kind": {
+      "talen": "catalog.base",
+      "fetish": "catalog.base"
+    },
+    "tilts.[].kind": {
+      "personal": "catalog.combat-reference",
+      "environmental": "catalog.combat-reference"
+    },
+    "merits.[].prerequisitesAnyOf.[].[].kind": {
+      "attribute": "rules.core",
+      "skill": "rules.core",
+      "merit": "rules.core"
+    },
+    "weapons.[].kind": {
+      "ranged": "catalog.combat-reference",
+      "explosive": "catalog.combat-reference",
+      "melee": "catalog.combat-reference"
+    },
+    "equipment.[].category": {
+      "firearms-accessory": "catalog.combat-reference",
+      "surveillance": "catalog.combat-reference",
+      "survival": "catalog.combat-reference"
+    }
+  }
+}

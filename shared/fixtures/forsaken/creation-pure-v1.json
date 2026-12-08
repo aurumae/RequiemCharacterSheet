@@ -1,0 +1,71 @@
+{
+  "game": "forsaken",
+  "start": "guided",
+  "swiftSteps": 8,
+  "steps": [
+    {
+      "action": "identity",
+      "id": "auspice",
+      "text": "rahu"
+    },
+    {
+      "action": "identity",
+      "id": "tribe",
+      "text": "predator-kings"
+    },
+    {
+      "action": "freeSkill",
+      "id": "brawl"
+    },
+    {
+      "action": "renown",
+      "id": "purity",
+      "rating": 1
+    },
+    {
+      "action": "learn",
+      "id": "rage-berserkers-might"
+    },
+    {
+      "action": "learn",
+      "id": "strength-predators-unmatched-pursuit"
+    },
+    {
+      "action": "learn",
+      "id": "dominance-snarl-of-the-predator"
+    },
+    {
+      "action": "learn",
+      "id": "hunting-cow-the-prey"
+    },
+    {
+      "action": "primalUrge",
+      "rating": 2
+    },
+    {
+      "action": "rite",
+      "text": "Ancestral welcome",
+      "rating": 3
+    },
+    {
+      "action": "merit",
+      "text": "Hunting grounds",
+      "rating": 4
+    },
+    {
+      "action": "finish",
+      "rating": 8
+    },
+    {
+      "action": "renown",
+      "id": "wisdom",
+      "rating": 1
+    }
+  ],
+  "expected": {
+    "creation": false,
+    "xpMode": true,
+    "available": 5,
+    "strength": 1
+  }
+}

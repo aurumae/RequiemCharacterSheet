@@ -1,0 +1,306 @@
+[
+  {
+    "action": "setup",
+    "costs": [],
+    "available": 60
+  },
+  {
+    "action": "attribute",
+    "id": "stamina",
+    "rating": 2,
+    "costs": [
+      4
+    ],
+    "available": 56
+  },
+  {
+    "action": "skill",
+    "id": "athletics",
+    "rating": 1,
+    "costs": [
+      4,
+      2
+    ],
+    "available": 54
+  },
+  {
+    "action": "renown",
+    "id": "glory",
+    "rating": 1,
+    "costs": [
+      4,
+      2,
+      3
+    ],
+    "available": 51
+  },
+  {
+    "action": "learn",
+    "id": "hunting-cow-the-prey",
+    "costs": [
+      4,
+      2,
+      3,
+      0
+    ],
+    "available": 51
+  },
+  {
+    "action": "forget",
+    "id": "hunting-cow-the-prey",
+    "costs": [
+      4,
+      2,
+      3,
+      0,
+      0
+    ],
+    "available": 51
+  },
+  {
+    "action": "renown",
+    "id": "purity",
+    "rating": 1,
+    "costs": [
+      4,
+      2,
+      3,
+      0,
+      0,
+      3
+    ],
+    "available": 48
+  },
+  {
+    "action": "learn",
+    "id": "strength-primal-strength",
+    "costs": [
+      4,
+      2,
+      3,
+      0,
+      0,
+      3,
+      3
+    ],
+    "available": 45
+  },
+  {
+    "action": "active",
+    "id": "strength-primal-strength",
+    "enabled": true,
+    "costs": [
+      4,
+      2,
+      3,
+      0,
+      0,
+      3,
+      3
+    ],
+    "available": 45
+  },
+  {
+    "action": "form",
+    "id": "gauru",
+    "costs": [
+      4,
+      2,
+      3,
+      0,
+      0,
+      3,
+      3
+    ],
+    "available": 45
+  },
+  {
+    "action": "wound",
+    "index": 10,
+    "costs": [
+      4,
+      2,
+      3,
+      0,
+      0,
+      3,
+      3
+    ],
+    "available": 45
+  },
+  {
+    "action": "form",
+    "id": "hishu",
+    "costs": [
+      4,
+      2,
+      3,
+      0,
+      0,
+      3,
+      3
+    ],
+    "available": 45
+  },
+  {
+    "action": "specialty",
+    "id": "athletics",
+    "text": "Running",
+    "costs": [
+      4,
+      2,
+      3,
+      0,
+      0,
+      3,
+      3,
+      1
+    ],
+    "available": 44
+  },
+  {
+    "action": "specialty",
+    "id": "athletics",
+    "text": "Distance",
+    "costs": [
+      4,
+      2,
+      3,
+      0,
+      0,
+      3,
+      3,
+      1
+    ],
+    "available": 44
+  },
+  {
+    "action": "removeSpecialty",
+    "id": "athletics",
+    "costs": [
+      4,
+      2,
+      3,
+      0,
+      0,
+      3,
+      3,
+      1,
+      -1
+    ],
+    "available": 45
+  },
+  {
+    "action": "rite",
+    "id": "banshee-howl",
+    "costs": [
+      4,
+      2,
+      3,
+      0,
+      0,
+      3,
+      3,
+      1,
+      -1,
+      9
+    ],
+    "available": 36
+  },
+  {
+    "action": "lodge",
+    "id": "screaming-moon",
+    "costs": [
+      4,
+      2,
+      3,
+      0,
+      0,
+      3,
+      3,
+      1,
+      -1,
+      9
+    ],
+    "available": 36
+  },
+  {
+    "action": "removeRite",
+    "id": "banshee-howl",
+    "costs": [
+      4,
+      2,
+      3,
+      0,
+      0,
+      3,
+      3,
+      1,
+      -1,
+      9,
+      -9
+    ],
+    "available": 45
+  },
+  {
+    "action": "condition",
+    "id": "shaken",
+    "costs": [
+      4,
+      2,
+      3,
+      0,
+      0,
+      3,
+      3,
+      1,
+      -1,
+      9,
+      -9,
+      0
+    ],
+    "available": 45
+  },
+  {
+    "action": "resolve",
+    "id": "shaken",
+    "costs": [
+      4,
+      2,
+      3,
+      0,
+      0,
+      3,
+      3,
+      1,
+      -1,
+      9,
+      -9,
+      0,
+      0
+    ],
+    "available": 45
+  },
+  {
+    "action": "skill",
+    "id": "athletics",
+    "rating": 0,
+    "costs": [
+      4,
+      2,
+      3,
+      0,
+      0,
+      3,
+      3,
+      1,
+      -1,
+      9,
+      -9,
+      0,
+      0,
+      -2
+    ],
+    "available": 47
+  }
+]

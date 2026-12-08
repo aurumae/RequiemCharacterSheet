@@ -4,14 +4,14 @@ A Forsaken character is one JSON file, `<id>.json`, in the app's characters fold
 the extension `.wtfcharacter`. `ForsakenCharacter` in `ForsakenCharacterSheet/Models/ForsakenCharacter.swift` reads
 and writes it. This is the format the first App Store release writes.
 
-Two saved characters pin it, in `ForsakenCharacterSheetTests/Fixtures/`:
+Two saved characters pin it, in `shared/fixtures/forsaken/characters/`:
 
 - `forsaken-v1-play.json`: a Cahalith of the Blood Talons well into play.
 - `forsaken-v1-creation.json`: a Predator King part-way through guided creation.
 
 `SaveFormatTests` checks that each loads and is written back unchanged, that between them they use every key below,
-and what a selection of their numbers come to. They stay out of `shared/fixtures/` until Android has a `:forsaken`
-module; then they move there and join the contract.
+and what a selection of their numbers come to. The December contract enrollment moved them without changing
+their bytes; `shared/save-contracts.json` records their original paths and SHA-256 hashes.
 
 ## Rules
 

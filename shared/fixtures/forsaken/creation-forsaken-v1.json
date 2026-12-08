@@ -1,0 +1,129 @@
+{
+  "game": "forsaken",
+  "start": "guided",
+  "swiftSteps": 17,
+  "steps": [
+    {
+      "action": "identity",
+      "id": "auspice",
+      "text": "rahu"
+    },
+    {
+      "action": "identity",
+      "id": "tribe",
+      "text": "blood-talons"
+    },
+    {
+      "action": "priority",
+      "id": "physical",
+      "rating": 0
+    },
+    {
+      "action": "priority",
+      "id": "physical",
+      "rating": 0,
+      "skills": true
+    },
+    {
+      "action": "freeSkill",
+      "id": "brawl"
+    },
+    {
+      "action": "attribute",
+      "id": "strength",
+      "rating": 3
+    },
+    {
+      "action": "attribute",
+      "id": "stamina",
+      "rating": 3
+    },
+    {
+      "action": "attribute",
+      "id": "dexterity",
+      "rating": 2
+    },
+    {
+      "action": "skill",
+      "id": "brawl",
+      "rating": 3
+    },
+    {
+      "action": "skill",
+      "id": "athletics",
+      "rating": 4
+    },
+    {
+      "action": "skill",
+      "id": "stealth",
+      "rating": 3
+    },
+    {
+      "action": "skill",
+      "id": "survival",
+      "rating": 2
+    },
+    {
+      "action": "specialty",
+      "id": "brawl",
+      "text": "Grappling"
+    },
+    {
+      "action": "renown",
+      "id": "glory",
+      "rating": 2
+    },
+    {
+      "action": "learn",
+      "id": "rage-berserkers-might"
+    },
+    {
+      "action": "learn",
+      "id": "dominance-snarl-of-the-predator"
+    },
+    {
+      "action": "learn",
+      "id": "hunting-cow-the-prey"
+    },
+    {
+      "action": "rite",
+      "text": "Pack welcome",
+      "rating": 2
+    },
+    {
+      "action": "merit",
+      "text": "Pack resources",
+      "rating": 5
+    },
+    {
+      "action": "merit",
+      "text": "Pack allies",
+      "rating": 5
+    },
+    {
+      "action": "identity",
+      "id": "tribe",
+      "text": "storm-lords"
+    },
+    {
+      "action": "identity",
+      "id": "tribe",
+      "text": "blood-talons"
+    },
+    {
+      "action": "finish",
+      "rating": 5
+    },
+    {
+      "action": "attribute",
+      "id": "strength",
+      "rating": 4
+    }
+  ],
+  "expected": {
+    "creation": false,
+    "xpMode": true,
+    "available": 1,
+    "strength": 4
+  }
+}

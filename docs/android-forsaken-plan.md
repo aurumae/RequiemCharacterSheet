@@ -11,7 +11,7 @@ applicable; Play delivery work waits until releases resume.
 The 18 November reference update `6e35686` makes Forsaken host-buildable,
 answers the contract/reference questions and fixes two rules for the next iOS update.
 The current iOS 1.1 source also includes the 30 November shared-catalog and lookup
-changes; Android has not yet ported all of them (see the current gaps below).
+changes; the December parity candidate ports them and guided creation (see below).
 The user's [iOS screenshot review](android-forsaken-visual-reference.md) now guides
 Android's visual corrections; appearance is not yet accepted.
 
@@ -33,46 +33,39 @@ Forsaken in `:forsakenApp`, using shared Compose controls in `:sheet-ui`. Requie
 `1.0.0-parity.1` is version code 12, reads schemas 1–13 and implements the
 current declared Requiem capabilities. Physical-device acceptance remains separate. The JVM core
 owns shared prerequisites, Condition events, XP recording and file storage.
-Forsaken `0.2.0-preview.3` (code 4) has ordinary-play edits, werewolf calculations
-and a canonical schema-1 writer, while untouched imports retain their bytes.
-Guided creation is read-only. Preview 3 ports Claude's two rule fixes and the
-ordinary-play visual corrections. User/device appearance acceptance and the
-coordinated contract/exchange implementation remain phase-3 work.
+Forsaken `1.0.0-parity.1` (code 5) now has the complete guided-creation editor,
+ordinary play, ten catalog sources and a canonical schema-1 writer. Untouched imports
+retain their bytes. Opening an unfinished creation does not move grants; an explicit
+identity or free-Skill choice does. Both apps remain separate installations.
 
-The save contract currently covers **Requiem only**. A green supported-mode run
-does not certify Forsaken parity. Pushes and schedules allow declared pending ports;
-manual strict mode claims full declared parity. Both iOS app schemes run in CI.
-The previously reported CI failures have subsequent fixes; this plan does not use
-the 13 November failure log as evidence of the present state.
+The save contract registers **both games** with no pending capabilities in the
+candidate. The original Forsaken fixtures moved byte-for-byte, and four new creation
+action sequences cover Forsaken, Ghost Wolves, Pure and a resumed legacy creation.
+Swift produces unfinished saves, Kotlin continues them through the production store,
+and Swift verifies each returned file and intermediate result. The ordinary-play
+exchange and Requiem's existing contract remain required. Both iOS app schemes run
+in CI. Hosted run outcomes and fixes are recorded in the append-only handoff.
 
 ### Current gaps, reviewed 8 December 2026
 
-1. **Finish phase 3's contract and catalog work.** Implement the agreed multi-game
-   registry and Forsaken production-store exchange below, retaining Requiem's
-   existing checks. Android currently bundles only CofD core alongside the eight
-   Forsaken catalogs. Port Hurt Locker, the shared Tilts and combat-reference kinds,
-   the supernatural-Merit "Only for mortals" warning and human-only prerequisite
-   presentation, and iOS's exclusion of unofficial entries from typed-name lookup.
-   The unofficial-content visibility switch already exists. Enroll the catalog
-   inputs and behavior in the contract so an outdated bundled-file test cannot
-   silently certify a growing gap. Do not add Beast: iOS intentionally excludes it
-   from Forsaken. Character-file exchange is not certified by the current green
-   Requiem-only exchange job.
-2. **Implement phase 4 guided creation.** Ordinary-play blank sheets are editable,
-   but guided creation is disabled and imported creation sheets are read-only.
-   Port the seven steps, budgets, free grants and grant provenance, identity edits,
-   and completion/leave behavior for Forsaken, Ghost Wolves and Pure. Preserve
-   existing imported creation state until those operations are implemented.
-3. **Complete acceptance.** Real iOS/Android file exchange, physical-phone and
-   TalkBack checks, lifecycle/upgrade retention, and user appearance acceptance
-   remain distinct from the emulator and automated test results. Official Play
-   delivery stays deferred.
+The user approved this order, now implemented through the acceptance candidate:
 
-The December integration recorded 43 Forsaken JVM rules/codec tests, seven storage
-tests and 13 instrumentation/resource tests passing, plus portrait, enlarged-text
-and landscape visual journeys. Main at `d7884c0` passes all selected CI checks
-([run 48154740078](https://github.com/aurumae/RequiemCharacterSheet/actions/runs/48154740078));
-that evidence does not remove the gaps above.
+1. **Catalog and contract parity:** Hurt Locker, shared combat-reference kinds,
+   Style Tags, mortal/human Merit warnings, unofficial typed-name protection,
+   multi-game ownership and bidirectional ordinary-play exchange are implemented.
+2. **Guided creation:** all seven steps, priority budgets, faction grants, hard
+   limits, resumed editing, finish-with-bonus-XP and leave behavior are implemented.
+   Creation edits are logged without purchasing dots; subsequent XP edits charge
+   normally. Identity changes can expose a problem that must be resolved before
+   finishing, as on iOS. Incomplete but legal creation can finish after a reminder.
+3. **Acceptance:** emulator journeys, layout profiles, lifecycle and upgrade
+   preservation are checked for the candidate. The user's S24 FE, actual phone-to-iOS
+   exchange, TalkBack and appearance acceptance remain separate. Use the
+   [parity build checklist](android-forsaken-parity.md). Official Play delivery stays
+   deferred and is not required for this work.
+
+The phase descriptions below retain the original implementation plan. Current
+validation evidence and outstanding acceptance items are in the handoff and checklist.
 
 ## Module layout
 

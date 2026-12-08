@@ -58,12 +58,10 @@ internal fun ForsakenPreview(model: PreviewModel) {
             if (c.state.creation == null) XpBadge(c.state.xpMode, ForsakenRules(c.state, model.catalog).experiencesAvailable, interactive) {
                 model.actions.change { it.copy(xpMode = !it.xpMode) }
             }
-        }, aboutSheet = { AboutSheet(it) }, allowGuidedCreation = false, characterReadOnly = { it.state.creation != null },
+        }, aboutSheet = { AboutSheet(it) }, allowGuidedCreation = true,
         libraryHeader = { ForsakenLibraryHeading() },
         compactWhileTyping = true,
-        libraryNotice = "Guided creation is coming later. Imported creation sheets are read-only.",
     ) { c, busy, section, report, handled ->
-        if (c.state.creation != null) PreviewSheet(c, model.catalog, section, report, handled)
-        else ForsakenSheet(c, model.actions, !busy, section, report, handled)
+        ForsakenSheet(c, model.actions, !busy, section, report, handled)
     }
 }

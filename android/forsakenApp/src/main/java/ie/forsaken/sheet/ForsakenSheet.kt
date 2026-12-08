@@ -10,6 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import ie.chronicles.core.*
 import ie.chronicles.ui.*
@@ -24,7 +25,16 @@ internal fun ForsakenSheet(character: ForsakenCharacter, actions: ForsakenAction
     val c = character.state; val catalog = actions.catalog
     val rules = remember(c, catalog) { ForsakenRules(c, catalog) }
     val art = rememberHeadingArt()
+    var creationJump by remember { mutableStateOf<ForsakenSection?>(null) }
     var overlay by rememberSaveable(character.id.toString()) { mutableStateOf<String?>(null) }
+    var creationIdentity by remember(character.id) { mutableStateOf(c.auspice to c.tribe) }
+    LaunchedEffect(c.auspice, c.tribe) {
+        val identity=c.auspice to c.tribe
+        if(identity!=creationIdentity) {
+            creationIdentity=identity
+            if(rules.needsFreeSkill) overlay="creation|freeSkill"
+        }
+    }
     fun navigate(route: String) { overlay = route }
     fun conditions(target: String): (() -> Unit)? = if (rules.conditionEffects(target).isEmpty()) null else ({ navigate("effects|$target") })
     val rows = buildList {
@@ -91,10 +101,10 @@ internal fun ForsakenSheet(character: ForsakenCharacter, actions: ForsakenAction
                 }
                 ForsakenSection.Attributes -> {
                     TraitCategory.entries.forEach { category ->
-                        row("category/${category.name}") { SubsectionLabel(category.title) }
+                        row("category/${category.name}") { SubsectionLabel(category.title); if(c.creation!=null) CreationPriority(rules,category,false,editable,::navigate) }
                         c.attributes.filter { a -> attributeDefinitions.firstOrNull { it.id==a.attribute }?.category==category }.forEach { a -> row(a.attribute) {
-                            TraitRatingControl(traitTitle(a.attribute),a.rating,rules.totalAttribute(a.attribute)-a.rating,1..rules.baseRatingCap,editable,
-                                nameStyle=LocalSheetType.current.ratedTrait,adaptive=true,countedRating=rules.attribute(a.attribute),note=rules.attributeNote(a.attribute),onConditions=conditions("attribute:${a.attribute}")) { value ->
+                            TraitRatingControl(traitTitle(a.attribute),a.rating,rules.totalAttribute(a.attribute)-a.rating,1..rules.creationMaximum("attribute:${a.attribute}",rules.baseRatingCap),editable,
+                                visibleCap=rules.baseRatingCap,nameStyle=LocalSheetType.current.ratedTrait,adaptive=true,countedRating=rules.attribute(a.attribute),note=rules.attributeNote(a.attribute),onConditions=conditions("attribute:${a.attribute}")) { value ->
                                 actions.change { s -> s.copy(attributes=s.attributes.map { if(it.attribute==a.attribute) it.copy(rating=value) else it }) }
                             }; SheetRule()
                         } }
@@ -102,11 +112,11 @@ internal fun ForsakenSheet(character: ForsakenCharacter, actions: ForsakenAction
                 }
                 ForsakenSection.Skills -> {
                     TraitCategory.entries.forEach { category ->
-                        row("category/${category.name}") { SubsectionLabel(category.title); PlayNote("${category.unskilledPenalty} unskilled") }
+                        row("category/${category.name}") { SubsectionLabel(category.title); if(c.creation!=null) CreationPriority(rules,category,true,editable,::navigate); PlayNote("${category.unskilledPenalty} unskilled") }
                         c.skills.filter { sk -> modernSkillDefinitions.firstOrNull { it.id==sk.skill }?.category==category }.forEach { skill ->
                             row(skill.skill) {
-                                TraitRatingControl(traitTitle(skill.skill),skill.rating,rules.skillBonus(skill.skill),0..rules.baseRatingCap,editable,
-                                    nameStyle=LocalSheetType.current.ratedTrait,adaptive=true,countedRating=rules.skill(skill.skill),onConditions=conditions("skill:${skill.skill}")) { value ->
+                                TraitRatingControl(traitTitle(skill.skill),skill.rating,rules.skillBonus(skill.skill),0..rules.creationMaximum("skill:${skill.skill}",rules.baseRatingCap),editable,
+                                    visibleCap=rules.baseRatingCap,nameStyle=LocalSheetType.current.ratedTrait,adaptive=true,countedRating=rules.skill(skill.skill),onConditions=conditions("skill:${skill.skill}")) { value ->
                                     actions.change { s -> s.copy(skills=s.skills.map { if(it.skill==skill.skill) it.copy(rating=value) else it }) }
                                 }
                             }
@@ -117,7 +127,7 @@ internal fun ForsakenSheet(character: ForsakenCharacter, actions: ForsakenAction
                             } }
                             rules.grantedSpecialties(skill.skill).forEachIndexed { index,text -> note("${skill.skill}/granted/$index","$text · From the totem") }
                             row("${skill.skill}/add") {
-                                TextButton(onClick={navigate("specialty|${skill.skill}|-1")},enabled=editable,
+                                TextButton(onClick={navigate("specialty|${skill.skill}|-1")},enabled=editable && (c.creation==null || rules.creationReport.specialties.remaining>0),
                                     modifier=Modifier.semantics { contentDescription="Add ${traitTitle(skill.skill)} Specialty" }) {
                                     SheetText("Add Specialty",style=MaterialTheme.typography.bodySmall,color=SheetColors.muted)
                                 }
@@ -133,8 +143,8 @@ internal fun ForsakenSheet(character: ForsakenCharacter, actions: ForsakenAction
                         val values=entry?.array("ratings")?.map { it.jsonPrimitive.int }?.sorted()?.takeIf { it.isNotEmpty() } ?: (1..5).toList()
                         val detail={ navigate(if(entry!=null) "details|merits/${entry.id}" else "custom|merit|${merit.id}") }
                         Row(verticalAlignment=Alignment.CenterVertically) {
-                            TraitRatingControl(title,merit.rating,merit.source.catalog?.let(rules::meritBonus) ?: 0,0..maxOf(5,values.last()),editable,
-                                allowedValues=listOf(0)+values,visibleCap=values.last(),reserveFiveDots=true,onNameClick=detail,nameStyle=LocalSheetType.current.ratedTrait,
+                            TraitRatingControl(title,merit.rating,merit.source.catalog?.let(rules::meritBonus) ?: 0,0..rules.creationMaximum("merit:${merit.id.toString().uppercase(java.util.Locale.ROOT)}",maxOf(5,values.last())),editable,
+                                allowedValues=(listOf(0)+values).filter { it<=rules.creationMaximum("merit:${merit.id.toString().uppercase(java.util.Locale.ROOT)}",maxOf(5,values.last())) },visibleCap=values.last(),reserveFiveDots=true,onNameClick=detail,nameStyle=LocalSheetType.current.ratedTrait,
                                 adaptive=true,modifier=Modifier.weight(1f)) { value -> actions.change { s -> s.copy(merits=s.merits.map { if(it.id==merit.id) it.copy(rating=value) else it }) } }
                             if(editable) PlayEntryMenu(title,detail,if(entry==null || entry.objectValue("qualifier")!=null) ({navigate("custom|merit|${merit.id}")}) else null,
                                 {navigate("remove|merit|${merit.id}")})
@@ -166,7 +176,7 @@ internal fun ForsakenSheet(character: ForsakenCharacter, actions: ForsakenAction
                 }
                 ForsakenSection.Renown -> {
                     Renown.entries.forEach { kind -> row(kind.name) {
-                        TraitRatingControl(kind.title,rules.renown(kind),0,0..5,editable,nameStyle=LocalSheetType.current.ratedTrait,adaptive=true,note=rules.renownNote(kind)) { actions.renown(kind,it) }
+                        TraitRatingControl(kind.title,rules.renown(kind),0,minOf(rules.renown(kind),rules.grantedRenownDots(kind))..rules.creationMaximum("renown:${kind.name}",5),editable,nameStyle=LocalSheetType.current.ratedTrait,adaptive=true,visibleCap=5,note=rules.renownNote(kind)) { actions.renown(kind,it) }
                         if(kind in rules.renownsWithFreeFacets) FreeFacetRow(rules,kind,editable) { navigate("pick|free|${kind.name}") }
                         SheetRule()
                     } }
@@ -219,7 +229,7 @@ internal fun ForsakenSheet(character: ForsakenCharacter, actions: ForsakenAction
                         }
                         moonRows(owned.id.toString(),gift,owned.source,rules.moonDots(owned),owned.facets) { s,v -> s.copy(extraMoonGifts=s.extraMoonGifts.map { if(it.id==owned.id) it.copy(facets=v) else it }) }
                     }
-                    row("add") { AddSheetRow("Add Moon Gift",editable) { navigate("pick|extraMoon") } }
+                    row("add") { AddSheetRow("Add Moon Gift",editable && c.creation==null) { navigate("pick|extraMoon") } }
                 }
                 ForsakenSection.ShadowGifts, ForsakenSection.WolfGifts -> {
                     val kind=if(section==ForsakenSection.ShadowGifts) "shadow" else "wolf"
@@ -280,7 +290,7 @@ internal fun ForsakenSheet(character: ForsakenCharacter, actions: ForsakenAction
                     actions.change { it.copy(willpowerTrack=it.willpowerTrack.editBox(rules.willpower,index,WillpowerMark.none) { old -> if(old==WillpowerMark.none) WillpowerMark.spent else WillpowerMark.none }) }
                 } }
                 ForsakenSection.PrimalUrge -> {
-                    row("primalUrge") { TraitRatingControl("Primal Urge",c.primalUrge,0,1..10,editable,showLabel=false,maxDotsPerRow=10) { value -> actions.change { it.copy(primalUrge=value) } } }
+                    row("primalUrge") { TraitRatingControl("Primal Urge",c.primalUrge,0,1..rules.creationMaximum("primalUrge:primalUrge",10),editable,showLabel=false,maxDotsPerRow=10,visibleCap=10) { value -> actions.change { it.copy(primalUrge=value) } } }
                     val level=rules.primalUrge
                     note("table","Traits up to ${level.traitMaximum} · Heals ${level.regeneration} bashing a turn"+
                         (if(level.feeding!="None") " · Lives only on ${level.feeding.lowercase()}" else "")+(if(level.lunacyPenalty!=0) " · Lunacy ${level.lunacyPenalty}" else ""))
@@ -288,7 +298,7 @@ internal fun ForsakenSheet(character: ForsakenCharacter, actions: ForsakenAction
                     note("pool","Holds ${rules.essenceMaximum} · Spend up to ${level.essencePerTurn} a turn")
                 }
                 ForsakenSection.Harmony -> {
-                    row("harmony") { TraitRatingControl("Harmony",c.harmony,0,0..10,editable,showLabel=false,maxDotsPerRow=10) { value -> actions.change { it.copy(harmony=value) } } }
+                    row("harmony") { TraitRatingControl("Harmony",c.harmony,0,0..10,editable && c.creation==null,showLabel=false,maxDotsPerRow=10) { value -> actions.change { it.copy(harmony=value) } } }
                     note("table",harmonyDescription(c.harmony))
                     field("fleshTouchstone","Flesh",c.fleshTouchstone) { s,v -> s.copy(fleshTouchstone=v) }
                     if(c.harmony<=2) note("fleshInactive","The flesh Touchstone falls away at Harmony 2 or less.")
@@ -309,7 +319,7 @@ internal fun ForsakenSheet(character: ForsakenCharacter, actions: ForsakenAction
                     note("general","General Triggers\n"+generalKuruthTriggers.joinToString("\n"))
                 }
                 ForsakenSection.Experience -> {
-                    row("xpMode") { PlaySwitch("XP Mode",c.xpMode,editable) { value -> actions.change { it.copy(xpMode=value) } } }
+                    row("xpMode") { PlaySwitch("XP Mode",c.xpMode,editable && c.creation==null) { value -> actions.change { it.copy(xpMode=value) } } }
                     note("help",if(c.xpMode) "Raising a trait spends Experiences. Lowering a paid trait refunds what was paid." else "Changes are free, e.g. Storyteller awards or entering an existing character.")
                     row("beats") { CounterRow("Beats",c.beats,editable,c.beats>0,true,{ amount -> actions.change {
                         if(amount<0) it.copy(beats=(it.beats-1).coerceAtLeast(0)) else incrementBeat(it.beats,it.experiences).let { total -> it.copy(beats=total.beats,experiences=total.experiences) }
@@ -322,11 +332,27 @@ internal fun ForsakenSheet(character: ForsakenCharacter, actions: ForsakenAction
                 ForsakenSection.Conditions -> {
                     row("cards") { PlayConditions(rules,editable,::navigate) }
                 }
-                ForsakenSection.Creation -> Unit
+                ForsakenSection.Creation -> {
+                    val steps=rules.creationSteps; val creationReport=rules.creationReport
+                    row("progress") {
+                        val done=steps.count { it.status==CreationStep.Status.done }
+                        PlayNote("$done of 7 steps done")
+                        LinearProgressIndicator(progress={done/7f},modifier=Modifier.fillMaxWidth().padding(8.dp),color=SheetColors.accent,
+                            trackColor=androidx.compose.ui.graphics.Color(0xFFE5E5EA),gapSize=0.dp,drawStopIndicator={})
+                    }
+                    steps.forEach { step -> row("step/${step.number}") { CreationStepRow(step) { creationJump=it } } }
+                    if(rules.freeSkillChoices.isNotEmpty()) row("freeSkill") { PlayChoice("${rules.freeSkillGiver} Skill dot",
+                        c.creation?.freeSkill?.takeIf { it in rules.freeSkillChoices }?.let(::traitTitle).orEmpty(),editable,{navigate("creation|freeSkill")}) }
+                    creationReport.problems.sortedBy { it.description }.forEach { problem -> row("problem/${problem.code}") { PlayNote(problem.description,true) } }
+                    row("finish") { Button(enabled=editable && creationReport.isWithinLimits,onClick={
+                        navigate(if(steps.all { it.status==CreationStep.Status.done }) "creation|finish" else "creation|reminder")
+                    },modifier=Modifier.fillMaxWidth().padding(8.dp).testTag("finish-creation")) { SheetText("Finish Creation") } }
+                    row("leave") { TextButton(enabled=editable,onClick={navigate("creation|leave")}) { SheetText("Leave Guided Creation") } }
+                }
             }
         }
     }
-    SheetList(rows.map { it.section },requested,report,handled) { items(rows,key={it.key}) { it.content() } }
+    SheetList(rows.map { it.section },creationJump ?: requested,report,{ if(creationJump!=null) creationJump=null else handled() }) { items(rows,key={it.key}) { it.content() } }
     overlay?.let { route -> key(route) { PlayDialogs(route,character,rules,actions) { overlay=it } } }
 }
 

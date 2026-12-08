@@ -7,7 +7,7 @@ import org.junit.Test
 
 class ForsakenSaveTest {
     private val codec = ForsakenCodec()
-    private fun fixture(name: String) = javaClass.getResource("/forsaken-v1-$name.json")!!.readText()
+    private fun fixture(name: String) = javaClass.getResource("/characters/forsaken-v1-$name.json")!!.readText()
 
     @Test fun aSavedCharacterIsWrittenBackUnchanged() {
         for (name in listOf("play", "creation")) {
@@ -26,13 +26,13 @@ class ForsakenSaveTest {
         assertEquals(2 to 2, rules.armor(Form.gauru))
         assertEquals(10, rules.experiencesSpent); assertEquals(4, rules.experiencesAvailable)
     }
-    @Test fun theCreationFixtureRemainsIntactAndCannotBeEdited() {
+    @Test fun openingASavedCreationLeavesItsGrantsAlone() {
         val c = codec.decode(fixture("creation")); val rules = ForsakenRules(c.state)
         assertTrue(rules.isPure); assertEquals("Primal", rules.huntersAspect?.text("name"))
         assertEquals("survival", c.state.creation?.freeSkill)
         assertEquals(listOf(Renown.purity), c.state.creation?.grantedRenown)
-        assertThrows(IllegalStateException::class.java) { ForsakenEdits().change(c) { it.copy(name = "Changed") } }
-        assertThrows(IllegalStateException::class.java) { codec.encodeEdit(c, codec.character(c.state.copy(name = "Changed")), 12.0) }
+        assertTrue(rules.creationReport.isWithinLimits)
+        assertEquals(c.state.creation, ForsakenEdits().change(c) { it.copy(name = "Changed") }.state.creation)
         assertNull(codec.encodeEdit(c, c, 12.0))
     }
     @Test fun canonicalOmissionsAndCustomRowsMatchSchemaOne() {

@@ -3450,3 +3450,167 @@ are checked before publication. **Commits:** this documentation commit follows
 Unrelated IDE/Gradle files are preserved. **Follow-up:** finish phase 3's registry,
 catalog catch-up and exchange, then phase 4 guided creation for all three factions,
 then acceptance. This status request does not start those implementation tasks.
+
+
+## 2026-12-08 21:30 UTC · Astra (Android) · Enroll Forsaken catalogs and ordinary-play save exchange
+
+The user authorized the remaining parity stages, followed by their S24 FE testing.
+Merged review PR #24 as `72aca1b`; main run `48161062372` passed all required jobs.
+This first implementation stage adds Hurt Locker and shared combat-reference kinds,
+Style Tags, mortal/human Merit warnings in play/details, ordinary-play selection
+with warnings, and unofficial typed-name lookup protection. Totem-granted choices
+retain the reference's availability restriction. Catalog resource tests now compare
+with Swift's shared-book declaration, so another iOS-only book cannot pass unnoticed.
+
+`shared/save-contracts.json` now registers both games. Requiem keeps its paths,
+capability IDs, scenarios and inventory. Forsaken has separate save/catalog contracts,
+source/reader/writer probes and suite-qualified evidence. Exact fixture ownership,
+immutable history, registry regression checks and complete consumer receipts prevent
+wrong-game tests, missing exports or missing consumers from passing. The original
+Forsaken fixtures moved byte-for-byte to `shared/fixtures/forsaken/characters/`; the
+registry pins their original paths/hashes. Updated SwiftPM/Xcode resource lookup,
+both Android apps' fixture inputs, and Requiem's foreign-game refusal test paths.
+
+Added production-store Swift/Kotlin exchange tests and a versioned ordinary-play
+action sequence with explicit prices/refunds, Renown Facet credits, active effects,
+shifting wounds, Specialty changes, lodge lore and Conditions. The driver defaults
+to all games and supports `--game`; existing Requiem environment overrides remain.
+Guided creation behavior is declared pending on Android; preservation of imported
+creation state is separately supported. The editor remains read-only for those
+files until phase 4. No save schema or catalog content was changed.
+
+CI now collects both games' evidence and uses pinned Node 24 releases of checkout
+7.0.1, setup-java 6.3.0 and upload-artifact 7.0.2 (official release references in
+`docs/ci-contract-policy.md`). Java compiler annotations stay enabled; runner pools,
+required checks, timeout, UI-test exclusion and bounded capacity retries remain.
+
+**Validation:** 24 policy tests pass; Requiem has 12 books/16 scenarios/no pending
+capabilities, Forsaken 10 books/three scenarios/creation pending. All 159 local JVM
+tests pass (6 core, 82 Requiem, 51 Forsaken, 13 Requiem storage, 7 Forsaken storage).
+Forsaken debug/release lint, debug/test APKs and unsigned release bundle pass.
+Requiem inventory matches the previous successful main exchange exactly. Fixture
+hashes, whitespace and append-only history are checked. Hosted Swift compilation,
+bidirectional exchange and both iOS suites remain required on this PR; Linux cannot
+claim those checks. Local logs: `/tmp/forsaken-contract-validation.log` and
+`/tmp/forsaken-contract-policy/`. **Commits:** this commit follows `72aca1b`,
+`45c9821`, `d7884c0` and `6dbad46`. **Shared:** new registry/manifests and action
+fixture; byte-preserving fixture move; Swift tests, Xcode project, `Package.swift`,
+scripts, workflows and documentation changed. Production Swift only has a corrected
+fixture-path comment. No font/artwork or save-format change. Unrelated IDE/Gradle
+files are preserved. **Follow-up:** pass hosted validation, implement guided creation
+for all factions, then produce the S24 FE test build and acceptance checklist.
+
+
+## 2026-12-08 21:41 UTC · Astra (Android) · Fix Swift contract assertion compilation
+
+PR #25 run `48166534703` completed with Android and policy green, but both macOS
+jobs failed compiling the newly added inventory assertion. Swift Testing's macro
+expansion treated the key-path predicate passed to `contains(where:)` as throwing.
+Use an explicit `allSatisfy` closure with the same nonempty-inventory assertion.
+This is a test compatibility fix; it does not weaken the assertion or change app
+behavior. **Commits:** this commit follows `6b8b147` and `72aca1b`. **Validation:**
+Android creation work remains local and passes its model/storage checks; hosted
+Swift validation must rerun on this fix. No catalog, save, fixture, font, package,
+script or workflow change in this commit. **Follow-up:** finish the creation port
+and exchange coverage, then emulator acceptance and the S24 FE test build.
+
+
+## 2026-12-08 21:57 UTC · Astra (Android) · Complete Forsaken guided creation and parity candidate
+
+PR #25's catalog/ordinary-play stage passed every required check in run
+`48168034735` at `d363efb`, including the two iOS app suites and real-store exchange.
+This commit ports `ForsakenCreation.swift`: seven steps, 5/4/3 Attributes, 11/7/4
+Skills, three Specialties, faction-specific Renown/Shadow/Wolf limits, ten Merit
+dots including extra Rites and Primal Urge, free Totem/Language and movable grants.
+Priority choices swap, free Skill choices are prompted after explicit identity
+changes, and opening an existing creation never changes its grants or saved bytes.
+
+The editable sheet now supports new/resumed creation, budget-aware rating controls,
+picker/custom-entry explanations and hard limits. Identity changes may reveal
+problems to fix; legal incomplete creation can finish after a reminder. Finish
+awards 0–200 bonus Experiences once and enables XP; Leave keeps the sheet without
+an award or enabling XP. Creation history is free and marked as creation. Ordinary
+XP purchases/refunds and Renown credits then use the existing behavior. Hand-edited
+grant provenance cannot block unrelated edits or create an empty rating range.
+
+Added four versioned action sequences for Forsaken, Ghost Wolves, Pure and a resumed
+legacy creation. Swift exports each unfinished character; Kotlin compares the
+prefix, imports that actual save, persists/reopens every remaining edit, and returns
+it. Swift compares every remaining action and the final character. The manifest
+now enrolls creation and its exchange with no pending capabilities. The original
+fixtures are unchanged, and the saved schema remains 1. Version is now
+`1.0.0-parity.1` (code 5); `docs/android-forsaken-parity.md` contains the S24 FE checklist.
+
+**Validation:** strict policy and 24 policy tests pass; 168 JVM tests pass across
+both games (6 core, 82 Requiem, 60 Forsaken, 13 Requiem storage, 7 Forsaken storage).
+All 16 distinct Forsaken instrumentation/resource tests passed. Creation and
+ordinary-play visual journeys passed portrait, 150% text at 366 dp width, and
+landscape; enlarged-text creation finish/leave tests also pass. A software-renderer
+emulator crash and later emulator shutdown were infrastructure interruptions,
+not passes; the host-renderer reruns completed. Preview-3 → code-5 installation
+preserved both original save files byte-for-byte; both apps install together.
+Debug/release lint, debug/test APKs and unsigned release packaging pass. Logs and
+visuals are under `/tmp/forsaken-parity-*` and `/tmp/forsaken-creation-*`.
+
+**Commits:** this commit follows `d363efb`, `6b8b147` and `72aca1b`. **Shared:**
+new creation action fixtures and capability evidence, expanded existing Renown map
+key declarations, and Swift exchange tests; no catalog content, fonts, save schema,
+`Package.swift`, scripts or workflow changes in this stage. Updated README, project
+guidance and parity/status documentation. Unrelated IDE/Gradle files remain intact.
+**Follow-up:** run hosted Swift/iOS and all seven Forsaken exchange scenarios on this
+commit, finish artifact/checksum delivery, and verify merged-main CI. Physical
+S24 FE/TalkBack/phone-to-iOS exchange and appearance acceptance belong to the user;
+official Play delivery remains deferred.
+
+
+## 2026-12-08 22:14 UTC · Astra (Android) · Validate Forsaken parity and prepare phone acceptance
+
+The complete implementation at `a511202` passed every required check in PR #25
+run `48171039758`: policy, Android tests/lint/release packaging, production-store
+save exchange, host Swift tests and both Xcode app suites. The exchange receipts
+confirm all seven Forsaken and sixteen Requiem scenarios were consumed, with no
+pending declared capabilities or omitted selected scenarios. This resolves the
+hosted-validation follow-up in the preceding entry; its local 168 JVM, 24 policy,
+16 instrumentation/resource tests and three visual profiles remain the evidence
+for the unchanged app source.
+
+The S24 FE candidate is archived in the workspace at `../AndroidBuilds/a511202/`:
+`ForsakenCharacterSheet-1.0.0-parity.1-5-debug.apk`, `SHA256SUMS`,
+`S24-FE-checklist.md`, `validation.json`, upgrade-preservation evidence, CI exchange
+receipts, local test reports and 87 screenshots. APK SHA-256:
+`fa5ecd6504fb3f301495b228fc5825b59c93fd0f8897a46310cc7c9ba3f73f8c`.
+The signing certificate matches preview 3. Installing this exact APK over preview 3
+preserved both original play and creation saves byte-for-byte; Requiem remains a
+separate installation. The checklist is also tracked at
+`docs/android-forsaken-parity.md`. Install as an update on Android 16 or later.
+The task-owned emulator has been stopped after archiving its results.
+
+**Commits:** documentation-only completion record following `a511202`, `d363efb`
+and `6b8b147`. No app, catalog, font, save format, fixture, package, script or workflow
+changes in this commit. Unrelated IDE/Gradle files remain preserved. **Follow-up:**
+validate the final PR revision and merged main; record their run links and outcomes
+in the artifact's `validation.json`. The user will perform S24 FE, TalkBack,
+phone-to-iOS exchange and appearance acceptance. Official Play releases remain
+deferred; no release submission or signing-key change was made.
+
+
+## 2026-12-08 22:43 UTC · Astra (Android) · Give iOS CI measured timeout headroom
+
+The final handoff revision `b4f9938` passed every required check in run
+`48174205787`, including both iOS app suites and all save exchanges. GitHub's exact
+iOS job timings were 26m29s, versus 15m42s for unchanged app source in run
+`48171039758`. The slower successful run left only 3m31s under the 30-minute cap.
+To carry CI resilience forward, increase the iOS job limit to 45 minutes and record
+the measured evidence in `docs/ci-contract-policy.md`. All test commands, required
+gates, selected runner pools, iOS UI-test exclusion and bounded capacity retries
+remain intact. This is timeout headroom, not a bypass or retry of a failed test.
+
+**Validation:** all 24 policy tests and strict two-game contract policy pass;
+workflow diff inspection confirms only the timeout/comment changed. The APK at
+`../AndroidBuilds/a511202/` is unchanged and remains the tested candidate described
+above. **Commits:** this commit follows `b4f9938`, `a511202`, `d363efb` and `6b8b147`.
+**Shared:** `.github/workflows/save-contract.yml` and CI documentation changed;
+no app, catalog, font, save format, fixture, package or script changes. Unrelated
+local files are preserved. **Follow-up:** validate this final configuration and
+merged main, recording both outcomes in the artifact's `validation.json`; physical
+S24 FE/TalkBack/phone-to-iOS and appearance acceptance remain with the user.

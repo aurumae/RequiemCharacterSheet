@@ -8,8 +8,7 @@ const val FORSAKEN_FILE_EXTENSION = "wtfcharacter"
 fun forsakenStore(directory: File, catalog: ForsakenCatalog = ForsakenCatalog.bundled) = CharacterStore(
     directory, ForsakenCodec(catalog), FORSAKEN_FILE_EXTENSION,
     blank = { guided: Boolean ->
-        check(!guided) { "Guided creation is not available until phase 4." }
-        ForsakenCodec(catalog).character()
+        ForsakenCodec(catalog).character(if (guided) guidedForsakenState() else ForsakenState())
     },
     summarize = { c ->
         val rules = ForsakenRules(c.state, catalog)

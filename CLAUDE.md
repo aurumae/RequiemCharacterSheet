@@ -47,15 +47,17 @@ doesn't start until the iOS app has been submitted to the App Store. CI must sta
 - Adding catalog entries is safe for Android; changing an existing one may not be, because Kotlin tests assert
   rules outcomes from the live catalogs. Before changing an entry, search `android/*/src/test` for its id and the
   ids it lists. Update any expectation the change makes wrong in the same commit, and say so in the handoff.
-- Forsaken is outside the contract until it is enrolled with Android (phase 3 of `docs/android-forsaken-plan.md`).
-  Keep Forsaken fixtures out of `shared/fixtures/` until then: they are in `ForsakenCharacterSheetTests/Fixtures/`,
-  where Android's tests read them too, so never change an existing one. `swift test` and CI's `ios` job run
-  Forsaken's tests. A new key in Forsaken's save goes into a new fixture and `docs/forsaken-save-format.md`. 1.0
-  is on the App Store and writes schema 1, so it also needs the next schema version.
+- Forsaken is enrolled through `shared/save-contracts.json`, with its own
+  `shared/fixtures/forsaken/contracts.json` and `shared/forsaken-catalog-contract.json`.
+  The original fixtures moved unchanged to `shared/fixtures/forsaken/characters/`.
+  New save/catalog fields and rules need declarations as for Requiem; keep Android
+  capabilities pending until their named behavior tests pass. Guided creation is now
+  enrolled with four production-store action scenarios. Schema 1 is frozen:
+  a new saved key needs the next schema and a new fixture. Never rewrite an existing fixture.
 - The Android tests run on this Mac too. `scripts/check-save-contract` does everything CI's exchange job does: the
-  policy check, `swift test`, Android's unit tests (`:core`, `:requiem`, `:app`) and the save exchange both ways.
+  policy check, `swift test`, both games' Android rules and storage tests and the save exchange both ways.
   Run it before pushing a change to anything shared or to `android/`. To run only Android's tests:
-  `android/gradlew -p android :core:test :requiem:test :app:testDebugUnitTest`. Lint, the APK build and the
+  `android/gradlew -p android :core:test :requiem:test :forsaken:test :app:testDebugUnitTest :forsakenApp:testDebugUnitTest`. Lint, the APK build and the
   emulator UI tests still run only on GitHub or on Astra's machine.
 
 ## Shared with Android
