@@ -1,8 +1,10 @@
 # Requiem Android parity follow-up
 
-Status: plan and source audit, 8 December 2026. Target: current iOS behavior at
-`3644f83` (Requiem source 1.6, following the 1.5 submission). Android remains
-`1.0.0-beta.3` / code 11. No implementation or new candidate is included here.
+Status: items 1–6 implemented in order on 8 December 2026, targeting current iOS
+behavior at `3644f83` (Requiem source 1.6). Candidate: **1.0.0-parity.1 / code 12**.
+All eight Requiem capabilities are now supported in the contract. Integrated
+validation and candidate acceptance are recorded below; physical-device acceptance
+is separate from automated evidence.
 
 The user has deferred official Play Store releases and made Android parity the
 priority, starting with Requiem. Store listing, production access, release signing
@@ -12,14 +14,14 @@ functional device checks. Forsaken's unfinished PR #18 and its port remain separ
 ## Existing foundation
 
 Ordinary play, guided creation, Conditions, XP accounting, book-grouped pickers,
-schema 1–12 reading, conditional 10/11/12 writing and real-store save exchange are
+schema 1–12 reading, conditional 10/11/12 writing (extended to 13 by item 2) and real-store save exchange are
 already implemented. The shared core, watermark, search normalization, toolbar and
 section-menu work are also in place. The November
 [parity plan](android-current-parity-plan.md) is a completed historical baseline.
 Do not rebuild those features; include them in regression checks.
 
-The current contract lists eight pending Requiem capabilities. There is also a
-confirmed identity-selection bug: the picker passes a display name to the edit
+The starting contract listed eight pending Requiem capabilities. The audit also
+confirmed an identity-selection bug (fixed by item 1): the picker passes a display name to the edit
 layer, and details and selection highlighting likewise resolve/compare names.
 Duplicate clan/bloodline names across books can therefore select or describe the
 wrong entry. A complete UI parity review remains part of acceptance, beyond the

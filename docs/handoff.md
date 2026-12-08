@@ -2933,3 +2933,28 @@ and added the five catalog kinds in `shared/fixtures/contracts.json`. No authori
 catalog/font/schema/fixture-byte/Swift/package/script/workflow change. **Commits:**
 this commit follows `785cdb4`. **Follow-up:** integrated Swift/Kotlin exchange,
 UI/emulator acceptance, upgrade verification and packaging remain before delivery.
+
+
+## 2026-12-08 11:39 UTC · Astra (Android) · Requiem parity candidate and integrated acceptance
+
+Packaged the six ports as `1.0.0-parity.1` (code 12), preserving the existing debug
+upgrade identity. Updated current status/transfer/Android documentation and moved
+Style Tags after effects to match the Swift detail order. Added four real-catalog
+Compose acceptance cases covering exact same-name bloodlines, switch and modal
+restoration, hiding retained content, Gifts, ritual casting, alternative maneuvers,
+and play-versus-creation Beast eligibility. An opt-in upgrade test checks five
+synthetic files staged under beta 3, including v13 that beta 3 could not read.
+
+Validation completed before publication: strict policy, all JVM suites, both apps'
+debug and release lint, APK/test-APK builds and unsigned release bundles pass.
+The first UI-test compilation exposed a positional Merit argument and was corrected
+to the named rating argument. Device tests and strict cross-platform exchange are
+in progress and will be recorded in a subsequent append-only entry. Re-fetched
+main: still `3644f83`, with all selected jobs and `CI result` green. Verified old
+handoff entries remain an unchanged prefix, without duplicates/conflict markers.
+**Commits:** this commit follows items 1–6: `c65092c`, `1f62798`, `4c49844`,
+`4a7a489`, `785cdb4`, `641ecdd`. **Shared:** no new catalog/font/save format/fixture/
+Swift/package/script/workflow edits in this integration commit. The prior manifest
+and policy-test changes are described above. No store publication or production
+signing change. **Follow-up:** finish automated/device acceptance and deliver the
+candidate; a physical S24 FE/iPhone session remains distinct from emulator evidence.

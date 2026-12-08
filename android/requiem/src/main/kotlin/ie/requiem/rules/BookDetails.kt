@@ -94,7 +94,6 @@ fun CharacterSave.bookDetail(entry: BookEntry, catalog: Catalog, rating: Int = 0
         }
         CatalogKind.merits -> {
             fact("Rating", entry.ratingsText()); entry.qualifierPrompt?.let { fact(it, qualifier ?: "Not chosen") }
-            e.strings("styleTags").takeIf { it.isNotEmpty() }?.let { fact(if (it.size == 1) "Style Tag" else "Style Tags", it.joinToString(", ")) }
             prerequisites(entry, catalog).forEach { fact("Prerequisite", "${it.description} · ${when(it.met) { true -> "Met"; false -> "Not met"; null -> "Check yourself" }}") }
             e.objects("effects").forEach { effect ->
                 val type = effect.str("type"); val amount = effect.effectAmount(rating)
@@ -109,6 +108,7 @@ fun CharacterSave.bookDetail(entry: BookEntry, catalog: Catalog, rating: Int = 0
                 if (target != null) fact("On your sheet", if (amount >= 0) "Adds $amount to $target" else "Subtracts ${-amount} from $target")
                 if (type == "defenseSkillFromQualifier") fact("On your sheet", "Defense can use ${qualifier ?: "the chosen Skill"} instead of Athletics")
             }
+            e.strings("styleTags").takeIf { it.isNotEmpty() }?.let { fact(if (it.size == 1) "Style Tag" else "Style Tags", it.joinToString(", ")) }
             e.objects("styleManeuvers").forEach { p -> blocks += DetailBlock(p.str("name").orEmpty(), p.str("summary").orEmpty(), dotsText(p.int("dots")), p.int("dots") <= rating) }
         }
         CatalogKind.rituals -> {
