@@ -5,7 +5,8 @@ import ie.chronicles.core.CatalogIndex
 import kotlinx.serialization.json.*
 
 enum class CatalogKind {
-    disciplines, merits, banes, clans, bloodlines, covenants, rituals, devotions, mysteries, scales, archetypes, conditions, elderBanes
+    disciplines, merits, banes, clans, bloodlines, covenants, rituals, devotions, mysteries, scales, archetypes, conditions, elderBanes,
+    tilts, weapons, weaponTags, armor, equipment
 }
 
 /** Indexes the original book JSON, keeping the full rule and presentation data on each entry. */

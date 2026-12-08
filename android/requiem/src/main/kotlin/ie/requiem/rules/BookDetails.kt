@@ -67,6 +67,10 @@ fun CharacterSave.bookDetail(entry: BookEntry, catalog: Catalog, rating: Int = 0
             (if (entry.kind == CatalogKind.bloodlines) entry.inClanDisciplines(catalog.entry(CatalogKind.clans, clan)) else e.strings("disciplines"))
                 .takeIf { it.isNotEmpty() }?.let { fact("Disciplines", it.joinToString { id -> catalog.name(CatalogKind.disciplines, TraitSource(catalog = id)) }) }
             e.obj("bane")?.let { fact(it.str("name") ?: "Bane", it.str("summary")) }
+            if (entry.kind == CatalogKind.bloodlines) e.obj("gift")?.let { gift ->
+                fact("Gift", listOfNotNull(gift.str("name"), gift.str("summary")).joinToString(". "))
+                gift.str("page")?.let { page -> fact("Gift source", entry.sourceReference?.copy(page = page)?.citation(catalog.bookMetadata)) }
+            }
         }
         CatalogKind.disciplines -> {
             if (entry.id in inClanDisciplines(catalog)) fact("Clan", "In-clan for ${inClanGroupName(catalog)}")
@@ -90,6 +94,7 @@ fun CharacterSave.bookDetail(entry: BookEntry, catalog: Catalog, rating: Int = 0
         }
         CatalogKind.merits -> {
             fact("Rating", entry.ratingsText()); entry.qualifierPrompt?.let { fact(it, qualifier ?: "Not chosen") }
+            e.strings("styleTags").takeIf { it.isNotEmpty() }?.let { fact(if (it.size == 1) "Style Tag" else "Style Tags", it.joinToString(", ")) }
             prerequisites(entry, catalog).forEach { fact("Prerequisite", "${it.description} · ${when(it.met) { true -> "Met"; false -> "Not met"; null -> "Check yourself" }}") }
             e.objects("effects").forEach { effect ->
                 val type = effect.str("type"); val amount = effect.effectAmount(rating)

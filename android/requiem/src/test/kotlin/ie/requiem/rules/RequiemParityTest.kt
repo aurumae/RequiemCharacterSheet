@@ -5,6 +5,53 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class RequiemParityTest {
+    @Test fun bloodlineGiftsAppearInChoicesAndDetailsWithTheirSource() {
+        val catalog = Catalog(mapOf("vtr2e-core.json" to """{
+          "format":"requiem-catalog","version":1,"book":{"id":"test","name":"Test"},
+          "bloodlines":[{"id":"gifted","name":"Gifted","source":{"book":"test","page":20},
+            "gift":{"name":"A Gift","summary":"Its effect","page":21}}]
+        }"""))
+        val c = CharacterSave()
+        assertTrue(c.identityOptions(CharacterDetail.Bloodline, catalog).single().details.contains("Gift: A Gift"))
+        val detail = c.bookDetail(catalog.entry(CatalogKind.bloodlines, "gifted")!!, catalog)
+        assertEquals("A Gift. Its effect", detail.facts.single { it.label == "Gift" }.value)
+        assertEquals("Test, p. 21", detail.facts.single { it.label == "Gift source" }.value)
+        assertEquals("Test, p. 20", detail.citation)
+    }
+
+    @Test fun styleTagsAndSameRatingManeuversRemainVisibleAndUnknownCategoriesFollowKnownOnes() {
+        val catalog = Catalog(mapOf("vtr2e-core.json" to """{
+          "format":"requiem-catalog","version":1,"book":{"id":"test","name":"Test"},
+          "merits":[{"id":"style","name":"Style","category":"fighting","source":{"book":"test"},
+            "styleTags":["Striking","Tactical"],"styleManeuvers":[
+              {"dots":4,"name":"First","summary":"First effect"},{"dots":4,"name":"Second","summary":"Second effect"},
+              {"dots":5,"name":"Third","summary":"Third effect"},{"dots":5,"name":"Fourth","summary":"Fourth effect"}]},
+            {"id":"unknown-z","name":"Unknown Z","category":"zeta","source":{"book":"test"}},
+            {"id":"known","name":"Known","category":"mental","source":{"book":"test"}},
+            {"id":"unknown-a","name":"Unknown A","category":"alpha","source":{"book":"test"}}]
+        }"""))
+        val c = CharacterSave()
+        val detail = c.bookDetail(catalog.entry(CatalogKind.merits, "style")!!, catalog, 4)
+        assertEquals("Striking, Tactical", detail.facts.single { it.label == "Style Tags" }.value)
+        assertEquals(listOf("First", "Second", "Third", "Fourth"), detail.blocks.map { it.title })
+        assertEquals(listOf(true, true, false, false), detail.blocks.map { it.learned })
+        assertEquals(listOf("Mental", "Fighting", "Zeta", "Alpha"), c.catalogSections(EntryKind.Merit, catalog).map { it.title })
+    }
+
+    @Test fun combatReferenceKindsKeepAllSourceFieldsAndPrecedence() {
+        val catalog = Catalog.bundled()
+        for (kind in listOf(CatalogKind.tilts, CatalogKind.weapons, CatalogKind.weaponTags, CatalogKind.armor, CatalogKind.equipment)) {
+            val expected = sourceEntries(kind)
+            assertTrue("Missing reference entries: $kind", expected.isNotEmpty())
+            assertEquals(expected, catalog.entries(kind))
+            assertEquals(expected.keys.toList(), catalog.entries(kind).keys.toList())
+            for ((id, fields) in expected) {
+                assertEquals(fields, catalog.entry(kind, id)!!.raw)
+                assertEquals(fields.getValue("name").jsonPrimitive.content, catalog.name(kind, TraitSource(catalog = id)))
+            }
+        }
+    }
+
     @Test fun templateMeritGrantsAreScopedAndCreationEnforcesThemWhilePlayWarns() {
         val catalog = Catalog(mapOf("vtr2e-core.json" to """{
           "format":"requiem-catalog","version":1,"book":{"id":"test","name":"Test"},

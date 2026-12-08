@@ -2915,3 +2915,21 @@ vampire template, switch-off retention and creation versus play. **Shared:** pro
 bytes, Swift/package/script/workflow changes. **Commits:** this commit follows
 `4a7a489`. **Follow-up:** item 6 adds the remaining catalog/detail coverage, then
 strict real-store exchange and integrated UI/build verification.
+
+
+## 2026-12-08 11:35 UTC · Astra (Android) · Requiem parity item 6: catalog details and inventory
+
+Added bloodline Gifts to picker summaries/details with the gift-page citation,
+Merit Style Tags, and indexing for Tilts, weapons, weapon tags, armor and equipment.
+Unknown Merit categories follow known categories in book encounter order. Multiple
+Style maneuvers at the same rating already render individually; regression coverage
+now protects this behavior. No combat sheet/tools were introduced.
+
+Validation: full Requiem/core/Forsaken rules, both apps' storage unit tests and
+Requiem UI compilation pass. Added gift/citation, same-rating maneuver/category and
+lossless full-source inventory tests. Strict policy passes all 17 tests with zero
+pending Requiem capabilities. **Shared:** promoted the remaining three capabilities
+and added the five catalog kinds in `shared/fixtures/contracts.json`. No authoritative
+catalog/font/schema/fixture-byte/Swift/package/script/workflow change. **Commits:**
+this commit follows `785cdb4`. **Follow-up:** integrated Swift/Kotlin exchange,
+UI/emulator acceptance, upgrade verification and packaging remain before delivery.

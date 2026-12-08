@@ -66,11 +66,12 @@ fun CharacterSave.catalogOptions(kind: EntryKind, catalog: Catalog, query: Strin
         (!choosingMystery || !entry.coilOnly) && (search.isEmpty ||
             search.matches("${entry.name} ${entry.summary} ${entry.coilName} ${entry.bookName} ${entry.citation}"))
     }
+    val meritCategories = entries.groupBy { it.bookId }.mapValues { (_, rows) -> (meritOrder + rows.map { it.category }).distinct() }
     val hasLearnableDevotions = kind == EntryKind.Devotion && visibleEntries(CatalogKind.devotions, catalog)
         .any { prerequisites(it, catalog).none { check -> check.met == false } }
     fun rank(e: BookEntry): Int = when (kind) {
         EntryKind.Discipline -> if (e.id in ownDisciplines) 0 else 1
-        EntryKind.Merit -> if (!search.isEmpty) 0 else meritOrder.indexOf(e.category).coerceAtLeast(0)
+        EntryKind.Merit -> if (!search.isEmpty) 0 else meritCategories.getValue(e.bookId).indexOf(e.category)
         EntryKind.Ritual -> ritualOrder.indexOf(e.discipline).coerceAtLeast(0)
         EntryKind.Devotion -> if (prerequisites(e, catalog).none { it.met == false }) 0 else 1
         EntryKind.Coil -> catalog.books.keys.indexOf(e.bookId).coerceAtLeast(0)

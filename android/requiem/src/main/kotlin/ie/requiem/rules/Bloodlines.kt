@@ -53,6 +53,7 @@ fun CharacterSave.identityOptions(field: CharacterDetail, catalog: Catalog, quer
                 add("Disciplines: " + ids.joinToString { catalog.name(CatalogKind.disciplines, TraitSource(catalog = it)) })
             }
             entry.raw.obj("bane")?.let { add("Bane: ${it.str("name").orEmpty()} — ${it.str("summary").orEmpty()}") }
+            entry.raw.obj("gift")?.str("name")?.let { add("Gift: $it") }
         }
         val warnings = buildList {
             if (!matches) add("A bloodline of the " + parents.joinToString { catalog.name(CatalogKind.clans, TraitSource(catalog = it)) })
