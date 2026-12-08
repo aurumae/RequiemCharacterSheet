@@ -4,9 +4,10 @@ import java.text.Normalizer
 import java.util.Locale
 
 /** Caller supplies game entries in precedence order. First ID and first folded name win. */
-class CatalogIndex<T>(entries: List<T>, private val id: (T) -> String, private val name: (T) -> String) {
+class CatalogIndex<T>(entries: List<T>, private val id: (T) -> String, private val name: (T) -> String,
+    nameLookup: (T) -> Boolean = { true }) {
     val byId: Map<String, T> = linkedMapOf<String, T>().apply { entries.forEach { putIfAbsent(id(it), it) } }
-    private val byName = linkedMapOf<String, T>().apply { byId.values.forEach { putIfAbsent(matchKey(name(it)), it) } }
+    private val byName = linkedMapOf<String, T>().apply { byId.values.filter(nameLookup).forEach { putIfAbsent(matchKey(name(it)), it) } }
     fun source(text: String): TraitSource = byName[matchKey(text)]?.let { TraitSource(catalog = id(it)) } ?: TraitSource(custom = text)
     fun name(source: TraitSource): String = source.custom ?: byId[source.catalog]?.let(name) ?: source.catalog.orEmpty()
     companion object {

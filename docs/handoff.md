@@ -2819,3 +2819,24 @@ format, fixture, `Package.swift`, script, workflow or app-code changes. Unrelate
 IDE/Gradle files remain preserved. **Follow-up:** begin with ID-safe catalog choices
 and schema-13/unofficial-content support; record capability evidence and any newer
 iOS changes at each milestone. No new rules decision is needed for the listed ports.
+
+
+## 2026-12-08 11:27 UTC · Astra (Android) · Requiem parity item 1: exact catalog selections
+
+The user authorized implementing items 1–6 in their presented order. Started a
+Requiem branch from the current main plus PR #19's plan, preserving Forsaken PR #18.
+Identity choices, detail lookup and selected-row state now retain the catalog ID;
+Mask/Dirge retain iOS's plain-string storage. The custom-ritual Discipline chooser
+also keeps the selected ID instead of resolving its label again. Typed and legacy
+custom names never link to an unofficial entry; explicit IDs still resolve.
+
+This completes the implementation of item 1. Two focused synthetic tests cover
+same-named clans/bloodlines from three books, saved/reopened IDs and citations,
+legacy custom text and official-name precedence. The rules tests and Android UI
+compilation pass. Full exchange and device UI checks follow the remaining items.
+**Commits:** this commit; plan `b0d1b94`, status `5b61f5b`. **Shared:** the Kotlin
+catalog index gains an optional name-lookup predicate, preserving other callers'
+defaults. No authoritative catalog/font/save-schema/fixture/Swift package/script/
+workflow changes. **Follow-up:** item 2 adds schema 13 and unofficial visibility.
+iOS may restore the Cursed display name after this implementation is delivered;
+no catalog rename is made here. Main remains green at `3644f83`.

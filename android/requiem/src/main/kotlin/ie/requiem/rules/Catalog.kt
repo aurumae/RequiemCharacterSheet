@@ -33,7 +33,9 @@ class Catalog(files: Map<String, String>) {
             }
         }
         books = loadedBooks.mapValues { it.value.name }
-        indexes = rows.mapValues { (_, entries) -> CatalogIndex(entries, { it.getValue("id").jsonPrimitive.content }, { it.getValue("name").jsonPrimitive.content }) }
+        indexes = rows.mapValues { (_, entries) -> CatalogIndex(entries,
+            { it.getValue("id").jsonPrimitive.content }, { it.getValue("name").jsonPrimitive.content },
+            { loadedBooks[it.obj("source")?.str("book")]?.official != false }) }
     }
 
     fun entries(kind: CatalogKind): Map<String, JsonObject> = indexes.getValue(kind).byId

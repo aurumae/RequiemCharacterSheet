@@ -18,6 +18,7 @@ sealed interface SheetEdit {
     data object LeaveCreation : SheetEdit
     data class Rename(val name: String) : SheetEdit
     data class Detail(val field: CharacterDetail, val text: String) : SheetEdit
+    data class Identity(val field: CharacterDetail, val source: TraitSource) : SheetEdit
     data class XpMode(val enabled: Boolean) : SheetEdit
     data class AttributeRating(val id: String, val rating: Int) : SheetEdit
     data class SkillRating(val id: String, val rating: Int) : SheetEdit
@@ -88,6 +89,9 @@ internal fun CharacterSave.applyEdit(action: SheetEdit, catalog: Catalog, at: Do
     SheetEdit.LeaveCreation -> if (creation == null) this else copy(creation = null, xpMode = false)
     is SheetEdit.Rename -> copy(name = action.name)
     is SheetEdit.Detail -> editDetail(action.field, action.text, catalog)
+    is SheetEdit.Identity -> if (action.source.catalog != null &&
+        (action.field.catalogKind?.let { catalog.entry(it, action.source) } == null)) this
+        else editIdentity(action.field, action.source, catalog)
     is SheetEdit.XpMode -> copy(xpMode = action.enabled)
     is SheetEdit.StaminaRating -> applyEdit(SheetEdit.AttributeRating("stamina", action.rating), catalog)
     is SheetEdit.Stamina -> applyEdit(SheetEdit.AttributeRating("stamina", stamina + action.delta), catalog)
@@ -147,15 +151,22 @@ private fun CharacterSave.editDetail(field: CharacterDetail, text: String, catal
     CharacterDetail.Name -> copy(name = text); CharacterDetail.Player -> copy(player = text)
     CharacterDetail.Chronicle -> copy(chronicle = text); CharacterDetail.Mask -> copy(mask = text)
     CharacterDetail.Dirge -> copy(dirge = text); CharacterDetail.Concept -> copy(concept = text)
-    CharacterDetail.Bloodline -> copy(bloodline = catalog.source(CatalogKind.bloodlines, text)).reconcileFavoredAttribute(catalog)
-    CharacterDetail.Covenant -> copy(covenant = catalog.source(CatalogKind.covenants, text))
+    CharacterDetail.Bloodline, CharacterDetail.Covenant, CharacterDetail.Clan ->
+        editIdentity(field, catalog.source(requireNotNull(field.catalogKind), text), catalog)
+}
+
+private fun CharacterSave.editIdentity(field: CharacterDetail, source: TraitSource, catalog: Catalog): CharacterSave = when (field) {
+    CharacterDetail.Bloodline -> copy(bloodline = source).reconcileFavoredAttribute(catalog)
+    CharacterDetail.Covenant -> copy(covenant = source)
     CharacterDetail.Clan -> {
-        val source = catalog.source(CatalogKind.clans, text)
         val changed = copy(clan = source)
         val next = changed.reconcileFavoredAttribute(catalog)
         next.copy(clanBaneActive = clanBaneActive || (clan != source && next.clanBane(catalog)?.let { humanity <= it.threshold } == true),
             elderBaneActive = if (clan == source) elderBaneActive else next.elderBane(catalog)?.let { humanity <= it.threshold } == true)
     }
+    CharacterDetail.Mask -> copy(mask = catalog.name(CatalogKind.archetypes, source))
+    CharacterDetail.Dirge -> copy(dirge = catalog.name(CatalogKind.archetypes, source))
+    else -> this
 }
 
 private fun CharacterSave.addEntry(a: SheetEdit.AddEntry, catalog: Catalog): CharacterSave {
