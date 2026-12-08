@@ -17,15 +17,21 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun CatalogPicker(title: String, searchLabel: String, query: String, onQuery: (String) -> Unit,
     tag: String, dismiss: () -> Unit, state: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    containerColor: Color = Color.White, plainHeading: Boolean = false,
     rows: LazyListScope.() -> Unit) {
     val focus = LocalFocusManager.current
-    ModalBottomSheet(onDismissRequest = dismiss, sheetState = state, containerColor = Color.White) {
+    ModalBottomSheet(onDismissRequest = dismiss, sheetState = state, containerColor = containerColor) {
         // The modal already applies IME insets. Keep search and dismissal reachable
         // when a landscape keyboard leaves too little height for the full heading.
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val compact = maxHeight < 240.dp
             Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-                if (!compact) ModalHeading(title, "Cancel", dismiss)
+                if (!compact) {
+                    if (plainHeading) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        SheetText(title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                        TextButton(onClick = dismiss) { SheetText("Cancel") }
+                    } else ModalHeading(title, "Cancel", dismiss)
+                }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     OutlinedTextField(query, onQuery, label = { SheetText(searchLabel) }, singleLine = true,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),

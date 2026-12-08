@@ -11,10 +11,23 @@ The debug APK can update the earlier debug build with the same signing key. An
 existing Play/upload-signed installation needs its matching signing key; export
 characters before changing signing identities.
 
-Forsaken remains a separate app; its [port plan](../docs/android-forsaken-plan.md)
-and unfinished PR #18 are separate from this Requiem work. Cross-game files are
-refused without changing either library. Missing/null `game` and explicit `requiem`
-remain readable; canonical Requiem saves omit `game`.
+The Forsaken candidate is **0.2.0-preview.3 (code 4)**, package
+`com.omccolgan.ForsakenCharacterSheet`. It supports blank sheets, ordinary-play edits,
+`.wtfcharacter` imports/exports, the confirmed Wolf/Totem rule fixes and the revised
+iOS-reference appearance. Guided creation remains read-only, and Forsaken has not yet
+joined the bidirectional save-contract exchange. See the [candidate guide](../docs/android-forsaken-ordinary-play.md)
+and [approved port plan](../docs/android-forsaken-plan.md).
+
+Build/install Forsaken from the repository root:
+
+```sh
+android/gradlew -p android :forsakenApp:assembleDebug
+adb install -r android/forsakenApp/build/outputs/apk/debug/forsakenApp-debug.apk
+```
+
+Cross-game files are refused without changing either library. Missing/null `game`
+and explicit `requiem` remain readable; canonical Requiem saves omit `game`.
+Forsaken saves identify `game: forsaken` and retain frozen schema 1.
 
 Alpha 7 added schema 10, Morbus/Cachexy, searchable identity pickers, IM Fell English/Cinzel fonts, offline licences in About and readability improvements. See the [parity implementation and acceptance record](../docs/ios-1.3-parity-plan.md). An in-place emulator upgrade preserved three unchanged legacy saves byte for byte. Back up valuable characters before testing: the first real edit writes schema 10, which alpha 6 cannot read.
 
@@ -91,10 +104,10 @@ It has no Android, Compose or Requiem dependency. `:requiem` owns the Requiem co
 catalog resources and game rules; type aliases preserve its existing public API.
 `:app` is the same Requiem app and storage/package identity.
 
-Reusable Compose text, theme, background, dots, health boxes and editing layout live
-in the `:sheet-ui` module under `ie.chronicles.ui`. `RequiemIdentity.kt` supplies font and
-artwork resources and the logo description. Game-aware screens and adapters remain
-in `ie.requiem.sheet`. The separate `:forsakenApp` target uses the same shared modules.
+Reusable Compose text, theme, library, dots, trackers and editing layout live
+in `:sheet-ui` under `ie.chronicles.ui`. Each app supplies its identity, typography,
+artwork and game rules. `:forsaken` contains the werewolf models, codec and rules;
+`:forsakenApp` supplies its Android screens and file integration.
 
 `android/gradlew -p android :core:test` verifies the compiled JVM boundary independently.
 Run `scripts/check-save-contract --strict` for full declared parity, or omit strict

@@ -5,17 +5,27 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.StateRestorationTester
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.activity.ComponentActivity
+import android.content.pm.ActivityInfo
+import android.content.res.Configuration
 import androidx.test.platform.app.InstrumentationRegistry
 import ie.requiem.rules.*
 import java.io.File
 import org.junit.Assert.*
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
 /** Real catalog UI acceptance; fixed synthetic catalogs cover rule outcomes in RequiemParityTest. */
 class RequiemParityUiTest {
-    @get:Rule val ui = createComposeRule()
+    @get:Rule val ui = createAndroidComposeRule<ComponentActivity>()
+    @Before fun requestedProfileUsesTheActualOrientation() {
+        val landscape = InstrumentationRegistry.getArguments().getString("visualProfile") == "landscape"
+        ui.activity.requestedOrientation = if (landscape) ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        val expected = if (landscape) Configuration.ORIENTATION_LANDSCAPE else Configuration.ORIENTATION_PORTRAIT
+        ui.waitUntil(10_000) { ui.activity.resources.configuration.orientation == expected }
+    }
     private val catalog = Catalog.bundled()
 
     private fun capture(name: String) {
@@ -24,7 +34,7 @@ class RequiemParityUiTest {
         val profile = InstrumentationRegistry.getArguments().getString("visualProfile") ?: "normal"
         val directory = File(instrumentation.targetContext.getExternalFilesDir(null), "parity/$profile").apply { mkdirs() }
         val bitmap = requireNotNull(instrumentation.uiAutomation.takeScreenshot())
-        File(directory, "parity-$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        File(directory, "parity-$name.png").outputStream().use { assertTrue("Screenshot encoding failed", bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }
         bitmap.recycle()
     }
     private fun sheet(matcher: SemanticsMatcher): SemanticsNodeInteraction {
