@@ -3561,3 +3561,34 @@ guidance and parity/status documentation. Unrelated IDE/Gradle files remain inta
 commit, finish artifact/checksum delivery, and verify merged-main CI. Physical
 S24 FE/TalkBack/phone-to-iOS exchange and appearance acceptance belong to the user;
 official Play delivery remains deferred.
+
+
+## 2026-12-08 22:14 UTC · Astra (Android) · Validate Forsaken parity and prepare phone acceptance
+
+The complete implementation at `a511202` passed every required check in PR #25
+run `48171039758`: policy, Android tests/lint/release packaging, production-store
+save exchange, host Swift tests and both Xcode app suites. The exchange receipts
+confirm all seven Forsaken and sixteen Requiem scenarios were consumed, with no
+pending declared capabilities or omitted selected scenarios. This resolves the
+hosted-validation follow-up in the preceding entry; its local 168 JVM, 24 policy,
+16 instrumentation/resource tests and three visual profiles remain the evidence
+for the unchanged app source.
+
+The S24 FE candidate is archived in the workspace at `../AndroidBuilds/a511202/`:
+`ForsakenCharacterSheet-1.0.0-parity.1-5-debug.apk`, `SHA256SUMS`,
+`S24-FE-checklist.md`, `validation.json`, upgrade-preservation evidence, CI exchange
+receipts, local test reports and 87 screenshots. APK SHA-256:
+`fa5ecd6504fb3f301495b228fc5825b59c93fd0f8897a46310cc7c9ba3f73f8c`.
+The signing certificate matches preview 3. Installing this exact APK over preview 3
+preserved both original play and creation saves byte-for-byte; Requiem remains a
+separate installation. The checklist is also tracked at
+`docs/android-forsaken-parity.md`. Install as an update on Android 16 or later.
+The task-owned emulator has been stopped after archiving its results.
+
+**Commits:** documentation-only completion record following `a511202`, `d363efb`
+and `6b8b147`. No app, catalog, font, save format, fixture, package, script or workflow
+changes in this commit. Unrelated IDE/Gradle files remain preserved. **Follow-up:**
+validate the final PR revision and merged main; record their run links and outcomes
+in the artifact's `validation.json`. The user will perform S24 FE, TalkBack,
+phone-to-iOS exchange and appearance acceptance. Official Play releases remain
+deferred; no release submission or signing-key change was made.
