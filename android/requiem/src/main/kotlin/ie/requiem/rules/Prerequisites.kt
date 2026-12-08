@@ -27,7 +27,7 @@ private fun CharacterSave.check(rule: JsonObject, catalog: Catalog, merit: BookE
         "discipline" -> PrerequisiteCheck("${named(CatalogKind.disciplines)} $minimum", disciplineRating(id) >= minimum)
         "bloodPotency" -> PrerequisiteCheck("Blood Potency $minimum", bloodPotency >= minimum)
         "notCovenant" -> PrerequisiteCheck("Not a member of the ${named(CatalogKind.covenants)}", covenant.catalog != id)
-        "bloodline" -> PrerequisiteCheck("Bloodline: ${named(CatalogKind.bloodlines)}", bloodline.catalog == id)
+        "bloodline" -> PrerequisiteCheck("Bloodline: ${named(CatalogKind.bloodlines)}", isOfBloodline(id, catalog))
         "clan" -> {
             val standIn = if (merit == null) null else listOfNotNull(catalog.entry(CatalogKind.bloodlines, bloodline), catalog.entry(CatalogKind.clans, clan))
                 .firstOrNull { source -> source.raw.objects("meritAccess").any { it.str("inPlaceOf") == id && merit.id in it.strings("merits") } }

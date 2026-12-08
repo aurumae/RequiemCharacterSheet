@@ -12,10 +12,15 @@ fun CharacterSave.covenantStatus(id: String, catalog: Catalog): Int {
 fun CharacterSave.statusStandIn(id: String, catalog: Catalog): BookEntry? = catalog.entry(CatalogKind.covenants, covenant)
     ?.takeIf { it.id != id && it.raw.str("statusCountsAs") == id }
 fun CharacterSave.belongsToCovenant(id: String, catalog: Catalog): Boolean = covenant.catalog == id || statusStandIn(id, catalog) != null
-fun CharacterSave.inClanDisciplines(catalog: Catalog): List<String> = (catalog.entry(CatalogKind.bloodlines, bloodline) ?: catalog.entry(CatalogKind.clans, clan))?.raw?.strings("disciplines").orEmpty()
+fun CharacterSave.inClanDisciplines(catalog: Catalog): List<String> {
+    val clan = catalog.entry(CatalogKind.clans, clan)
+    return catalog.entry(CatalogKind.bloodlines, bloodline)?.inClanDisciplines(clan) ?: clan?.raw?.strings("disciplines").orEmpty()
+}
 fun CharacterSave.ritualDisciplines(catalog: Catalog): List<BookEntry> = disciplines.mapNotNull { catalog.entry(CatalogKind.disciplines, it.source) }.filter { it.isRitualDiscipline }.distinctBy { it.id }
 fun CharacterSave.showsRituals(catalog: Catalog): Boolean = rituals.isNotEmpty() || ritualDisciplines(catalog).isNotEmpty()
-val CharacterSave.showsCoils: Boolean get() = covenant.catalog == "ordo-dracul" || mystery != TraitSource(custom = "") || coils.isNotEmpty() || scales.isNotEmpty()
+fun CharacterSave.showsCoils(catalog: Catalog): Boolean = covenant.catalog == "ordo-dracul" || mystery != TraitSource(custom = "") || coils.isNotEmpty() || scales.isNotEmpty() ||
+    catalog.bookEntries(CatalogKind.mysteries).any { it.raw.str("bloodline")?.let { id -> isOfBloodline(id, catalog) } == true }
+fun bloodlineKeeping(coil: Coil, catalog: Catalog): String? = catalog.entry(CatalogKind.mysteries, coil.mystery)?.raw?.str("bloodline")
 fun CharacterSave.isMysteryCoil(coil: Coil, catalog: Catalog): Boolean = mystery != TraitSource(custom = "") &&
     (coil.mystery == mystery || (mystery.catalog != null && catalog.entry(CatalogKind.mysteries, coil.mystery)?.raw?.str("partOfMystery") == mystery.catalog))
 fun CharacterSave.scaleCost(entry: BookEntry): Int = if (
@@ -53,8 +58,13 @@ fun CharacterSave.humanityCap(catalog: Catalog): HumanityCap? = disciplines.mapN
     val entry = catalog.entry(CatalogKind.disciplines, d.source)
     if (d.rating > 0 && entry?.raw?.obj("ritualRules")?.str("humanity") == "capAtTenMinusDots") HumanityCap(10 - d.rating, entry.name, d.rating) else null
 }.minByOrNull { it.limit }
-fun CharacterSave.coilWarning(coil: Coil, catalog: Catalog): String? = if (!isMysteryCoil(coil, catalog) && coil.rating > covenantStatus("ordo-dracul", catalog))
-    "Outside your Mystery, limited to Ordo Dracul Status (${covenantStatus("ordo-dracul", catalog)})" else null
+fun CharacterSave.coilWarning(coil: Coil, catalog: Catalog): String? {
+    bloodlineKeeping(coil, catalog)?.let { required ->
+        return if (isOfBloodline(required, catalog)) null else "Only the ${catalog.name(CatalogKind.bloodlines, TraitSource(catalog = required))} bloodline can learn this"
+    }
+    return if (!isMysteryCoil(coil, catalog) && coil.rating > covenantStatus("ordo-dracul", catalog))
+        "Outside your Mystery, limited to Ordo Dracul Status (${covenantStatus("ordo-dracul", catalog)})" else null
+}
 
 data class ClanBaneInfo(val name: String, val summary: String, val threshold: Int, val extraBane: Boolean)
 fun CharacterSave.clanBane(catalog: Catalog): ClanBaneInfo? = catalog.entry(CatalogKind.clans, clan)?.raw?.obj("bane")?.let {

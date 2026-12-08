@@ -2862,3 +2862,22 @@ catalog/font/fixture bytes, Swift production/package or workflow change.
 **Commits:** this commit follows item 1 `c65092c`. **Follow-up:** item 3 ports
 bloodline lineage/pricing/Mystery access; actual Swift exchange and device UI
 validation follow the full port. No release delivery was performed.
+
+
+## 2026-12-08 11:30 UTC · Astra (Android) · Requiem parity item 3: bloodline lineage and Mysteries
+
+Matched `countsAs`, inherited clan Disciplines (including an explicitly empty
+exclusion list), bloodline-specific Mystery visibility/warnings and creation
+exemption from Ordo Dracul Status. Pickers and details show the effective Discipline
+list. Prices use it; refunds still return recorded payments. Owning a hidden
+unofficial bloodline keeps its rules. Alias checks match the direct iOS rule and
+do not recursively invent inheritance.
+
+Validation: full Requiem rules suite and UI compilation pass. Synthetic coverage
+checks entry details, unrelated prerequisites, creation, changing identity/clan,
+chosen versus other Coil prices, save/reopen and mixed-price refunds. Policy passes.
+**Shared:** promoted `rules.bloodline-lineage` with named Kotlin evidence; five
+capabilities remain. No catalog/font/schema/fixture-byte/Swift/package/script/
+workflow changes. **Commits:** this commit follows `1f62798` and `c65092c`.
+**Follow-up:** item 4 ports covenant-free sorcery and ritual casting details; full
+cross-platform exchange and device validation remain scheduled after the port.

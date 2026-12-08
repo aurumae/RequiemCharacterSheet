@@ -1,13 +1,24 @@
 package ie.requiem.rules
 
 import ie.chronicles.core.CatalogSearch
+import kotlinx.serialization.json.JsonArray
+
+fun CharacterSave.isOfBloodline(id: String, catalog: Catalog): Boolean =
+    bloodline.catalog == id || catalog.entry(CatalogKind.bloodlines, bloodline)?.raw?.str("countsAs") == id
+
+fun BookEntry.inClanDisciplines(clan: BookEntry?): List<String> {
+    val own = raw.strings("disciplines")
+    if (raw["clanDisciplinesExcept"] !is JsonArray || clan == null) return own
+    val except = raw.strings("clanDisciplinesExcept")
+    return own + clan.raw.strings("disciplines").filter { it !in except && it !in own }
+}
 
 fun CharacterSave.inClanGroupName(catalog: Catalog): String =
     catalog.entry(CatalogKind.bloodlines, bloodline)?.name ?: catalog.name(CatalogKind.clans, clan)
 
 fun CharacterSave.reasonCantLearn(entry: BookEntry, catalog: Catalog): String? {
     val required = entry.raw.str("bloodline") ?: return null
-    if (bloodline.catalog == required) return null
+    if (isOfBloodline(required, catalog)) return null
     return "Only the ${catalog.name(CatalogKind.bloodlines, TraitSource(catalog = required))} bloodline can learn ${entry.name}"
 }
 
@@ -38,7 +49,7 @@ fun CharacterSave.identityOptions(field: CharacterDetail, catalog: Catalog, quer
             if (kind == CatalogKind.bloodlines) add("Parent clan: " + if (parents.isEmpty()) "Any clan" else parents.joinToString { catalog.name(CatalogKind.clans, TraitSource(catalog = it)) })
             requiredCovenant?.let { add("Required covenant: " + catalog.name(CatalogKind.covenants, TraitSource(catalog = it))) }
             entry.raw.strings("favoredAttributes").takeIf { it.isNotEmpty() }?.let { add("Favoured Attributes: " + it.joinToString(transform = ::traitName)) }
-            entry.raw.strings("disciplines").takeIf { it.isNotEmpty() }?.let { ids ->
+            (if (kind == CatalogKind.bloodlines) entry.inClanDisciplines(clanEntry) else entry.raw.strings("disciplines")).takeIf { it.isNotEmpty() }?.let { ids ->
                 add("Disciplines: " + ids.joinToString { catalog.name(CatalogKind.disciplines, TraitSource(catalog = it)) })
             }
             entry.raw.obj("bane")?.let { add("Bane: ${it.str("name").orEmpty()} — ${it.str("summary").orEmpty()}") }

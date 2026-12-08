@@ -96,7 +96,8 @@ internal fun CharacterSave.creationReport(catalog: Catalog, levels: Map<String, 
         if (dots <= 0) continue
         disciplineDots += dots; outOfClan += dots
         if (!isMysteryCoil(coil, catalog)) problem(CreationProblemKind.OtherCoil)
-        if (covenantStatus("ordo-dracul", catalog) < 1) problem(CreationProblemKind.CoilStatus)
+        val ownBloodline = bloodlineKeeping(coil, catalog)?.let { isOfBloodline(it, catalog) } == true
+        if (covenantStatus("ordo-dracul", catalog) < 1 && !ownBloodline) problem(CreationProblemKind.CoilStatus)
     }
     if (disciplineDots > 3) problem(CreationProblemKind.DisciplineDots)
     if (catalog.entry(CatalogKind.clans, clan) != null && outOfClan > 1) problem(CreationProblemKind.InClanDots)

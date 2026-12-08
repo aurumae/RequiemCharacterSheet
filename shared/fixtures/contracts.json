@@ -95,7 +95,8 @@
         "rules.any-coil",
         "ui.book-sections",
         "save.unofficial-content",
-        "catalog.unofficial-books"
+        "catalog.unofficial-books",
+        "rules.bloodline-lineage"
       ],
       "pending": {
         "catalog.combat-reference": {
@@ -107,10 +108,6 @@
           "handoff": "docs/handoff.md#2026-11-30-0030-utc--claude-ios--hurt-locker-a-book-both-games-share-with-weapons-armor-and-tilts"
         },
         "catalog.bloodline-gifts": {
-          "owner": "Android",
-          "handoff": "docs/handoff.md#2026-11-30-1445-utc--claude-ios--unofficial-content-in-requiem-schema-13-and-bloodlines-the-resurrected"
-        },
-        "rules.bloodline-lineage": {
           "owner": "Android",
           "handoff": "docs/handoff.md#2026-11-30-1445-utc--claude-ios--unofficial-content-in-requiem-schema-13-and-bloodlines-the-resurrected"
         },
@@ -398,17 +395,13 @@
         "ios": {
           "file": "RequiemCharacterSheetTests/CatalogTests.swift",
           "name": "anotherBooksVersionOfABloodlineCountsAsTheOriginal"
+        },
+        "android": {
+          "file": "android/requiem/src/test/kotlin/ie/requiem/rules/RequiemParityTest.kt",
+          "name": "bloodlineLineagePreservesInheritanceAccessAndHistoricalPrices"
         }
       },
-      "fallbacks": {
-        "android": {
-          "behavior": "advisory-text",
-          "test": {
-            "file": "android/requiem/src/test/kotlin/ie/requiem/rules/CatalogFallbackTest.kt",
-            "name": "unknownCatalogFieldsAndRuleValuesRemainAdvisoryText"
-          }
-        }
-      }
+      "fallbacks": {}
     },
     "rules.necromancy": {
       "tests": {

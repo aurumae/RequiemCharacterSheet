@@ -5,6 +5,59 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class RequiemParityTest {
+    @Test fun bloodlineLineagePreservesInheritanceAccessAndHistoricalPrices() {
+        val catalog = Catalog(mapOf("vtr2e-core.json" to """{
+          "format":"requiem-catalog","version":1,"book":{"id":"test","name":"Test"},
+          "clans":[{"id":"clan","name":"Clan","disciplines":["a","b","c"]},
+            {"id":"other","name":"Other","disciplines":["b","c","d"]}],
+          "bloodlines":[{"id":"original","name":"Original","disciplines":["d"]},
+            {"id":"alias","name":"Alias","disciplines":["d"],"countsAs":"original","clanDisciplinesExcept":["a"]},
+            {"id":"all","name":"All","disciplines":["d"],"clanDisciplinesExcept":[]}],
+          "disciplines":[{"id":"a","name":"A"},{"id":"b","name":"B"},{"id":"c","name":"C"},{"id":"d","name":"D"},
+            {"id":"secret","name":"Secret","bloodline":"original"}],
+          "merits":[{"id":"restricted","name":"Restricted","prerequisites":[
+            {"kind":"bloodline","id":"original"},{"kind":"attribute","id":"strength","minimum":3}]}],
+          "mysteries":[{"id":"own","name":"Own","bloodline":"original"},
+            {"id":"second","name":"Second","bloodline":"original"}]
+        }"""))
+        val c = CharacterSave(clan = TraitSource(catalog = "clan"), bloodline = TraitSource(catalog = "alias"))
+        assertEquals(listOf("d", "b", "c"), c.inClanDisciplines(catalog))
+        assertEquals(listOf("d", "a", "b", "c"), c.copy(bloodline = TraitSource(catalog = "all")).inClanDisciplines(catalog))
+        assertEquals(listOf("d"), c.copy(bloodline = TraitSource(catalog = "original")).inClanDisciplines(catalog))
+        assertEquals(listOf("d", "b", "c"), c.copy(clan = TraitSource(catalog = "other")).inClanDisciplines(catalog))
+        assertEquals(listOf("d"), c.copy(clan = TraitSource(custom = "Unknown")).inClanDisciplines(catalog))
+        val alias = catalog.entry(CatalogKind.bloodlines, "alias")!!
+        assertEquals("D, B, C", c.bookDetail(alias, catalog).facts.single { it.label == "Disciplines" }.value)
+        assertNull(c.reasonCantLearn(catalog.entry(CatalogKind.disciplines, "secret")!!, catalog))
+        assertNotNull(c.copy(bloodline = TraitSource(catalog = "all")).reasonCantLearn(catalog.entry(CatalogKind.disciplines, "secret")!!, catalog))
+        assertEquals(listOf(true, false), c.prerequisites(catalog.entry(CatalogKind.merits, "restricted")!!, catalog).map { it.met })
+
+        var play = c.copy(xpMode = true).edit(SheetEdit.AddEntry(EntryKind.Discipline, TraitSource(catalog = "a")), catalog)
+        val id = play.disciplines.single().id
+        play = play.edit(SheetEdit.Identity(CharacterDetail.Bloodline, TraitSource(catalog = "all")), catalog)
+            .edit(SheetEdit.EntryRating(EntryKind.Discipline, id, 2), catalog)
+        val codec = CharacterCodec(catalog)
+        play = codec.decode(codec.encode(play)).edit(SheetEdit.RemoveEntry(EntryKind.Discipline, id), catalog)
+        assertEquals(listOf(4, 3, -7), play.changeLog.map { it.experiences })
+        assertTrue(play.paidDots.isEmpty())
+
+        assertTrue(c.showsCoils(catalog))
+        assertFalse(CharacterSave().showsCoils(catalog))
+        val own = Coil(TraitSource(catalog = "own"), 1)
+        assertNull(c.coilWarning(own, catalog))
+        assertEquals("Only the Original bloodline can learn this", CharacterSave().coilWarning(own, catalog))
+        val guided = c.copy(creation = CreationState()).edit(SheetEdit.Mystery(own.mystery), catalog)
+        val rated = guided.edit(SheetEdit.EntryRating(EntryKind.Coil, guided.coils.single().id, 1), catalog)
+        assertEquals(1, rated.coils.single().rating)
+        assertFalse(rated.creationReport(catalog).problems.any { it.kind == CreationProblemKind.CoilStatus })
+        assertTrue(rated.copy(bloodline = TraitSource(custom = "Other")).creationReport(catalog).problems.any { it.kind == CreationProblemKind.CoilStatus })
+        var advanced = c.copy(xpMode = true).edit(SheetEdit.Mystery(own.mystery), catalog)
+        advanced = advanced.edit(SheetEdit.EntryRating(EntryKind.Coil, advanced.coils.single().id, 1), catalog)
+            .edit(SheetEdit.AddEntry(EntryKind.Coil, TraitSource(catalog = "second")), catalog)
+        advanced = advanced.edit(SheetEdit.EntryRating(EntryKind.Coil, advanced.coils.last().id, 1), catalog)
+        assertEquals(listOf(3, 4), advanced.changeLog.map { it.experiences })
+    }
+
     private fun visibilityCatalog(): Catalog {
         fun book(id: String, official: Boolean) = buildJsonObject {
             put("format", "requiem-catalog"); put("version", 1)

@@ -63,7 +63,8 @@ fun CharacterSave.bookDetail(entry: BookEntry, catalog: Catalog, rating: Int = 0
                 e.str("requiredCovenant")?.let { fact("Covenant", catalog.name(CatalogKind.covenants, TraitSource(catalog = it))) }
             }
             if (entry.kind == CatalogKind.clans || entry.kind == CatalogKind.bloodlines) fact("Favoured Attributes", favoredAttributesText(catalog))
-            e.strings("disciplines").takeIf { it.isNotEmpty() }?.let { fact("Disciplines", it.joinToString { id -> catalog.name(CatalogKind.disciplines, TraitSource(catalog = id)) }) }
+            (if (entry.kind == CatalogKind.bloodlines) entry.inClanDisciplines(catalog.entry(CatalogKind.clans, clan)) else e.strings("disciplines"))
+                .takeIf { it.isNotEmpty() }?.let { fact("Disciplines", it.joinToString { id -> catalog.name(CatalogKind.disciplines, TraitSource(catalog = id)) }) }
             e.obj("bane")?.let { fact(it.str("name") ?: "Bane", it.str("summary")) }
         }
         CatalogKind.disciplines -> {
