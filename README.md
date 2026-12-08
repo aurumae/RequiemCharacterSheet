@@ -35,7 +35,8 @@ Both apps are one player character's sheet, laid out like the game's official sh
 Potency and Vitae, Humanity and Touchstones, and Banes. Its books are *Vampire: The Requiem Second Edition*,
 *Secrets of the Covenants*, *A Thousand Years of Night*, *Night Horrors: Spilled Blood*, *Dark Eras*, *Dark Eras
 Companion*, *Dark Eras 2*, and the Merits and Conditions of *Chronicles of Darkness* and *Hurt Locker*. None More
-Dark Publishing's unofficial *Bloodlines: The Resurrected* is behind a switch on each character, off by default.
+Dark Publishing's unofficial *Bloodlines: The Resurrected* and *Bloodlines: The Devoted* are behind a switch on each
+character, off by default.
 
 **Forsaken** adds auspices, tribes and lodges, the five forms with their own traits, Renown, Gifts and Facets, rites,
 fetishes, the pack totem, Primal Urge and Essence, Harmony and Kuruth triggers. It covers the Forsaken, Ghost Wolves

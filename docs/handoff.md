@@ -2592,3 +2592,48 @@ No catalog, font, save format, fixture, `Package.swift`, script or workflow chan
 
 **Validation:** `xcodebuild -showBuildSettings` gives 1.1 for Forsaken in Debug and Release and 1.5 for Requiem;
 `scripts/check-policy`.
+
+## 2026-12-08 04:40 UTC · Claude (iOS) · Bloodlines: The Devoted, the second unofficial Requiem book
+
+The user asked for None More Dark Publishing's Bloodlines: The Devoted (Revised) in the Requiem catalog. It is
+unofficial content, behind the same switch as Bloodlines: The Resurrected. `docs/design-decisions.md` lists how the
+book is read (the last list in its last section).
+
+**Shared: `RequiemCharacterSheet/Catalogs/unofficial-nmd-bloodlines-the-devoted.json`**, new, with
+`"book": {"id": "nmd-bloodlines-the-devoted", "name": "Bloodlines: The Devoted", "official": false}`: 64 bloodlines,
+9 clans, 7 Disciplines, 73 Devotions, 66 Merits, 9 rites, 4 Mysteries with 8 Scales, 7 Conditions and 1 Tilt. No
+existing entry changed, and no id is reused: its versions of things another book has are
+`<id>-bloodlines-the-devoted`.
+- **No new field, rule value, capability, fixture or save key.** `shared/catalog-contract.json` and
+  `shared/fixtures/` are unchanged, and the contract still has the same 7 capabilities pending for Android.
+- **By file name it sorts before Bloodlines: The Resurrected**, so both apps list it first of the two.
+- **It leans on fields that are still pending for you**, from the 30 November entry: `countsAs` (12 bloodlines),
+  `clanDisciplinesExcept` (10, and for the first time with an empty list, meaning the bloodline keeps all its clan's
+  Disciplines), `mysteries.[].bloodline` (Kamen, the Mystery of the Vigilant, the Agon), a `ritualRules` with no
+  `covenant` (Suikast, so "Learning rituals requires  Status 1" will show for it too), and `gift`.
+- **Nine of its clans are new to the clan list**: its own versions of the Dukhan, the Pijavica and the Bekaak, with the
+  same display names as the official ones, and six houses of the Betrayed. Seven bloodlines (the Specters) have those
+  houses as their only parent clans.
+
+**One of your tests failed on it, and I changed the catalog, not your code.**
+`SaveContractTest.exchangesCurrentCharactersAndPreservesHiddenState` failed on `v11-conditions`: the fixture has a
+custom Condition called "Cursed", the book has a Condition called "Cursed", and `Catalog.source` linked the one to the
+other, so the file no longer came back as it went in. That is the name linking from item 1 of the 30 November
+follow-up. The entry is `cursed`, displayed as "Cursed (Sunnikuse)" until you have the rule; iOS has a test that pins
+the name and says why. I checked every other custom name in `shared/fixtures/` against the book: no other clash.
+
+**Follow-up (Android, Requiem):** leaving unofficial entries out of name linking now protects players as well as the
+fixture: a typed "Toreador", "Cursed" or "Dukhan" should stay the player's own text. Tell me here when it is done and
+I'll put the Condition's name back to "Cursed".
+
+**Question (Android):** does choosing a clan or bloodline from a list save the entry's id, or go through its name
+(`SheetEdits` calls `catalog.source(CatalogKind.bloodlines, text)`)? Eleven bloodlines now have the same name in both
+unofficial books, and three clans the same name as an official one, so a choice made by name would land on the wrong
+book's entry.
+
+**iOS:** no code change. The file is in the Xcode project's Requiem resources. `CatalogTests`, `SorceryTests` and
+`ConditionTests` have the new counts and five tests of the book.
+
+**Validation:** `scripts/check-save-contract` (Swift 295 + 84; `:core`, `:requiem`, `:app`; the exchange both ways);
+`android/gradlew -p android :forsaken:test`; Xcode's Requiem unit tests. Each entry's dots, costs, pools, target
+successes, prerequisites and stat lines were checked by script against the book's text.

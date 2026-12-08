@@ -42,10 +42,12 @@ struct SorceryTests {
         }
         // 10 each from Vampire: The Requiem, 14 each from Secrets of the Covenants, 3 each from A Thousand Years of Night,
         // one Theban miracle from Dark Eras 2, and 3 Crúac rites from Spilled Blood. Bloodlines: The Resurrected adds
-        // the Galloi's 4 Crúac rites, its versions of 2 Penumbrae rites, and Necromancy's 57.
-        #expect(catalog.rituals.all.filter { $0.discipline == "cruac" }.count == 30 + 6)
+        // the Galloi's 4 Crúac rites, its versions of 2 Penumbrae rites, and Necromancy's 57. Bloodlines: The Devoted
+        // adds the Mara's 2 Crúac rites, the Osites' necromantic rite, and the 6 formulae of the Azerkatil's Suikast.
+        #expect(catalog.rituals.all.filter { $0.discipline == "cruac" }.count == 30 + 6 + 2)
         #expect(catalog.rituals.all.filter { $0.discipline == "theban-sorcery" }.count == 28)
-        #expect(catalog.rituals.all.filter { $0.discipline == "necromancy" }.count == 57)
+        #expect(catalog.rituals.all.filter { $0.discipline == "necromancy" }.count == 57 + 1)
+        #expect(catalog.rituals.all.filter { $0.discipline == "suikast" }.count == 6)
     }
 
     @Test func ritualFactsMatchTheBook() throws {
@@ -231,6 +233,25 @@ struct SorceryTests {
 
         character.humanity = 4
         #expect(character.warnings(for: stigmata).isEmpty)
+    }
+
+    @Test func suikastIsTheAzerkatilsOwnSorcery() throws {
+        // A variant of Kimiya that no covenant teaches, and which caps Humanity as Crúac does
+        let suikast = try #require(catalog.disciplines.entry("suikast"))
+        let rules = try #require(suikast.ritualRules)
+        #expect(suikast.kind == .ritual && suikast.bloodline == "azerkatil" && rules.covenant == nil)
+        #expect(rules.humanity == .capAtTenMinusDots)
+        #expect(rules.castingPool.attribute == .intelligence && rules.castingPool.skill == SkillID(rawValue: "science"))
+        let character = Character()
+        character.clanSource = .catalog("nosferatu")
+        character.bloodlineSource = .catalog("azerkatil")
+        character.disciplines = [Discipline(id: UUID(), source: .catalog("suikast"), rating: 3)]
+        #expect(character.ritualLearningWarning(for: suikast) == nil && character.reasonCantLearn(suikast) == nil)
+        #expect(character.humanityCap == HumanityCap(limit: 7, disciplineName: "Suikast", dots: 3))
+        #expect(catalog.bloodlines.entry("azerkatil")?.disciplines.contains("suikast") == true)
+        // Dark Eras 2's Kimiya is as it was
+        #expect(catalog.disciplines.entry("kimiya")?.ritualRules?.covenant == "jaliniyya")
+        #expect(catalog.disciplines.entry("kimiya-bloodlines-the-devoted") == nil)
     }
 
     @Test func cruacCapsHumanity() {

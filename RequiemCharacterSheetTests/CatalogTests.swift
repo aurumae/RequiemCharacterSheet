@@ -19,21 +19,21 @@ struct CatalogTests {
 
     @Test func bundledCatalogsLoad() {
         #expect(Set(catalog.books.map(\.id)) == ["vtr2e-core", "cofd-core", "thousand-years-of-night", "dark-eras-companion", "dark-eras", "dark-eras-2", "secrets-of-the-covenants", "spilled-blood", "hurt-locker",
-                                                  "nmd-bloodlines-the-resurrected"])
-        // The counts with Bloodlines: The Resurrected, an unofficial book, follow each "+"
-        #expect(catalog.disciplines.all.count == 20 + 5)
-        #expect(catalog.bloodlines.all.count == 12 + 53)
+                                                  "nmd-bloodlines-the-resurrected", "nmd-bloodlines-the-devoted"])
+        // The counts with the unofficial books follow each "+": Bloodlines: The Resurrected, then Bloodlines: The Devoted
+        #expect(catalog.disciplines.all.count == 20 + 5 + 7)
+        #expect(catalog.bloodlines.all.count == 12 + 53 + 64)
         // 85 from Vampire: The Requiem, 72 from Chronicles of Darkness that Requiem doesn't reprint,
         // 60 from Secrets of the Covenants, 19 from A Thousand Years of Night, 2 from Dark Eras, 7 from Dark Eras 2,
         // 5 from Spilled Blood and 139 from Hurt Locker
-        #expect(catalog.merits.all.count == 389 + 25)
+        #expect(catalog.merits.all.count == 389 + 25 + 66)
         #expect(catalog.banes.all.count == 14)
-        #expect(catalog.clans.all.count == 15)
+        #expect(catalog.clans.all.count == 15 + 0 + 9)
         #expect(catalog.covenants.all.count == 16 + 1)
-        #expect(catalog.rituals.all.count == 85 + 63)
-        #expect(catalog.devotions.all.count == 59 + 28)
-        #expect(catalog.mysteries.all.count == 6 + 1)
-        #expect(catalog.scales.all.count == 20 + 5)
+        #expect(catalog.rituals.all.count == 85 + 63 + 9)
+        #expect(catalog.devotions.all.count == 59 + 28 + 73)
+        #expect(catalog.mysteries.all.count == 6 + 1 + 4)
+        #expect(catalog.scales.all.count == 20 + 5 + 8)
         #expect(catalog.elderBanes.all.count == 5)
     }
 
@@ -578,7 +578,9 @@ struct CatalogTests {
     @Test func unofficialBooksLoadLastAndStayOutOfPickersUntilAsked() throws {
         let book = try #require(catalog.books.last)
         #expect(book.id == resurrected && !book.official && book.name == "Bloodlines: The Resurrected")
-        #expect(catalog.books.dropLast().allSatisfy { $0.official })
+        // After every official book, in the order of their file names
+        #expect(catalog.books.suffix(2).map(\.id) == [devoted, resurrected])
+        #expect(catalog.books.dropLast(2).allSatisfy { $0.official })
         #expect(catalog.books.hasUnofficial)
 
         let groups = [CatalogPickerGroup("", catalog.bloodlines.all)]
@@ -766,5 +768,119 @@ struct CatalogTests {
 
         #expect(catalog.covenants.entry("harbingers")?.source.page == 70)
         #expect(catalog.tilts.entry("poor-light")?.kind == .environmental)
+    }
+
+    // MARK: - Bloodlines: The Devoted
+
+    private let devoted = "nmd-bloodlines-the-devoted"
+
+    @Test func theDevotedsBloodlinesAndClansResolve() throws {
+        let bloodlines = catalog.bloodlines.all.filter { $0.source.book == devoted }
+        // 30 written up in full, the Dunia as a Gangrel line, 26 in brief, and the Betrayed's 7 Specters
+        #expect(bloodlines.count == 30 + 1 + 26 + 7)
+        // 9 of the 30 and 2 of the 26 are in Bloodlines: The Resurrected too, where the others are written up
+        let versions = bloodlines.filter { $0.id.hasSuffix("-bloodlines-the-devoted") }
+        #expect(versions.count == 9 + 2)
+        #expect(versions.allSatisfy { $0.countsAs.flatMap { catalog.bloodlines.entry($0) }?.source.book == resurrected })
+        for bloodline in bloodlines {
+            #expect(bloodline.disciplines.allSatisfy { catalog.disciplines.entry($0) != nil }, "\(bloodline.name)")
+            #expect(bloodline.parentClans.allSatisfy { catalog.clans.entry($0) != nil }, "\(bloodline.name)")
+            #expect(bloodline.countsAs.map { catalog.bloodlines.entry($0) != nil } ?? true, "\(bloodline.name)")
+            // Four Disciplines, unless the bloodline keeps some of its clan's
+            #expect(bloodline.disciplines.count == 4 || bloodline.clanDisciplinesExcept != nil, "\(bloodline.name)")
+        }
+        let baddacelli = try #require(catalog.bloodlines.entry("baddacelli-bloodlines-the-devoted"))
+        #expect(baddacelli.name == "Baddacelli" && baddacelli.countsAs == "baddacelli")
+        #expect(baddacelli.bane.name == "The Chiropteran Curse" && baddacelli.favoredAttributes == [.composure, .stamina])
+        #expect(baddacelli.source.citation() == "Bloodlines: The Devoted, p. 11")
+
+        // Its versions of three clans, and the six houses of the Betrayed
+        let clans = catalog.clans.all.filter { $0.source.book == devoted }
+        #expect(clans.count == 3 + 6 && clans.allSatisfy { $0.disciplines.count == 3 })
+        #expect(clans.allSatisfy { clan in clan.disciplines.allSatisfy { catalog.disciplines.entry($0) != nil } })
+        // A typed "Dukhan" is still Dark Eras 2's, and the Qareen take either
+        #expect(catalog.clans.entry(named: "Dukhan")?.id == "dukhan")
+        #expect(catalog.clans.entry("dukhan-bloodlines-the-devoted")?.name == "Dukhan")
+        let qareen = try #require(catalog.bloodlines.entry("qareen"))
+        #expect(qareen.accepts(clan: "dukhan") && qareen.accepts(clan: "dukhan-bloodlines-the-devoted") && !qareen.accepts(clan: "mekhet"))
+    }
+
+    @Test func aFullWriteUpAndAShortOneShareTheBloodlinesOwnThings() throws {
+        // The Resurrected gives the Baddacelli a one-line gift; The Devoted gives them a Discipline of five powers
+        let mimetismo = try #require(catalog.disciplines.entry("mimetismo"))
+        #expect(mimetismo.kind == .powers && mimetismo.powers.map(\.dots.lowerBound) == [1, 2, 3, 4, 5])
+        let character = Character()
+        character.clanSource = .catalog("nosferatu")
+        #expect(character.reasonCantLearn(mimetismo) == "Only the Baddacelli bloodline can learn Mimetismo")
+        for baddacelli in ["baddacelli", "baddacelli-bloodlines-the-devoted"] {
+            character.bloodlineSource = .catalog(baddacelli)
+            #expect(character.reasonCantLearn(mimetismo) == nil, "\(baddacelli)")
+        }
+        #expect(character.inClanDisciplines == ["mimetismo", "nightmare", "obfuscate", "vigor"])
+        character.bloodlineSource = .catalog("baddacelli")
+        #expect(character.inClanDisciplines == ["auspex", "nightmare", "obfuscate", "vigor"])
+        // A Devotion and a Merit of theirs
+        let radioQuiet = try #require(catalog.devotions.entry("radio-quiet"))
+        #expect(radioQuiet.experienceCost == 1)
+        #expect(character.prerequisiteChecks(for: radioQuiet).first { $0.description.hasPrefix("Bloodline") }?.isMet == true)
+        // Listed with whose curse it is until Android stops linking typed names to unofficial entries: a custom
+        // Condition called "Cursed" is in the shared fixtures, and iOS already leaves it alone
+        #expect(catalog.conditions.entry("cursed")?.name == "Cursed (Sunnikuse)")
+        #expect(catalog.conditions.entry(named: "Cursed") == nil)
+        // Constance is open to anyone
+        let constance = try #require(catalog.disciplines.entry("constance"))
+        #expect(constance.kind == .scaling && constance.bloodline == nil && character.reasonCantLearn(constance) == nil)
+    }
+
+    @Test func bloodlinesOfAnyClanKeepWhatTheBookSaysOfTheirClans() throws {
+        let character = Character()
+        func inClan(_ bloodline: CatalogEntryID, _ clan: CatalogEntryID) -> Set<CatalogEntryID> {
+            character.clanSource = .catalog(clan)
+            character.bloodlineSource = .catalog(bloodline)
+            return character.inClanDisciplines
+        }
+        // The Mortifiers of the Flesh add Scourge to their clan's three
+        #expect(inClan("mortifiers-of-the-flesh", "daeva") == ["scourge", "celerity", "majesty", "vigor"])
+        #expect(inClan("mortifiers-of-the-flesh", "ventrue") == ["scourge", "animalism", "dominate", "resilience"])
+        // The Therion keep the Discipline only their clan has
+        #expect(inClan("therion", "daeva") == ["animalism", "obfuscate", "vigor", "majesty"])
+        #expect(inClan("therion", "akhud") == ["animalism", "obfuscate", "vigor", "praestantia"])
+        // So do the Icarians. They also keep one their clan shares, which is the player's choice and isn't counted
+        #expect(inClan("icarians", "mekhet") == ["constance", "resilience", "auspex"])
+        #expect(inClan("icarians", "gangrel") == ["constance", "resilience", "protean"])
+        // A Specter adds its Discipline to a Betrayed house's three
+        let anfisa = try #require(catalog.bloodlines.entry("specter-anfisa"))
+        #expect(anfisa.accepts(clan: "betrayed-grigorov") && !anfisa.accepts(clan: "daeva"))
+        #expect(inClan("specter-anfisa", "betrayed-grigorov") == ["majesty", "celerity", "obfuscate", "protean"])
+        #expect(anfisa.gift?.name == "Anfisa's Boon" && anfisa.bane.name == "Blood of the Unwilling")
+    }
+
+    @Test func theVigilantAndTheAgonAreOneCoilUnderTwoNames() throws {
+        let vigilant = try #require(catalog.mysteries.entry("mystery-of-the-vigilant"))
+        let agon = try #require(catalog.mysteries.entry("agon"))
+        #expect(vigilant.bloodline == "libitinarius" && agon.bloodline == "agonistes")
+        #expect(agon.tiers.map(\.name) == vigilant.tiers.map(\.name) && agon.tiers.map(\.dots) == [1, 2, 3, 4, 5])
+        // The appendix's three Scales are Trials too; Cor Occultum is the Libitinarii's alone
+        #expect(catalog.scales.all.filter { $0.mystery == "agon" }.map(\.name).sorted() == ["Exegesis", "Exsuscito", "Reminiscor"])
+        #expect(catalog.scales.all.filter { $0.mystery == "mystery-of-the-vigilant" }.count == 3 + 1)
+
+        // Either write-up of the Agonistes learns the Agon outside the Ordo Dracul
+        for agonistes in ["agonistes", "agonistes-bloodlines-the-devoted"] {
+            let character = Character()
+            character.clanSource = .catalog("mekhet")
+            #expect(!character.showsCoils)
+            character.bloodlineSource = .catalog(agonistes)
+            #expect(character.showsCoils, "\(agonistes)")
+            character.chooseMystery(.catalog("agon"))
+            let coil = try #require(character.coils.first)
+            coil.rating = 2
+            #expect(character.isMysteryCoil(coil) && character.warning(for: coil) == nil, "\(agonistes)")
+            character.bloodlineSource = .catalog("libitinarius")
+            #expect(character.warning(for: coil) == "Only the Agonistes bloodline can learn this")
+        }
+        // The Sotoha's Kamen is theirs in the same way
+        #expect(catalog.mysteries.entry("kamen")?.bloodline == "sotoha")
+        #expect(catalog.scales.entry("tatemae")?.mystery == "kamen")
+        #expect(catalog.mysteries.entry("mystery-of-the-diviner")?.bloodline == nil)
     }
 }

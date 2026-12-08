@@ -120,6 +120,7 @@
 		BCA1AE2030A433D0001317CA /* spilled-blood.json in Resources */ = {isa = PBXBuildFile; fileRef = BCA1AE1F30A433D0001317CA /* spilled-blood.json */; };
 		BCA1AE2230A5F00000720F0C /* hurt-locker.json in Resources */ = {isa = PBXBuildFile; fileRef = BCA1AE2130A5F00000720F0C /* hurt-locker.json */; };
 		BCA1AE2330A5F00000720F0C /* hurt-locker.json in Resources */ = {isa = PBXBuildFile; fileRef = BCA1AE2130A5F00000720F0C /* hurt-locker.json */; };
+		BCA1AE2730A6100000720F0C /* unofficial-nmd-bloodlines-the-devoted.json in Resources */ = {isa = PBXBuildFile; fileRef = BCA1AE2630A6100000720F0C /* unofficial-nmd-bloodlines-the-devoted.json */; };
 		BCA1AE2530A6100000720F0C /* unofficial-nmd-bloodlines-the-resurrected.json in Resources */ = {isa = PBXBuildFile; fileRef = BCA1AE2430A6100000720F0C /* unofficial-nmd-bloodlines-the-resurrected.json */; };
 		BCAD98F730A6722B007FDB6D /* TraitLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCAD98F630A6722B007FDB6D /* TraitLog.swift */; };
 		BCAD98F930A672AC007FDB6D /* CatalogCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCAD98F830A672AC007FDB6D /* CatalogCore.swift */; };
@@ -329,6 +330,7 @@
 		BCA1AE1D30A41B00001317CA /* dark-eras-2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "dark-eras-2.json"; sourceTree = "<group>"; };
 		BCA1AE1F30A433D0001317CA /* spilled-blood.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "spilled-blood.json"; sourceTree = "<group>"; };
 		BCA1AE2130A5F00000720F0C /* hurt-locker.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "hurt-locker.json"; sourceTree = "<group>"; };
+		BCA1AE2630A6100000720F0C /* unofficial-nmd-bloodlines-the-devoted.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "unofficial-nmd-bloodlines-the-devoted.json"; sourceTree = "<group>"; };
 		BCA1AE2430A6100000720F0C /* unofficial-nmd-bloodlines-the-resurrected.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "unofficial-nmd-bloodlines-the-resurrected.json"; sourceTree = "<group>"; };
 		BCAD98F630A6722B007FDB6D /* TraitLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TraitLog.swift; sourceTree = "<group>"; };
 		BCAD98F830A672AC007FDB6D /* CatalogCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogCore.swift; sourceTree = "<group>"; };
@@ -486,6 +488,7 @@
 				BCA1AE1D30A41B00001317CA /* dark-eras-2.json */,
 				BCA1AE1F30A433D0001317CA /* spilled-blood.json */,
 				BCA1AE2130A5F00000720F0C /* hurt-locker.json */,
+				BCA1AE2630A6100000720F0C /* unofficial-nmd-bloodlines-the-devoted.json */,
 				BCA1AE2430A6100000720F0C /* unofficial-nmd-bloodlines-the-resurrected.json */,
 			);
 			path = Catalogs;
@@ -886,6 +889,7 @@
 				BC2B443E309A30A500720F0C /* vtr2e-core.json in Resources */,
 				BCA1AE2030A433D0001317CA /* spilled-blood.json in Resources */,
 				BCA1AE2230A5F00000720F0C /* hurt-locker.json in Resources */,
+				BCA1AE2730A6100000720F0C /* unofficial-nmd-bloodlines-the-devoted.json in Resources */,
 				BCA1AE2530A6100000720F0C /* unofficial-nmd-bloodlines-the-resurrected.json in Resources */,
 				BC2B4494309CCD2C00720F0C /* Cinzel-Medium.ttf in Resources */,
 				BC2B4490309CC46200720F0C /* IMFellEnglish-Regular.ttf in Resources */,

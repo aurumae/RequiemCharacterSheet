@@ -417,3 +417,44 @@ How Bloodlines: The Resurrected is read, until the user rules otherwise:
   Signal in its dice pools), the Parliamentarians as a concordat (needs another book), the Rossellini ghoul family,
   and the choices the sheet can't hold: the Players' two chosen Disciplines and extra bane, and the Sangiovanni cadet
   branches' Disciplines. Those are described in the entries' text.
+
+How Bloodlines: The Devoted (Revised) is read, until the user rules otherwise (2026-12-08):
+- **A full write-up and a short one are both offered.** Nine of its thirty bloodlines have a short write-up in
+  Bloodlines: The Resurrected, and its own short Annunaku and Zelani are written up in full there. This book's entry
+  counts as the other's, so a Baddacelli of either book learns Mimetismo, which is a Discipline here and a one-line
+  gift there.
+- **"X can access the following" means only X.** Merits and Devotions under that heading need the bloodline, including
+  two whose own prerequisite line leaves it out (Because I Built It, Gifted Nightmares). The Therion's Devotions and the
+  Sotoha's Oaths are open to others, as the book says.
+- **Suikast is the Azerkatil's own Ritual Discipline**, with their six formulae. It caps Humanity as Crúac does. The
+  book's adjustments to Kimiya itself (no formula above your Humanity; Sated and Jaded) aren't entered: a second Kimiya
+  would have no formulae, since a rite belongs to one Discipline. For the same reason an Azerkatil doesn't see Dark Eras
+  2's Kimiya formulae under Suikast, though the book lets them be cast with it.
+- **Necromancy and its five sample rites are reprints** of the first book's and aren't entered again.
+- **The Mystery of the Vigilant is the Libitinarii's, and the Agon the Agonistes'.** The book prints one Coil and says
+  the Agon "works exactly the same", so the Agon is a Mystery of its own with the same five steps, and the three sample
+  Scales are entered again as its Trials. Each bloodline learns its own outside the Ordo Dracul; anyone else gets the
+  usual warning, though the book lets a Storyteller offer the Vigilant to any Dragon. Kamen is the Sotoha's Mystery
+  with Tatemae as its Scale, and the optional Coil of the Diviner is open to every Dragon.
+- **Bloodlines of any clan.** The Mortifiers of the Flesh keep their clan's three Disciplines and add Scourge. The
+  Therion and the Icarians keep the one only their clan has. The Icarians also keep one their clan shares, which the
+  player chooses: the sheet can't hold that choice and counts it as out-of-clan.
+- **A Merit that swaps an in-clan Discipline** (Vital Versatility, Snake Sister, Atavistic Throwback, Mean Girl,
+  Mecenas, Systems Analyst) says so in its text, like Cadet Branch. The sheet doesn't change what is in-clan.
+- **Its errata for three clans are clans of their own**: "Dukhan", "Pijavica" and "Bekaak", under this book. The
+  Qareen take either Dukhan.
+- **The Betrayed are six clans and seven bloodlines.** Each house is a clan, e.g. "Betrayed (House Irinov)", with the
+  clan's bane and the house's in one. Each Specter is a bloodline of those clans that adds its one Discipline, e.g.
+  "Anfisa (Betrayed Specter)". The sheet doesn't know that a Discipline outside the house costs them 5 Experiences.
+- **Options the book prints in a sidebar are entries**: the Dunia as a Gangrel bloodline, "Dunia (Gangrel)", and the
+  Society of Libitina's five initiation benefits as a Merit.
+- **The Therion's Investments are described, not listed.** They are Strix Dread Powers, which the sheet has no place
+  for.
+- **Misprints.** Refuge of Forbiddance is headed "•• or •••" and its text speaks of three and four dots: the heading is
+  followed. The Crow's Curse turns a success "to" a failure, not "or".
+- **"Cursed" is listed as "Cursed (Sunnikuse)" for now.** Android still links a typed name to an unofficial entry, and
+  would have taken over custom Conditions called "Cursed". The name can lose its bracket once Android has that rule.
+- **Left out:** the Devoted Status system, the Qareen's Dream Systems and "Sleeping with the Fishes" (rules for a
+  scene, not traits), the Nepheshim as a concordat and Geist Ceremonies as Merits (each needs another book), the one-dot
+  Merits for a Courtoisie maneuver passed over, Nereids, the Montanari ghoul family, and what the book says about
+  ritual sorcery Themes, instant casting, the Overseers and the Necropolis.
