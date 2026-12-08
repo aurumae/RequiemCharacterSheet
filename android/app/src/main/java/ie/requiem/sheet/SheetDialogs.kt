@@ -183,7 +183,7 @@ private fun CustomEntryDialog(kind: EntryKind, row: SheetEntry?, c: CharacterSav
                 Box {
                     TextButton(onClick = { choosingDiscipline = true }) { SheetText("Choose Discipline: $discipline") }
                     DropdownMenu(expanded = choosingDiscipline, onDismissRequest = { choosingDiscipline = false }) {
-                        catalog.bookSections(catalog.bookEntries(CatalogKind.disciplines).filter { it.isRitualDiscipline }, { it }).forEach { section ->
+                        catalog.bookSections(c.visibleEntries(CatalogKind.disciplines, catalog).filter { it.isRitualDiscipline }, { it }).forEach { section ->
                             section.book?.let { SheetText(it, Modifier.padding(12.dp), style = LocalSheetType.current.label) }
                             section.entries.forEach { entry ->
                                 DropdownMenuItem(text = { SheetText(entry.name) }, onClick = {

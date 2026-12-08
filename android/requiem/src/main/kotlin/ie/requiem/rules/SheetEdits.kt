@@ -19,6 +19,7 @@ sealed interface SheetEdit {
     data class Rename(val name: String) : SheetEdit
     data class Detail(val field: CharacterDetail, val text: String) : SheetEdit
     data class Identity(val field: CharacterDetail, val source: TraitSource) : SheetEdit
+    data class UnofficialContent(val enabled: Boolean) : SheetEdit
     data class XpMode(val enabled: Boolean) : SheetEdit
     data class AttributeRating(val id: String, val rating: Int) : SheetEdit
     data class SkillRating(val id: String, val rating: Int) : SheetEdit
@@ -92,6 +93,7 @@ internal fun CharacterSave.applyEdit(action: SheetEdit, catalog: Catalog, at: Do
     is SheetEdit.Identity -> if (action.source.catalog != null &&
         (action.field.catalogKind?.let { catalog.entry(it, action.source) } == null)) this
         else editIdentity(action.field, action.source, catalog)
+    is SheetEdit.UnofficialContent -> copy(showsUnofficialContent = action.enabled)
     is SheetEdit.XpMode -> copy(xpMode = action.enabled)
     is SheetEdit.StaminaRating -> applyEdit(SheetEdit.AttributeRating("stamina", action.rating), catalog)
     is SheetEdit.Stamina -> applyEdit(SheetEdit.AttributeRating("stamina", stamina + action.delta), catalog)

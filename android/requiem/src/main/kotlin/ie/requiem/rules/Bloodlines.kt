@@ -22,7 +22,7 @@ data class IdentityOption(val entry: BookEntry, val group: String, val details: 
 fun CharacterSave.identityOptions(field: CharacterDetail, catalog: Catalog, query: String = ""): List<IdentityOption> {
     val kind = field.catalogKind ?: return emptyList()
     val clanEntry = catalog.entry(CatalogKind.clans, clan)
-    val entries = catalog.bookEntries(kind)
+    val entries = visibleEntries(kind, catalog)
     val hasOwnGroup = kind == CatalogKind.bloodlines && clanEntry != null && entries.any {
         val parents = it.raw.strings("parentClans")
         parents.isEmpty() || clanEntry.id in parents

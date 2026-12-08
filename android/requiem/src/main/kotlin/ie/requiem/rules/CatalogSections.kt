@@ -1,7 +1,7 @@
 package ie.requiem.rules
 
 fun <T> Catalog.bookSections(rows: List<T>, entry: (T) -> BookEntry, group: (T) -> String = { "" }): List<CatalogSection<T>> =
-    ie.chronicles.core.bookSections(books, rows, { entry(it).bookId }, group)
+    ie.chronicles.core.bookSections(bookMetadata.mapValues { (_, book) -> book.name + if (book.official) "" else " (Unofficial)" }, rows, { entry(it).bookId }, group)
 
 fun CharacterSave.catalogSections(kind: EntryKind, catalog: Catalog, query: String = "", choosingMystery: Boolean = false): List<CatalogSection<CatalogOption>> {
     val rows = catalogOptions(kind, catalog, query, choosingMystery)

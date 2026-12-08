@@ -59,14 +59,14 @@ private val meritOrder = listOf("vampire", "covenant", "mental", "physical", "so
 fun CharacterSave.catalogOptions(kind: EntryKind, catalog: Catalog, query: String = "", choosingMystery: Boolean = false): List<CatalogOption> {
     val owned = entryRows(kind, catalog).mapNotNull { it.source.catalog }.toSet()
     val ownDisciplines = inClanDisciplines(catalog)
-    val ritualOrder = (ritualDisciplines(catalog).map { it.id } + catalog.bookEntries(CatalogKind.disciplines).filter { it.isRitualDiscipline }.map { it.id }).distinct()
-    val mysteries = catalog.bookEntries(CatalogKind.mysteries).sortedBy { it.id != mystery.catalog }.map { it.id }
+    val ritualOrder = (ritualDisciplines(catalog).map { it.id } + visibleEntries(CatalogKind.disciplines, catalog).filter { it.isRitualDiscipline }.map { it.id }).distinct()
+    val mysteries = visibleEntries(CatalogKind.mysteries, catalog).sortedBy { it.id != mystery.catalog }.map { it.id }
     val search = CatalogSearch(query)
-    val entries = catalog.bookEntries(kind.catalogKind).filter { entry ->
+    val entries = visibleEntries(kind.catalogKind, catalog).filter { entry ->
         (!choosingMystery || !entry.coilOnly) && (search.isEmpty ||
             search.matches("${entry.name} ${entry.summary} ${entry.coilName} ${entry.bookName} ${entry.citation}"))
     }
-    val hasLearnableDevotions = kind == EntryKind.Devotion && catalog.bookEntries(CatalogKind.devotions)
+    val hasLearnableDevotions = kind == EntryKind.Devotion && visibleEntries(CatalogKind.devotions, catalog)
         .any { prerequisites(it, catalog).none { check -> check.met == false } }
     fun rank(e: BookEntry): Int = when (kind) {
         EntryKind.Discipline -> if (e.id in ownDisciplines) 0 else 1

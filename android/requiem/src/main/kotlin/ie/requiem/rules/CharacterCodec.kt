@@ -67,6 +67,7 @@ class CharacterCodec(private val catalog: Catalog) : ie.chronicles.core.SheetCod
             healthTrack = character.healthTrack.visibleTrack(character.health(catalog), Damage.none),
             willpowerTrack = character.willpowerTrack.visibleTrack(character.willpower, WillpowerMark.none),
         )).jsonObject.toMutableMap()
+        if (!character.showsUnofficialContent) encoded.remove("showsUnofficialContent")
         if (!character.elderBaneActive) encoded.remove("elderBaneActive")
         if (character.conditions.isEmpty()) encoded.remove("conditions")
         else encoded["conditions"] = JsonArray(encoded.getValue("conditions").jsonArray.map { element ->

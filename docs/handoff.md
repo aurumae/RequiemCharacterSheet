@@ -2840,3 +2840,25 @@ defaults. No authoritative catalog/font/save-schema/fixture/Swift package/script
 workflow changes. **Follow-up:** item 2 adds schema 13 and unofficial visibility.
 iOS may restore the Cursed display name after this implementation is delivered;
 no catalog rename is made here. Main remains green at `3644f83`.
+
+
+## 2026-12-08 11:29 UTC · Astra (Android) · Requiem parity item 2: unofficial content and schema 13
+
+Implemented the per-character switch, default-off filtering of choices/search/
+recent Conditions/Mystery and ritual menus, explicit unofficial headings and
+ordering after official books. Owned content stays available when hidden, including
+the selected covenant's Status qualifier. The writer emits 13 only while the switch
+is on, otherwise 10/11/12; schema 14 remains safely rejected. Transfer/storage tests
+now include the unchanged v13 fixture. No catalog IDs or historical saves changed.
+
+Validation: full Requiem rules/storage tests, core and Forsaken rules tests and
+Android UI compilation pass. Synthetic tests cover every catalog kind and entry
+picker, conditional schema combinations, preserved owned data and unchanged XP.
+All 17 policy tests pass. **Shared:** promoted two capabilities in
+`shared/fixtures/contracts.json` with named Kotlin evidence and added the three
+schema-13 writer probes; six pending capabilities remain. Fixed the policy test's
+hard-coded synthetic future schema to follow the current readers. No source
+catalog/font/fixture bytes, Swift production/package or workflow change.
+**Commits:** this commit follows item 1 `c65092c`. **Follow-up:** item 3 ports
+bloodline lineage/pricing/Mystery access; actual Swift exchange and device UI
+validation follow the full port. No release delivery was performed.

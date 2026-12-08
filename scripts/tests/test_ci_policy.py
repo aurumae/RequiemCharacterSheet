@@ -84,13 +84,14 @@ class ContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "pending capabilities"): policy.select(self.m, True)
 
     def test_ios_first_schema_is_selected_locally_and_refused_by_older_android(self):
-        cap = "save.example-13"
+        schema = max(p["readSchema"] for p in self.m["platforms"].values()) + 1
+        cap = f"save.example-{schema}"
         self.m["capabilities"][cap] = {"tests": {}}
-        self.m["platforms"]["ios"]["readSchema"] = 13
+        self.m["platforms"]["ios"]["readSchema"] = schema
         self.m["platforms"]["ios"]["capabilities"].append(cap)
         self.m["platforms"]["android"]["pending"][cap] = {"owner": "Android", "handoff": "docs/handoff.md"}
-        path = "characters/v13-example.json"
-        self.m["scenarios"][path] = {"schema": 13, "requires": [cap], "roles": ["current", "transfer"]}
+        path = f"characters/v{schema}-example.json"
+        self.m["scenarios"][path] = {"schema": schema, "requires": [cap], "roles": ["current", "transfer"]}
         plan = policy.select(self.m)
         self.assertNotIn(path, plan["scenarios"])
         self.assertIn(path, plan["reject"]["android"])
@@ -98,7 +99,7 @@ class ContractTests(unittest.TestCase):
         self.assertTrue(policy.supported(self.m["scenarios"][path], self.m["platforms"]["ios"]))
         with self.assertRaises(ValueError): policy.select(self.m, True)
         # Once Android has ported everything iOS has, this one and whatever main still carries
-        self.m["platforms"]["android"]["readSchema"] = 13
+        self.m["platforms"]["android"]["readSchema"] = schema
         self.m["platforms"]["android"]["capabilities"] = list(self.m["platforms"]["ios"]["capabilities"])
         self.m["platforms"]["android"]["pending"].clear()
         self.assertIn(path, policy.select(self.m, True)["scenarios"])

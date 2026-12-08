@@ -18,11 +18,11 @@ class Catalog(files: Map<String, String>) {
 
     init {
         val rows = CatalogKind.entries.associateWith { mutableListOf<JsonObject>() }
-        val order = compareBy<String> { it != "vtr2e-core.json" }.thenBy { it }
-        for ((_, contents) in files.toSortedMap(order)) {
-            val file = Json.parseToJsonElement(contents).jsonObject
-            if (file["format"]?.jsonPrimitive?.content != "requiem-catalog" ||
-                file.getValue("version").jsonPrimitive.int > 1) continue
+        val parsed = files.mapValues { Json.parseToJsonElement(it.value).jsonObject }
+            .filterValues { it["format"]?.jsonPrimitive?.content == "requiem-catalog" && it.getValue("version").jsonPrimitive.int <= 1 }
+        val order = compareBy<Map.Entry<String, JsonObject>> { it.value.obj("book")?.get("official") == JsonPrimitive(false) }
+            .thenBy { it.key != "vtr2e-core.json" }.thenBy { it.key }
+        for ((_, file) in parsed.entries.sortedWith(order)) {
             val book = CatalogBook.read(file.getValue("book").jsonObject)
             loadedBooks.putIfAbsent(book.id, book)
             for (kind in CatalogKind.entries) {
@@ -37,6 +37,8 @@ class Catalog(files: Map<String, String>) {
             { it.getValue("id").jsonPrimitive.content }, { it.getValue("name").jsonPrimitive.content },
             { loadedBooks[it.obj("source")?.str("book")]?.official != false }) }
     }
+
+    val hasUnofficialContent: Boolean get() = bookMetadata.values.any { !it.official }
 
     fun entries(kind: CatalogKind): Map<String, JsonObject> = indexes.getValue(kind).byId
 
@@ -53,3 +55,7 @@ class Catalog(files: Map<String, String>) {
         fun bundled(): Catalog = Catalog(resource("index.txt").lines().filter { it.isNotEmpty() }.associateWith(::resource))
     }
 }
+
+/** Filtering belongs to choices, never to lookup of an already-owned entry. */
+fun CharacterSave.visibleEntries(kind: CatalogKind, catalog: Catalog): List<BookEntry> =
+    catalog.bookEntries(kind).filter { showsUnofficialContent || catalog.bookMetadata[it.bookId]?.official != false }

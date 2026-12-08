@@ -46,7 +46,7 @@ internal fun SheetEditor(c: CharacterSave, catalog: Catalog, busy: Boolean, edit
             if (part == SheetSection.Skills) repeat(TraitCategory.entries.size) { add(part) }
             else {
                 add(part)
-                if (part == SheetSection.Character) repeat(CharacterDetail.entries.size) { add(part) }
+                if (part == SheetSection.Character) repeat(CharacterDetail.entries.size + if (catalog.hasUnofficialContent) 1 else 0) { add(part) }
             }
         }
     }
@@ -102,6 +102,7 @@ internal fun SheetEditor(c: CharacterSave, catalog: Catalog, busy: Boolean, edit
                 if (field == CharacterDetail.entries.last()) Spacer(Modifier.height(12.dp))
             }
         }
+        if (catalog.hasUnofficialContent) item("unofficial-content") { UnofficialContentRow(c, editable, edit) }
         item("attributes") {
             SectionBand("ATTRIBUTES")
             TraitCategory.entries.forEach { category ->
@@ -217,4 +218,20 @@ private fun ExperienceSection(c: CharacterSave, editable: Boolean, edit: (SheetE
             }
         }
 
+}
+
+@Composable
+private fun UnofficialContentRow(c: CharacterSave, editable: Boolean, edit: (SheetEdit) -> Unit) {
+    Row(Modifier.fillMaxWidth().background(Color.White)
+        .toggleable(c.showsUnofficialContent, enabled = editable, role = Role.Switch,
+            onValueChange = { edit(SheetEdit.UnofficialContent(it)) }).padding(8.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            SheetText("Unofficial Content", style = LocalSheetType.current.label)
+            SheetText("Fan-made and third-party books, e.g. from the Storytellers Vault.",
+                style = MaterialTheme.typography.bodySmall, color = SheetColors.muted)
+        }
+        Switch(checked = c.showsUnofficialContent, onCheckedChange = null, enabled = editable)
+    }
+    Spacer(Modifier.height(12.dp))
 }
