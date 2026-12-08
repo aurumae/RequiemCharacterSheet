@@ -14,6 +14,7 @@ import java.time.format.DateTimeFormatter
     val c=character.state; val catalog=actions.catalog
     val dismiss={navigate(null)}
     when(parts[0]) {
+        "creation" -> CreationDialogs(parts,rules,actions,navigate)
         "browse" -> CatalogBrowser(catalog,c.showsUnofficialContent,{navigate("details|$it")},dismiss)
         "details" -> catalog.resolve(type)?.let { CatalogDetails(it,catalog,rules,dismiss) }
         "condition" -> c.conditions.firstOrNull { it.id.toString()==type }?.let { PlayConditionCard(it,rules,actions,navigate) }
@@ -57,7 +58,7 @@ import java.time.format.DateTimeFormatter
         "specialty" -> {
             val index=key.toInt(); val previous=c.skills.firstOrNull { it.skill==type }?.specialties?.getOrNull(index).orEmpty()
             DraftDialog("${traitTitle(type)} Specialty",listOf(DraftField(if(index<0) "Specialty" else "Specialty (clear to remove)",previous)),dismiss,
-                valid={index>=0 || it[0].isNotBlank()}) { input ->
+                valid={index>=0 || (it[0].isNotBlank() && (c.creation==null || rules.creationReport.specialties.remaining>0))}) { input ->
                 actions.specialty(type,index,previous,input[0])
             }
         }

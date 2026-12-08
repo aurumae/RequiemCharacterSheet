@@ -45,12 +45,19 @@ class PlayTransferTest {
         assertTrue(temporary.root.listFiles()!!.none { it.name.endsWith(".tmp") })
     }
 
-    @Test fun creationIsReadOnlyEvenAtTheWriterBoundary() {
+    @Test fun creationResumesWithoutMovingGrantsUntilAnExplicitEdit() {
         val repository=store(); val opened=repository.importCharacter(repository.prepareImport(fixture("creation")))
-        val illegal=ForsakenCodec().character(opened.saved.state.copy(name="Changed"))
-        assertThrows(IllegalStateException::class.java) { repository.persist(opened,illegal) }
-        assertThrows(IllegalStateException::class.java) { ForsakenEdits().change(opened.saved) { it.copy(tribe=TraitSource(custom="")) } }
+        val edits=ForsakenEdits()
         assertArrayEquals(fixture("creation"),repository.export(opened.saved.id).bytes)
+        assertSame(opened,repository.persist(opened,opened.saved))
+        val named=repository.persist(opened,edits.change(opened.saved) { it.copy(name="Resumed") })
+        assertEquals(opened.saved.state.creation,named.saved.state.creation)
+        val moved=repository.persist(named,edits.freeSkill(named.saved,"brawl"))
+        val restarted=store().open(moved.saved.id)
+        assertEquals("brawl",restarted.saved.state.creation?.freeSkill)
+        assertEquals(listOf(Renown.purity),restarted.saved.state.creation?.grantedRenown)
+        assertEquals(opened.saved.state.skillRating("survival")-1,restarted.saved.state.skillRating("survival"))
+        assertTrue(restarted.saved.state.changeLog.takeLast(2).all { it.duringCreation==true && it.experiences==0 })
     }
 
     @Test fun submittedFilesOpenRestartAndExportByteForByte() {
@@ -140,7 +147,7 @@ class PlayTransferTest {
         assertEquals(1, repository.library().size)
     }
 
-    @Test fun staleReplacementFailsAndOnlyBlankCreationIsAllowed() {
+    @Test fun staleReplacementFailsAndBothCreationModesPersist() {
         val repository = store()
         val opened = repository.importCharacter(repository.prepareImport(fixture()))
         val pending = repository.prepareImport(changed(fixture()) { put("name", JsonPrimitive("Replace")) })
@@ -151,7 +158,8 @@ class PlayTransferTest {
         val blank = repository.create()
         assertEquals("", blank.saved.name)
         assertNull(blank.saved.state.creation)
-        assertThrows(IllegalStateException::class.java) { repository.create(true) }
-        assertEquals(2, repository.library().size)
+        val guided = repository.create(true)
+        assertNotNull(store().open(guided.saved.id).saved.state.creation)
+        assertEquals(3, repository.library().size)
     }
 }

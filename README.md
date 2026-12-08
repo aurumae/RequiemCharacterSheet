@@ -17,7 +17,7 @@ As recorded in this repository on 8 December 2026. Store review and device testi
 | | iOS 26 and later, iPhone | Android 16 and later |
 | --- | --- | --- |
 | **Requiem** | 1.4 is on the App Store, and 1.5 was submitted for review on 8 December 2026. The source is 1.6. | `1.0.0-parity.1` (code 12), a local parity candidate. Reads schemas 1–13 and implements all eight previously pending contract capabilities, plus exact catalog selections. See [the parity work and validation](docs/android-requiem-parity-plan.md). Official Play releases are deferred. |
-| **Forsaken** | 1.0 is on the App Store. The source is 1.1. | Forsaken Preview `0.2.0-preview.3` (code 4), with corrected Wolf Facet pricing, Totem Merit benefits and ordinary-play layouts. Blank sheets and ordinary play can be edited; guided creation is read-only until phase 4 of [the port plan](docs/android-forsaken-plan.md). |
+| **Forsaken** | 1.0 is on the App Store. The source is 1.1. | `1.0.0-parity.1` (code 5), a local parity candidate with shared catalogs, ordinary play and guided creation for Forsaken, Ghost Wolves and Pure. See [the phone test checklist](docs/android-forsaken-parity.md). Official Play releases are deferred. |
 
 ## What the apps do
 
@@ -113,8 +113,8 @@ fields and rule values. See [Maintaining iOS-first compatibility](docs/ci-contra
 **Forsaken** files are `.wtfcharacter`, at schema 1, described in [its save format](docs/forsaken-save-format.md).
 The original saved characters now live unchanged in `shared/fixtures/forsaken/characters/`.
 `shared/save-contracts.json` registers both games; Forsaken has its own manifest, catalog contract and
-production-store exchange. Guided creation remains a declared pending Android port; supported-mode success
-does not claim full parity or device acceptance.
+production-store exchange, including creation for all three factions and resumed legacy saves.
+No declared capability remains pending; device acceptance is recorded separately from automated evidence.
 
 ## Continuous integration
 

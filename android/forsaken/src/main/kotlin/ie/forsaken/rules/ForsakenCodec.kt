@@ -58,7 +58,6 @@ class ForsakenCodec(private val catalog: ForsakenCatalog = ForsakenCatalog.bundl
     override fun encodeEdit(original: ForsakenCharacter, edited: ForsakenCharacter, at: Double): String? {
         require(original.id == edited.id)
         if (original.state == edited.state.copy(modifiedAt = original.modifiedAt)) return null
-        check(original.state.creation == null && edited.state.creation == null) { "Guided creation saves remain read-only until phase 4." }
         return encodeState(edited.state.copy(modifiedAt = at))
     }
 }

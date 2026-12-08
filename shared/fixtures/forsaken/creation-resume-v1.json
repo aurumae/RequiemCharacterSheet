@@ -1,0 +1,39 @@
+{
+  "game": "forsaken",
+  "start": "characters/forsaken-v1-creation.json",
+  "swiftSteps": 1,
+  "steps": [
+    {
+      "action": "name",
+      "text": "Resumed creation"
+    },
+    {
+      "action": "freeSkill",
+      "id": "brawl"
+    },
+    {
+      "action": "identity",
+      "id": "tribe",
+      "text": "ivory-claws"
+    },
+    {
+      "action": "identity",
+      "id": "tribe",
+      "text": "predator-kings"
+    },
+    {
+      "action": "priority",
+      "id": "mental",
+      "rating": 0
+    },
+    {
+      "action": "leave"
+    }
+  ],
+  "expected": {
+    "creation": false,
+    "xpMode": false,
+    "freeSkill": "",
+    "grants": []
+  }
+}

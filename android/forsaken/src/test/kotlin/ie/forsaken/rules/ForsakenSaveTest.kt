@@ -31,8 +31,8 @@ class ForsakenSaveTest {
         assertTrue(rules.isPure); assertEquals("Primal", rules.huntersAspect?.text("name"))
         assertEquals("survival", c.state.creation?.freeSkill)
         assertEquals(listOf(Renown.purity), c.state.creation?.grantedRenown)
-        assertThrows(IllegalStateException::class.java) { ForsakenEdits().change(c) { it.copy(name = "Changed") } }
-        assertThrows(IllegalStateException::class.java) { codec.encodeEdit(c, codec.character(c.state.copy(name = "Changed")), 12.0) }
+        assertTrue(rules.creationReport.isWithinLimits)
+        assertEquals(c.state.creation, ForsakenEdits().change(c) { it.copy(name = "Changed") }.state.creation)
         assertNull(codec.encodeEdit(c, c, 12.0))
     }
     @Test fun canonicalOmissionsAndCustomRowsMatchSchemaOne() {

@@ -1,0 +1,65 @@
+{
+  "game": "forsaken",
+  "start": "guided",
+  "swiftSteps": 7,
+  "steps": [
+    {
+      "action": "identity",
+      "id": "auspice",
+      "text": "rahu"
+    },
+    {
+      "action": "identity",
+      "id": "tribe",
+      "text": "ghost-wolves"
+    },
+    {
+      "action": "freeSkill",
+      "id": "brawl"
+    },
+    {
+      "action": "identity",
+      "id": "auspice",
+      "text": "cahalith"
+    },
+    {
+      "action": "freeSkill",
+      "id": "expression"
+    },
+    {
+      "action": "priority",
+      "id": "social",
+      "rating": 0,
+      "skills": true
+    },
+    {
+      "action": "skill",
+      "id": "expression",
+      "rating": 3
+    },
+    {
+      "action": "renown",
+      "id": "wisdom",
+      "rating": 1
+    },
+    {
+      "action": "merit",
+      "text": "Wandering contacts",
+      "rating": 3
+    },
+    {
+      "action": "leave"
+    },
+    {
+      "action": "attribute",
+      "id": "strength",
+      "rating": 3
+    }
+  ],
+  "expected": {
+    "creation": false,
+    "xpMode": false,
+    "available": 0,
+    "strength": 3
+  }
+}

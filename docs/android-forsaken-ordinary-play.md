@@ -1,5 +1,8 @@
 # Android Forsaken ordinary-play candidate
 
+Historical preview-3 notes. The current build is [Forsaken parity 1](android-forsaken-parity.md),
+which adds guided creation, catalog parity and multi-game save exchange.
+
 Version `0.2.0-preview.3` (code 4) is the Android part of phase 3. It installs over
 the phase 2 preview as `com.omccolgan.ForsakenCharacterSheet`, beside Requiem.
 It enables blank sheets and ordinary-play edits. Guided creation is still read-only;

@@ -11,4 +11,8 @@ internal class ForsakenActions(val catalog: ForsakenCatalog, private val apply: 
     fun forget(id: SaveId) = apply { edits.forget(it, id) }
     fun specialty(skill: String, index: Int, previous: String, text: String) = apply { edits.specialty(it, skill, index, previous, text) }
     fun condition(row: CharacterCondition, event: ConditionEvent) = apply { edits.condition(it, row, event) }
+    fun priority(priority: Int, category: TraitCategory, skills: Boolean) = apply { edits.priority(it, priority, category, skills) }
+    fun freeSkill(skill: String) = apply { edits.freeSkill(it, skill) }
+    fun finishCreation(bonus: Int) = apply { edits.finishCreation(it, bonus) }
+    fun leaveCreation() = apply { edits.leaveCreation(it) }
 }

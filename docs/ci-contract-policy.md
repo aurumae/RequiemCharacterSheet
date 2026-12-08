@@ -32,9 +32,11 @@ Android hasn't caught up.
 - A test named in the manifest can be renamed on iOS, with the manifest updated in the same commit. The PR-base
   comparison rejects a renamed capability test, so do it in a push to `main`.
 - Forsaken's schema-1 reader/writer, raw transfer, ordinary-play store edits and
-  shared catalogs are enrolled. Guided creation is explicitly pending on Android;
-  its saved state is preserved and imported creation sheets remain read-only until
-  the editing port lands. Codec preservation does not claim creation behavior.
+  shared catalogs and guided creation are enrolled. Four versioned creation sequences
+  cover Forsaken, Ghost Wolves, Pure and an existing unfinished save. Swift exports
+  each unfinished character; Kotlin resumes the actual file through its production
+  store; Swift checks the completed action trace and returned save. Codec preservation
+  and creation behavior have separate capabilities and executed evidence.
   The two original fixtures moved byte-for-byte to `shared/fixtures/forsaken/characters/`;
   the registry records their source paths and hashes. The policy only permits that
   specific adoption move, never a general rewrite bypass.

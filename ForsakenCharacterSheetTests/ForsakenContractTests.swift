@@ -32,7 +32,7 @@ enum ForsakenFixtures {
     static var exchange: URL? { ProcessInfo.processInfo.environment["FORSAKEN_EXCHANGE_DIR"].map { URL(fileURLWithPath: $0) } }
     static func selected(_ name: String) throws -> Bool {
         if let plan { #expect(plan.game == "forsaken"); return plan.scenarios.contains(name) }
-        return try #require(contract.scenarios[name]).roles.contains("transfer") || name == "ordinary-play-v1.json"
+        return try #require(contract.scenarios[name]).roles.contains("transfer") || name == "ordinary-play-v1.json" || name.hasPrefix("creation-")
     }
     static func object(_ data: Data) throws -> NSDictionary {
         try #require(JSONSerialization.jsonObject(with: data) as? NSDictionary)
@@ -199,6 +199,8 @@ struct ForsakenContractTests {
                 let steps = try JSONDecoder().decode([Step].self, from: ForsakenFixtures.resource(scenario))
                 #expect(c.experiencesAvailable == steps.last?.available && c.changeLog.map(\.experiences) == steps.last?.costs)
                 #expect(c.beats == 1 && c.healthBoxes.filter { $0 == .bashing }.count == 1)
+            } else if scenario.hasPrefix("creation-") {
+                try ForsakenCreationExchange.consume(scenario, actual: c, exchange: exchange)
             } else if scenario.contains("creation") { #expect(c.creation?.freeSkill == .survival && c.creation?.grantedRenown == [.purity]) }
             else { #expect(c.name == "Mara Voss · Android" && c.rating(.strength, in: .gauru) == 10) }
         }

@@ -62,6 +62,73 @@ class PreviewUiTest {
     }
     private fun state(): ForsakenState = ui.runOnIdle { ViewModelProvider(ui.activity)[PreviewModel::class.java].ui.value.character!!.state }
 
+    private fun pickIdentity(label: String, name: String) {
+        section("Character")
+        ui.onNodeWithTag("character-sheet").performScrollToNode(hasContentDescription("Choose $label"))
+        ui.onNodeWithContentDescription("Choose $label").performClick()
+        ui.onNodeWithTag("play-picker-search").performTextInput(name)
+        ui.onNode(hasText(name) and hasAnyAncestor(hasTestTag("play-picker-options"))).performClick()
+        ui.waitForIdle()
+        if(ForsakenRules(state()).needsFreeSkill) ui.onNode(hasText("Later") and hasAnyAncestor(isDialog())).assertIsDisplayed().performClick()
+    }
+
+    @Test fun guidedCreationResumesMovesGrantsAndFinishesWithBonusOnlyOnce() {
+        libraryClick("Guided character creation"); ready("character-sheet")
+        assertEquals(2,state().merits.size)
+        pickIdentity("Auspice","Rahu"); pickIdentity("Tribe","Blood Talons")
+        section("Character Creation")
+        ui.onNodeWithTag("character-sheet").performScrollToNode(hasContentDescription("Choose Rahu Skill dot"))
+        ui.onNodeWithContentDescription("Choose Rahu Skill dot").performClick()
+        ui.onNode(hasText("Brawl") and hasAnyAncestor(isDialog())).performClick()
+        assertEquals(1,state().skillRating("brawl"))
+        ui.activityRule.scenario.recreate(); ready("character-sheet")
+        assertEquals("brawl",state().creation?.freeSkill)
+        assertEquals(listOf(Renown.purity,Renown.glory),state().creation?.grantedRenown)
+        section("Attributes")
+        ui.onNodeWithTag("character-sheet").performScrollToNode(hasContentDescription("Choose Physical Attribute priority"))
+        ui.onNodeWithContentDescription("Choose Physical Attribute priority").performClick()
+        ui.onNode(hasText("Primary") and hasAnyAncestor(isDialog())).performClick()
+        ui.onNodeWithContentDescription("Strength").performSemanticsAction(SemanticsActions.SetProgress) { it(5f) }
+        ui.onNodeWithTag("character-sheet").performScrollToNode(hasContentDescription("Stamina"))
+        val range=ui.onNodeWithContentDescription("Stamina").fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.ProgressBarRangeInfo]
+        assertEquals(2f,range.range.endInclusive)
+        section("Character Creation")
+        ui.onNodeWithTag("character-sheet").performScrollToNode(hasTestTag("finish-creation"))
+        ui.onNodeWithTag("finish-creation").performClick()
+        ui.onNodeWithText("Some steps aren't done").assertExists()
+        ui.onNodeWithText("Keep Going").performClick()
+        assertNotNull(state().creation)
+        ui.onNodeWithTag("finish-creation").performClick();ui.onNodeWithText("Finish Anyway").performClick()
+        ui.onNodeWithContentDescription("Bonus Experiences: 0").performClick()
+        ui.onNodeWithTag("play-input-0").performTextReplacement("5")
+        ui.onNode(hasText("Save") and hasAnyAncestor(isDialog())).performClick()
+        ui.activityRule.scenario.recreate();ready("character-sheet")
+        ui.onNodeWithContentDescription("Bonus Experiences: 5").assertExists()
+        ui.onNode(hasText("Finish") and hasAnyAncestor(isDialog())).performClick()
+        assertNull(state().creation);assertTrue(state().xpMode);assertEquals(5,state().experiences)
+        ui.activityRule.scenario.recreate();ready("character-sheet")
+        assertEquals(5,state().experiences)
+        assertTrue(state().changeLog.all { it.duringCreation==true && it.experiences==0 })
+    }
+
+    @Test fun pureCreationRejectsMortalMeritsAndLeaveKeepsItsGrants() {
+        libraryClick("Guided character creation");ready("character-sheet")
+        pickIdentity("Tribe","Predator Kings")
+        assertEquals(2,state().merits.first { it.source.catalog=="totem" }.rating)
+        assertEquals(listOf(Renown.glory),state().creation?.grantedRenown)
+        section("Merits")
+        ui.onNodeWithTag("character-sheet").performScrollToNode(hasText("Add Merit"));ui.onNodeWithText("Add Merit").performClick()
+        ui.onNodeWithTag("play-picker-search").performTextInput("Psychokinesis")
+        ui.onNode(hasText("Psychokinesis") and hasAnyAncestor(hasTestTag("play-picker-options"))).assertIsNotEnabled()
+        ui.onNodeWithText("Cancel").performClick()
+        section("Character Creation")
+        ui.onNodeWithTag("character-sheet").performScrollToNode(hasText("Leave Guided Creation"));ui.onNodeWithText("Leave Guided Creation").performClick()
+        ui.onNode(hasText("Leave Guided Creation") and hasAnyAncestor(isDialog())).performClick()
+        assertNull(state().creation);assertFalse(state().xpMode);assertEquals(0,state().experiences)
+        assertEquals(1,state().renown["glory"])
+        assertEquals(2,state().merits.first { it.source.catalog=="totem" }.rating)
+    }
+
     @Test fun conditionCarouselEditsAndRemovalKeepThePageAndBeatHistoryValid() {
         receive(fixture()); ready("character-sheet")
         section("Conditions")
@@ -207,7 +274,7 @@ class PreviewUiTest {
     @Test fun openingOrdinaryPlayDoesNotRewriteAcrossRecreationAndCatalogSearch() {
         ui.onNodeWithTag("character-library").performScrollToNode(hasText("New blank sheet"))
         ui.onNodeWithText("New blank sheet").assertIsDisplayed()
-        ui.onNodeWithText("Guided character creation").assertDoesNotExist()
+        ui.onNodeWithText("Guided character creation").assertExists()
         val bytes = fixture()
         val c = ForsakenPreviewCodec().decode(bytes.decodeToString())
         receive(bytes)
@@ -237,10 +304,11 @@ class PreviewUiTest {
         receive(bytes, view = true)
         ready("character-sheet")
         ui.onNodeWithContentDescription("Character Creation").assertIsDisplayed()
-        ui.onNodeWithText("Save file").assertIsDisplayed()
-        ui.onAllNodes(hasSetTextAction()).assertCountEquals(0)
-        ui.onNodeWithTag("character-sheet").performScrollToNode(hasText("Survival"))
-        ui.onNodeWithText("Survival").assertIsDisplayed()
+        ui.onNodeWithText("Save").assertIsDisplayed()
+        assertEquals("survival",state().creation?.freeSkill)
+        assertEquals(listOf(Renown.purity),state().creation?.grantedRenown)
+        ui.activityRule.scenario.recreate(); ready("character-sheet")
+        assertEquals("survival",state().creation?.freeSkill)
         ui.onNodeWithTag("section-pill").performClick()
         ui.onNode(hasText("Conditions") and hasAnyAncestor(isPopup())).performScrollTo().performClick()
         ui.onNodeWithContentDescription("Conditions").assertIsDisplayed()

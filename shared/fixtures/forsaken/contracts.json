@@ -102,6 +102,22 @@
         "ios": {
           "file": "ForsakenCharacterSheetTests/ForsakenCharacterSheetTests.swift",
           "name": "guidedCharactersStartWithTheFreeMerits"
+        },
+        "android": {
+          "file": "android/forsaken/src/test/kotlin/ie/forsaken/rules/ForsakenCreationTest.kt",
+          "name": "guidedCharactersStartWithTheFreeMerits"
+        }
+      }
+    },
+    "rules.creation-exchange": {
+      "tests": {
+        "ios": {
+          "file": "ForsakenCharacterSheetTests/ForsakenCreationExchangeTests.swift",
+          "name": "creationMatchesAndroid"
+        },
+        "android": {
+          "file": "android/forsaken/src/test/kotlin/ie/forsaken/rules/ForsakenCreationExchangeTest.kt",
+          "name": "creationMatchesSwift"
         }
       }
     }
@@ -135,7 +151,8 @@
         "catalog.unofficial-books",
         "rules.merit-warnings",
         "rules.core",
-        "rules.creation"
+        "rules.creation",
+        "rules.creation-exchange"
       ],
       "pending": {},
       "writers": {
@@ -171,14 +188,11 @@
         "catalog.style-tags",
         "catalog.unofficial-books",
         "rules.merit-warnings",
-        "rules.core"
+        "rules.core",
+        "rules.creation",
+        "rules.creation-exchange"
       ],
-      "pending": {
-        "rules.creation": {
-          "owner": "Android",
-          "handoff": "docs/android-forsaken-plan.md#current-gaps-reviewed-8-december-2026"
-        }
-      },
+      "pending": {},
       "writers": {
         "plain": 1,
         "play": 1,
@@ -356,7 +370,13 @@
     "kuruthTriggers.common": "save.base",
     "kuruthTriggers.passive": "save.base",
     "kuruthTriggers.specific": "save.base",
-    "lodge.custom": "save.base"
+    "lodge.custom": "save.base",
+    "renown.honor": "save.base",
+    "renown.wisdom": "save.base",
+    "renownFacetCredits.cunning": "save.base",
+    "renownFacetCredits.glory": "save.base",
+    "renownFacetCredits.purity": "save.base",
+    "renownFacetCredits.wisdom": "save.base"
   },
   "scenarios": {
     "characters/forsaken-v1-play.json": {
@@ -385,6 +405,54 @@
       "requires": [
         "save.base",
         "rules.core"
+      ],
+      "roles": [
+        "action"
+      ]
+    },
+    "creation-forsaken-v1.json": {
+      "schema": 1,
+      "requires": [
+        "save.base",
+        "save.creation-state",
+        "rules.creation",
+        "rules.creation-exchange"
+      ],
+      "roles": [
+        "action"
+      ]
+    },
+    "creation-ghost-wolf-v1.json": {
+      "schema": 1,
+      "requires": [
+        "save.base",
+        "save.creation-state",
+        "rules.creation",
+        "rules.creation-exchange"
+      ],
+      "roles": [
+        "action"
+      ]
+    },
+    "creation-pure-v1.json": {
+      "schema": 1,
+      "requires": [
+        "save.base",
+        "save.creation-state",
+        "rules.creation",
+        "rules.creation-exchange"
+      ],
+      "roles": [
+        "action"
+      ]
+    },
+    "creation-resume-v1.json": {
+      "schema": 1,
+      "requires": [
+        "save.base",
+        "save.creation-state",
+        "rules.creation",
+        "rules.creation-exchange"
       ],
       "roles": [
         "action"

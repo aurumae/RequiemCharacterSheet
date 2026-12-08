@@ -51,7 +51,8 @@ doesn't start until the iOS app has been submitted to the App Store. CI must sta
   `shared/fixtures/forsaken/contracts.json` and `shared/forsaken-catalog-contract.json`.
   The original fixtures moved unchanged to `shared/fixtures/forsaken/characters/`.
   New save/catalog fields and rules need declarations as for Requiem; keep Android
-  guided creation pending until its named behavior tests pass. Schema 1 is frozen:
+  capabilities pending until their named behavior tests pass. Guided creation is now
+  enrolled with four production-store action scenarios. Schema 1 is frozen:
   a new saved key needs the next schema and a new fixture. Never rewrite an existing fixture.
 - The Android tests run on this Mac too. `scripts/check-save-contract` does everything CI's exchange job does: the
   policy check, `swift test`, both games' Android rules and storage tests and the save exchange both ways.

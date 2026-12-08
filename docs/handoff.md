@@ -3513,3 +3513,51 @@ Android creation work remains local and passes its model/storage checks; hosted
 Swift validation must rerun on this fix. No catalog, save, fixture, font, package,
 script or workflow change in this commit. **Follow-up:** finish the creation port
 and exchange coverage, then emulator acceptance and the S24 FE test build.
+
+
+## 2026-12-08 21:57 UTC · Astra (Android) · Complete Forsaken guided creation and parity candidate
+
+PR #25's catalog/ordinary-play stage passed every required check in run
+`48168034735` at `d363efb`, including the two iOS app suites and real-store exchange.
+This commit ports `ForsakenCreation.swift`: seven steps, 5/4/3 Attributes, 11/7/4
+Skills, three Specialties, faction-specific Renown/Shadow/Wolf limits, ten Merit
+dots including extra Rites and Primal Urge, free Totem/Language and movable grants.
+Priority choices swap, free Skill choices are prompted after explicit identity
+changes, and opening an existing creation never changes its grants or saved bytes.
+
+The editable sheet now supports new/resumed creation, budget-aware rating controls,
+picker/custom-entry explanations and hard limits. Identity changes may reveal
+problems to fix; legal incomplete creation can finish after a reminder. Finish
+awards 0–200 bonus Experiences once and enables XP; Leave keeps the sheet without
+an award or enabling XP. Creation history is free and marked as creation. Ordinary
+XP purchases/refunds and Renown credits then use the existing behavior. Hand-edited
+grant provenance cannot block unrelated edits or create an empty rating range.
+
+Added four versioned action sequences for Forsaken, Ghost Wolves, Pure and a resumed
+legacy creation. Swift exports each unfinished character; Kotlin compares the
+prefix, imports that actual save, persists/reopens every remaining edit, and returns
+it. Swift compares every remaining action and the final character. The manifest
+now enrolls creation and its exchange with no pending capabilities. The original
+fixtures are unchanged, and the saved schema remains 1. Version is now
+`1.0.0-parity.1` (code 5); `docs/android-forsaken-parity.md` contains the S24 FE checklist.
+
+**Validation:** strict policy and 24 policy tests pass; 168 JVM tests pass across
+both games (6 core, 82 Requiem, 60 Forsaken, 13 Requiem storage, 7 Forsaken storage).
+All 16 distinct Forsaken instrumentation/resource tests passed. Creation and
+ordinary-play visual journeys passed portrait, 150% text at 366 dp width, and
+landscape; enlarged-text creation finish/leave tests also pass. A software-renderer
+emulator crash and later emulator shutdown were infrastructure interruptions,
+not passes; the host-renderer reruns completed. Preview-3 → code-5 installation
+preserved both original save files byte-for-byte; both apps install together.
+Debug/release lint, debug/test APKs and unsigned release packaging pass. Logs and
+visuals are under `/tmp/forsaken-parity-*` and `/tmp/forsaken-creation-*`.
+
+**Commits:** this commit follows `d363efb`, `6b8b147` and `72aca1b`. **Shared:**
+new creation action fixtures and capability evidence, expanded existing Renown map
+key declarations, and Swift exchange tests; no catalog content, fonts, save schema,
+`Package.swift`, scripts or workflow changes in this stage. Updated README, project
+guidance and parity/status documentation. Unrelated IDE/Gradle files remain intact.
+**Follow-up:** run hosted Swift/iOS and all seven Forsaken exchange scenarios on this
+commit, finish artifact/checksum delivery, and verify merged-main CI. Physical
+S24 FE/TalkBack/phone-to-iOS exchange and appearance acceptance belong to the user;
+official Play delivery remains deferred.
