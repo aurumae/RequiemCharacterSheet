@@ -3209,3 +3209,48 @@ remain physical-device checks; automated/emulator results do not claim these.
 iOS may now reconsider the temporary Cursed display-name workaround once this
 Android implementation reaches main. No Play upload, production release or
 physical-device modification was performed.
+
+
+## 2026-12-08 16:18 UTC · Astra (Android) · Review outstanding November pull requests
+
+Reviewed the three open PRs at the user's request; recommendations only, without
+changing their state or implementing their changes. Requiem parity PR #20 has
+merged as `f138481`; PR #19 is also recorded merged. Fetched and integrated main,
+whose run [48096812094](https://github.com/aurumae/RequiemCharacterSheet/actions/runs/48096812094)
+passed policy, Android, iOS, exchange and `CI result`.
+
+- [PR #5, 7 November](https://github.com/aurumae/RequiemCharacterSheet/pull/5),
+  `d2376db`: beta-1/code-9 screenshots, feature graphic, source examples and
+  release documentation. These assets are not on main. Recommend closing as
+  deferred while retaining the branch/assets; refresh screenshots for the selected
+  candidate when Play work resumes. This is deferred work, not a duplicate port.
+- [PR #6, 8 November](https://github.com/aurumae/RequiemCharacterSheet/pull/6),
+  `07bda2f`: a documentation-only Advertising ID audit of beta 1's signed bundle.
+  Recommend closing as deferred and retaining its evidence/branch. The result is
+  historical evidence for that artifact, not current-candidate release sign-off;
+  recheck the selected bundle and dependencies when release work resumes.
+- [PR #18, 18 November](https://github.com/aurumae/RequiemCharacterSheet/pull/18),
+  latest implementation `f1f7095` on 20 November: retain and update, then merge after
+  fresh validation. Main still lacks the custom Wolf Facet 1-XP correction,
+  zero-owned Totem Defensive Combat/Embodiment benefits, and ordinary-play layout
+  changes. This work advances the approved Forsaken parity priority and is not
+  superseded by Requiem PR #20. Integrate current main, reconcile the README and
+  shared CatalogPicker, preserve main's landscape/IME fix while adding Forsaken's
+  appearance options, and rerun affected rules/UI checks for both apps plus CI.
+  Its green November checks do not validate that new integration. Guided creation,
+  Forsaken contract/exchange enrollment and later catalog ports remain separate
+  outstanding work; do not describe this PR as full Forsaken parity.
+
+**Validation:** inspected live PR metadata, diffs, existing tests and CI history,
+current main source and product decisions. GitHub reports all three conflicting.
+Non-checkout `git merge-tree` simulations with this repository's handoff union
+rule merge #5/#6 cleanly; without automatic handoff union their sole conflict is
+`docs/handoff.md`. #18 additionally conflicts in `android/README.md` and the shared
+`CatalogPicker.kt`. Preserve every historical handoff entry during integration.
+No app tests rerun for this review-only documentation change.
+
+**Commits:** this review note follows main `f138481`; reviewed heads are listed
+above. **Shared:** handoff only; no app, catalog, font, save format, fixture,
+Swift package, script or workflow changes. Unrelated IDE/Gradle files preserved.
+**Follow-up:** these are proposed PR dispositions, not executed closures, merges
+or branch deletions. Official Android releases remain deferred.
