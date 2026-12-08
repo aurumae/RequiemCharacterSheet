@@ -2989,3 +2989,48 @@ Kotlin `:sheet-ui` catalog picker used by both apps. No iOS production code, sou
 catalogs/fonts, schema/fixture bytes, package, scripts or workflow changes in this
 commit. **Follow-up:** complete the reruns, review screenshots, record final results
 and archive the installable candidate. Official releases remain deferred.
+
+
+## 2026-12-08 11:54 UTC · Astra (Android) · Requiem parity implementation and local acceptance complete
+
+Completed items 1–6 in order and archived the installable local candidate
+`1.0.0-parity.1` / code 12 from `ac0273d`. The eight previously pending Requiem
+capabilities are supported; exact catalog selections, custom-name protection and
+the landscape keyboard fix are included. Current plan/status/transfer documentation
+now reflects the implementation. PR #20 includes the planning work of PR #19;
+Forsaken PR #18 and official Play releases remain separate.
+
+Final local evidence: 149 JVM tests; strict policy (17 tests, 12 books, 16 scenarios,
+18 catalog categories, zero pending capabilities); both apps' debug/release lint
+and APK/test-APK/unsigned-bundle builds pass. Final Requiem instrumentation reports
+OK (38 cases, including two opt-in upgrade cases skipped). Its five new parity
+cases plus the existing visual journey pass at 150% text/366 dp and landscape,
+6 per profile. All 10 Forsaken cases pass at both normal and 150% text. The archived
+APK's separate code-11-to-12 update test passes and preserves all five staged
+synthetic files byte for byte; the existing debug signing certificate is unchanged.
+APK signature and ZIP-alignment checks pass. Screenshots were inspected for
+readability, sources, Gifts, maneuvers and the keyboard fix. New feature presentation
+was compared with current Swift source; unchanged sheet layout with local iOS 1.4
+reference images.
+
+Artifacts, checksums and logs are outside Git at workspace
+`AndroidBuilds/ac0273d/`, including
+`RequiemCharacterSheet-1.0.0-parity.1-12-debug.apk`. Its SHA-256 is
+`ab7038195574db3976b492a7d5d511f0b3fb4d25808318ec9db88384d7fd7daa`.
+Hosted implementation evidence is the
+[strict workflow](https://github.com/aurumae/RequiemCharacterSheet/actions/runs/48053230980)
+and [PR #20 checks](https://github.com/aurumae/RequiemCharacterSheet/pull/20/checks),
+including actual Swift/Kotlin producer/store/consumer exchange and both iOS suites.
+The documentation head must also pass its selected CI result before delivery.
+
+**Commits:** this documentation commit follows `ac0273d`; the ordered implementation
+hashes are in the entries above and the plan's implementation table. **Shared:**
+no new source catalog/font/save/fixture/Swift/package/script/workflow edits here.
+Earlier shared changes are the contract/evidence policy, test-only Swift catalog
+export and Kotlin index/UI ports already flagged above. All earlier handoff entries
+are retained. Unrelated IDE/Gradle files are preserved. **Follow-up:** hands-on
+S24 FE/iPhone exchange, current iOS 1.6 visual comparison and TalkBack acceptance
+remain physical-device checks; automated/emulator results do not claim these.
+iOS may now reconsider the temporary Cursed display-name workaround once this
+Android implementation reaches main. No Play upload, production release or
+physical-device modification was performed.

@@ -143,3 +143,69 @@ The deliverable is an installable parity candidate with recorded test evidence,
 not a store submission. Version/signing should preserve the intended local upgrade
 path and be established when packaging, without making Play Console access a
 dependency. Reassess newer iOS handoffs at each milestone.
+
+
+## Implementation record
+
+All six items were implemented in order:
+
+| Item | Implementation commit | Result |
+| --- | --- | --- |
+| 1 | `c65092c` | Exact catalog choices and protected custom-name linking. |
+| 2 | `1f62798` | Unofficial-content visibility and conditional schema 13. |
+| 3 | `4c49844` | Bloodline lineage, inherited Disciplines and Mystery rules. |
+| 4 | `4a7a489` | Covenant-free sorcery, Humanity reminder and ritual costs. |
+| 5 | `785cdb4` | Scoped template-Merit grants and creation enforcement. |
+| 6 | `641ecdd` | Gifts, Style Tags, alternative maneuvers and reference catalogs. |
+
+`30ca447` packages the candidate and adds integrated acceptance coverage. `ac0273d`
+fixes the shared landscape search layout and completes the Swift test export for
+all 18 catalog categories. No iOS production code, source catalog IDs or fixture
+bytes were changed. PR #20 includes the planning documentation from PR #19; Forsaken
+PR #18 remains separate.
+
+The candidate is debug-signed with the existing local key. Its source is `ac0273d`;
+artifacts, checksums and test evidence are archived outside Git in
+`AndroidBuilds/ac0273d/`. Official Play releases remain deferred.
+
+
+## Validation and remaining device acceptance
+
+Local checks on the final implementation:
+
+- 149 JVM tests pass: 82 Requiem rules, 13 Requiem storage, 41 Forsaken rules,
+  7 Forsaken storage and 6 core tests. Strict policy passes all 17 tests with
+  12 books, 16 shared scenarios, 18 catalog categories and zero pending Requiem
+  capabilities.
+- Both apps build debug APKs/test APKs and unsigned release bundles. Debug and
+  release lint report zero errors; the existing SDK/dependency-update warnings
+  remain (8 Requiem, 7 Forsaken).
+- The full Requiem instrumentation suite reports OK (38 cases, including two
+  opt-in upgrade cases skipped). The five parity cases and existing visual journey
+  also pass at 150% text/366 dp width and in landscape (6 cases per profile).
+- All 10 Forsaken instrumentation cases pass at both normal and 150% text after
+  the shared picker change.
+- The local APK uses the same debug certificate as beta 3 and passes signature and
+  ZIP-alignment checks. The archived bytes match the tested APK.
+
+The API 36.1 emulator was isolated from the user's existing AVD and physical device.
+Visual review covered book citations, Gifts, warnings, repeated-rating maneuvers,
+large text and keyboard layouts. Existing iOS 1.4 screenshots were used for unchanged
+sheet presentation; current Swift source was the reference for the new features.
+A new side-by-side iOS 1.6 device comparison, TalkBack session and real
+S24 FE/iPhone file round trip remain hands-on acceptance. Automated save exchange
+and emulator checks do not claim those physical-device results.
+
+
+The archived APK was installed over beta 3 (code 11) without uninstalling. The
+opt-in upgrade test passes: ordinary, guided, Conditions, elder-bane and unofficial
+saves remain byte-identical after open, no-op save and export. The v12 test copy has
+a distinct synthetic ID so it can coexist with v11; no shared fixture was edited.
+
+Hosted evidence for the implementation is in the
+[strict workflow](https://github.com/aurumae/RequiemCharacterSheet/actions/runs/48053230980)
+and [PR #20 checks](https://github.com/aurumae/RequiemCharacterSheet/pull/20/checks).
+The strict workflow invokes `scripts/check-save-contract --strict`, covering all
+16 scenarios and all 18 catalog categories through the actual Swift/Kotlin stores.
+The workflow also builds/tests both iOS apps, while retaining the GitHub iOS UI-test
+exclusion. The final documentation commit does not change the archived APK source.
