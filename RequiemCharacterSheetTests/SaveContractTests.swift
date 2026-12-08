@@ -219,15 +219,18 @@ struct SaveContractTests {
     }
 
     @Test func currentFixturesMatchWhatSwiftWrites() throws {
-        if let path = Self.exchange {
-            let c = Catalog.bundled
-            let ids = ["books": c.books.map(\.id), "disciplines": c.disciplines.all.map(\.id),
+        let c = Catalog.bundled
+        let ids: [String: [String]] = ["books": c.books.map(\.id), "disciplines": c.disciplines.all.map(\.id),
                        "merits": c.merits.all.map(\.id), "clans": c.clans.all.map(\.id),
                        "covenants": c.covenants.all.map(\.id), "banes": c.banes.all.map(\.id),
                        "rituals": c.rituals.all.map(\.id), "devotions": c.devotions.all.map(\.id),
                        "mysteries": c.mysteries.all.map(\.id), "scales": c.scales.all.map(\.id),
                        "archetypes": c.archetypes.all.map(\.id), "bloodlines": c.bloodlines.all.map(\.id), "conditions": c.conditions.all.map(\.id),
-                       "elderBanes": c.elderBanes.all.map(\.id)]
+                       "elderBanes": c.elderBanes.all.map(\.id), "tilts": c.tilts.all.map(\.id),
+                       "weapons": c.weapons.all.map(\.id), "weaponTags": c.weaponTags.all.map(\.id),
+                       "armor": c.armor.all.map(\.id), "equipment": c.equipment.all.map(\.id)]
+        #expect(Set(ids.keys) == Set(["books"] + SaveFixtures.contract.platforms["ios"]!.catalogKinds))
+        if let path = Self.exchange {
             let url = URL(fileURLWithPath: path).appendingPathComponent("catalog-ids.json")
             try encoder.encode(ids).write(to: url)
         }
@@ -536,12 +539,17 @@ struct CharacterTransferContractTests {
         let elder = Character(); elder.elderBaneActive = true
         let both = try JSONDecoder().decode(Character.self, from: SaveFixtures.data("v12-elder-bane"))
         let off = Character(); off.elderBaneActive = true; off.elderBaneActive = false
-        let cases = ["plain": plain, "conditions": conditions, "history": history, "elder": elder, "elder-and-conditions": both, "elder-off": off]
+        let unofficial = Character(); unofficial.showsUnofficialContent = true
+        let unofficialElder = try JSONDecoder().decode(Character.self, from: SaveFixtures.data("v13-unofficial"))
+        let unofficialOff = Character(); unofficialOff.showsUnofficialContent = true; unofficialOff.showsUnofficialContent = false
+        let cases = ["plain": plain, "conditions": conditions, "history": history, "elder": elder, "elder-and-conditions": both, "elder-off": off,
+                     "unofficial": unofficial, "unofficial-and-elder": unofficialElder, "unofficial-off": unofficialOff]
         #expect(Set(cases.keys) == Set(p.writers.keys))
         for (name, c) in cases {
             let fields = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(c)) as? [String: Any])
             #expect(fields["schemaVersion"] as? Int == p.writers[name])
             #expect((fields["elderBaneActive"] != nil) == c.elderBaneActive)
+            #expect((fields["showsUnofficialContent"] != nil) == c.showsUnofficialContent)
         }
     }
 

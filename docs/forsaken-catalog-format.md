@@ -1,8 +1,9 @@
 # Forsaken catalog format
 
 Forsaken's catalogs are JSON files like Requiem's, with `"format": "forsaken-catalog"` and `"version": 1`. Forsaken
-also reads the shared `cofd-core.json` (Requiem's format), taking its Merits and Conditions. All text is in our own
-words, with the book's page. IDs are lower-case and hyphenated, unique within their kind, and stable once released.
+also reads the shared Chronicles of Darkness books, `cofd-core.json` and `hurt-locker.json` (Requiem's format),
+taking their Merits, Conditions, Tilts, weapons, armor and equipment; see `docs/shared-catalog-format.md`. All text
+is in our own words, with the book's page. IDs are lower-case and hyphenated, unique within their kind, and stable once released.
 
 ```json
 {
@@ -21,7 +22,7 @@ articles (`giver-of-gifts-1.json`, `giver-of-gifts-2.json`); their entries have 
 Unofficial files load after all the books.
 
 Files load in this order: `wtf2e-core`, `cofd-core`, then the other books by file name without its extension, so
-`dark-eras`, `dark-eras-2`, `dark-eras-companion`, `nh-shunned-by-the-moon`, `the-pack`. Forsaken's Dark Eras files
+`dark-eras`, `dark-eras-2`, `dark-eras-companion`, `hurt-locker`, `nh-shunned-by-the-moon`, `the-pack`. Forsaken's Dark Eras files
 are its own, in `ForsakenCharacterSheet/Catalogs/`; they share only their names and book ids with Requiem's.
 
 - **auspices**: `moon` ("crescent", "full", "gibbous", "half", "new"), `renown` (one of "cunning", "glory", "honor",
@@ -62,7 +63,8 @@ are its own, in `ForsakenCharacterSheet/Catalogs/`; they share only their names 
   switched on; "rating" is the rite's dots). The effect `{"type": "armor", "amount": …}` adds general armor, e.g.
   Raiment of the Storm.
 - **merits**: Requiem's Merit entry. Categories: "werewolf", "human" (only humans can take them, e.g. the Church of
-  the Wolf's; listed but unavailable to werewolves), "fighting", "mental", "physical", "social", "other".
+  the Wolf's; listed but unavailable to werewolves), "supernatural" (the shared books' Supernatural Merits, for
+  mortals only; listed with the warning "Only for mortals"), "fighting", "mental", "physical", "social", "other".
   Prerequisite kinds include Requiem's shared ones (attribute, skill, merit, willpower, other) and Forsaken's:
   `renown` (id = the Renown, minimum = dots), `primalUrge` (minimum), `harmony` (minimum), `tribe`, `auspice`,
   `notTribe` (id = tribe).

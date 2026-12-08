@@ -83,12 +83,6 @@ extension SheetCharacter {
         entry.noteOptions.isEmpty ? [] : [ConditionNoteOptionGroup(title: "", options: entry.noteOptions)]
     }
 
-    /// Off for a game whose save format doesn't keep the choice yet.
-    var showsUnofficialContent: Bool {
-        get { false }
-        set {}
-    }
-
     var baseRatingCap: Int { 5 }
     var attributeRatingRange: ClosedRange<Int> { 1...baseRatingCap }
     var skillRatingRange: ClosedRange<Int> { 0...baseRatingCap }

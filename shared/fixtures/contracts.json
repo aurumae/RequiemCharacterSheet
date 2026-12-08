@@ -2,7 +2,7 @@
   "format": 1,
   "platforms": {
     "ios": {
-      "readSchema": 12,
+      "readSchema": 13,
       "catalogKinds": [
         "disciplines",
         "merits",
@@ -16,7 +16,12 @@
         "scales",
         "archetypes",
         "conditions",
-        "elderBanes"
+        "elderBanes",
+        "tilts",
+        "weapons",
+        "weaponTags",
+        "armor",
+        "equipment"
       ],
       "capabilities": [
         "catalog.base",
@@ -33,7 +38,15 @@
         "rules.bloodline-creation",
         "rules.ritual-teachers",
         "rules.any-coil",
-        "ui.book-sections"
+        "ui.book-sections",
+        "catalog.combat-reference",
+        "catalog.style-tags",
+        "save.unofficial-content",
+        "catalog.unofficial-books",
+        "catalog.bloodline-gifts",
+        "rules.bloodline-lineage",
+        "rules.necromancy",
+        "rules.template-merits"
       ],
       "pending": {},
       "writers": {
@@ -42,11 +55,14 @@
         "history": 11,
         "elder": 12,
         "elder-and-conditions": 12,
-        "elder-off": 10
+        "elder-off": 10,
+        "unofficial": 13,
+        "unofficial-and-elder": 13,
+        "unofficial-off": 10
       }
     },
     "android": {
-      "readSchema": 12,
+      "readSchema": 13,
       "catalogKinds": [
         "disciplines",
         "merits",
@@ -60,7 +76,12 @@
         "scales",
         "archetypes",
         "conditions",
-        "elderBanes"
+        "elderBanes",
+        "tilts",
+        "weapons",
+        "weaponTags",
+        "armor",
+        "equipment"
       ],
       "capabilities": [
         "catalog.base",
@@ -77,7 +98,15 @@
         "rules.bloodline-creation",
         "rules.ritual-teachers",
         "rules.any-coil",
-        "ui.book-sections"
+        "ui.book-sections",
+        "save.unofficial-content",
+        "catalog.unofficial-books",
+        "rules.bloodline-lineage",
+        "rules.necromancy",
+        "rules.template-merits",
+        "catalog.bloodline-gifts",
+        "catalog.style-tags",
+        "catalog.combat-reference"
       ],
       "pending": {},
       "writers": {
@@ -86,7 +115,10 @@
         "history": 11,
         "elder": 12,
         "elder-and-conditions": 12,
-        "elder-off": 10
+        "elder-off": 10,
+        "unofficial": 13,
+        "unofficial-and-elder": 13,
+        "unofficial-off": 10
       }
     }
   },
@@ -270,6 +302,109 @@
           "name": "requiredQualifiersAndBookSectionsRemainValidUnderSearch"
         }
       }
+    },
+    "catalog.combat-reference": {
+      "tests": {
+        "ios": {
+          "file": "RequiemCharacterSheetTests/CatalogTests.swift",
+          "name": "hurtLockerHoldsWeaponsArmorEquipmentAndTilts"
+        },
+        "android": {
+          "file": "android/requiem/src/test/kotlin/ie/requiem/rules/RequiemParityTest.kt",
+          "name": "combatReferenceKindsKeepAllSourceFieldsAndPrecedence"
+        }
+      },
+      "fallbacks": {}
+    },
+    "catalog.style-tags": {
+      "tests": {
+        "ios": {
+          "file": "RequiemCharacterSheetTests/CatalogTests.swift",
+          "name": "fightingMeritsCarryTheirStyleTags"
+        },
+        "android": {
+          "file": "android/requiem/src/test/kotlin/ie/requiem/rules/RequiemParityTest.kt",
+          "name": "styleTagsAndSameRatingManeuversRemainVisibleAndUnknownCategoriesFollowKnownOnes"
+        }
+      },
+      "fallbacks": {}
+    },
+    "save.unofficial-content": {
+      "tests": {
+        "ios": {
+          "file": "RequiemCharacterSheetTests/CatalogTests.swift",
+          "name": "unofficialContentIsSavedOnlyWhenOnAndNeedsVersion13"
+        },
+        "android": {
+          "file": "android/requiem/src/test/kotlin/ie/requiem/rules/RequiemParityTest.kt",
+          "name": "unofficialContentUsesSchema13OnlyWhileOnAndPreservesSavedState"
+        }
+      }
+    },
+    "catalog.unofficial-books": {
+      "tests": {
+        "ios": {
+          "file": "RequiemCharacterSheetTests/CatalogTests.swift",
+          "name": "unofficialBooksLoadLastAndStayOutOfPickersUntilAsked"
+        },
+        "android": {
+          "file": "android/requiem/src/test/kotlin/ie/requiem/rules/RequiemParityTest.kt",
+          "name": "unofficialBooksAreOrderedLabelledAndFilteredWithoutRemovingOwnedTraits"
+        }
+      },
+      "fallbacks": {}
+    },
+    "catalog.bloodline-gifts": {
+      "tests": {
+        "ios": {
+          "file": "RequiemCharacterSheetTests/CatalogTests.swift",
+          "name": "theResurrectedsBloodlinesHaveTheirGifts"
+        },
+        "android": {
+          "file": "android/requiem/src/test/kotlin/ie/requiem/rules/RequiemParityTest.kt",
+          "name": "bloodlineGiftsAppearInChoicesAndDetailsWithTheirSource"
+        }
+      },
+      "fallbacks": {}
+    },
+    "rules.bloodline-lineage": {
+      "tests": {
+        "ios": {
+          "file": "RequiemCharacterSheetTests/CatalogTests.swift",
+          "name": "anotherBooksVersionOfABloodlineCountsAsTheOriginal"
+        },
+        "android": {
+          "file": "android/requiem/src/test/kotlin/ie/requiem/rules/RequiemParityTest.kt",
+          "name": "bloodlineLineagePreservesInheritanceAccessAndHistoricalPrices"
+        }
+      },
+      "fallbacks": {}
+    },
+    "rules.necromancy": {
+      "tests": {
+        "ios": {
+          "file": "RequiemCharacterSheetTests/CatalogTests.swift",
+          "name": "necromancyIsLearnedWithoutACovenant"
+        },
+        "android": {
+          "file": "android/requiem/src/test/kotlin/ie/requiem/rules/RequiemParityTest.kt",
+          "name": "covenantFreeSorceryMatchesCreationCastingFactsAndRecordedRitualPrices"
+        }
+      },
+      "fallbacks": {}
+    },
+    "rules.template-merits": {
+      "tests": {
+        "ios": {
+          "file": "RequiemCharacterSheetTests/CatalogTests.swift",
+          "name": "aBloodlineOpensAnotherGamesMeritToItsMembers"
+        },
+        "android": {
+          "file": "android/requiem/src/test/kotlin/ie/requiem/rules/RequiemParityTest.kt",
+          "name": "templateMeritGrantsAreScopedAndCreationEnforcesThemWhilePlayWarns"
+        }
+      },
+      "fallbacks": {}
     }
   },
   "scenarios": {
@@ -365,6 +500,26 @@
     },
     "characters/v13-future.json": {
       "schema": 13,
+      "requires": [
+        "save.base"
+      ],
+      "roles": []
+    },
+    "characters/v13-unofficial.json": {
+      "schema": 13,
+      "requires": [
+        "save.base",
+        "rules.conditions",
+        "rules.elder-banes",
+        "save.unofficial-content"
+      ],
+      "roles": [
+        "current",
+        "transfer"
+      ]
+    },
+    "characters/v14-future.json": {
+      "schema": 14,
       "requires": [
         "save.base"
       ],
@@ -596,6 +751,7 @@
     "scales.[].source": "save.base",
     "scales.[].source.catalog": "save.base",
     "schemaVersion": "save.base",
+    "showsUnofficialContent": "save.unofficial-content",
     "size": "save.base",
     "skillList": "save.base",
     "skills": "save.base",

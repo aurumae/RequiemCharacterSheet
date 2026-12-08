@@ -1,0 +1,618 @@
+{
+  "format": "requiem-catalog",
+  "version": 1,
+  "book": {
+    "id": "beast-the-primordial",
+    "name": "Beast: The Primordial"
+  },
+  "merits": [
+    {
+      "id": "danger-sense-advanced",
+      "name": "Danger Sense (Advanced)",
+      "category": "beast",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 113
+      },
+      "ratings": [
+        2
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "template",
+          "id": "beast",
+          "text": "Beast"
+        },
+        {
+          "kind": "merit",
+          "id": "danger-sense",
+          "minimum": 1
+        }
+      ],
+      "summary": "If you detect an ambush, with the usual +2 from Danger Sense, your Initiative at once becomes the ambusher's plus 1, or the highest in a group of them plus 1. In the first turn of the fight you also have +2 Defense and keep your full Defense against every attack made on you, unless something you use sacrifices it."
+    },
+    {
+      "id": "direction-sense-advanced",
+      "name": "Direction Sense (Advanced)",
+      "category": "beast",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 114
+      },
+      "ratings": [
+        2
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "template",
+          "id": "beast",
+          "text": "Beast"
+        },
+        {
+          "kind": "merit",
+          "id": "direction-sense",
+          "minimum": 1
+        }
+      ],
+      "summary": "Once you have seen, touched, smelled or otherwise directly sensed a person, place or thing, you know which direction it lies in."
+    },
+    {
+      "id": "direction-sense-epic",
+      "name": "Direction Sense (Epic)",
+      "category": "beast",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 114
+      },
+      "ratings": [
+        2
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "merit",
+          "id": "direction-sense-advanced",
+          "minimum": 1
+        }
+      ],
+      "summary": "Your senses reach through time. If something you have sensed has been destroyed, you can home in on when and where it last existed. With a turn of concentration and a Willpower, you can also send your senses back to a time you name, such as an hour ago: it must be a set time or a guess, not \"when Joe was here\". You perceive from where you stand now, and what you watch passes in real time, so you can stake out a moment already gone."
+    },
+    {
+      "id": "double-jointed-advanced",
+      "name": "Double Jointed (Advanced)",
+      "category": "beast",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 114
+      },
+      "ratings": [
+        1
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "template",
+          "id": "beast",
+          "text": "Beast"
+        },
+        {
+          "kind": "merit",
+          "id": "double-jointed",
+          "minimum": 1
+        }
+      ],
+      "summary": "If your head fits into something, you can push your whole body through it in a turn. Anyone grappling you always takes your Dexterity as a penalty, even when you act aggressively or started the grapple yourself."
+    },
+    {
+      "id": "eidetic-memory-advanced",
+      "name": "Eidetic Memory (Advanced)",
+      "category": "beast",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 114
+      },
+      "ratings": [
+        1
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "template",
+          "id": "beast",
+          "text": "Beast"
+        }
+      ],
+      "prerequisitesAnyOf": [
+        [
+          {
+            "kind": "merit",
+            "id": "eidetic-memory",
+            "minimum": 1
+          }
+        ],
+        [
+          {
+            "kind": "other",
+            "text": "Mimir's Wisdom Atavism"
+          }
+        ]
+      ],
+      "summary": "When you roll to remember something, three successes count as an exceptional success, and the +2 from Eidetic Memory still applies. You can also take Mental and Social actions about what you recall even if you weren't paying attention at the time, such as Wits + Empathy to read the mood and motives of someone you had coffee with years ago."
+    },
+    {
+      "id": "epic-potential",
+      "name": "Epic Potential",
+      "category": "beast",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 114
+      },
+      "ratings": [
+        1
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "template",
+          "id": "beast",
+          "text": "Beast"
+        }
+      ],
+      "qualifier": {
+        "prompt": "Attribute",
+        "options": [
+          "Intelligence",
+          "Wits",
+          "Resolve",
+          "Strength",
+          "Dexterity",
+          "Stamina",
+          "Presence",
+          "Manipulation",
+          "Composure"
+        ]
+      },
+      "summary": "Choose an Attribute. You can raise it one dot above your usual trait maximum; the extra dot is still bought with Experiences. You can take this Merit only once. To change the Attribute, give the Merit up under Sanctity of Merits, along with any dot bought above the usual maximum, and buy it again."
+    },
+    {
+      "id": "fame-advanced",
+      "name": "Fame (Advanced)",
+      "category": "beast",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 115
+      },
+      "ratings": [
+        1,
+        2,
+        3
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "template",
+          "id": "beast",
+          "text": "Beast"
+        },
+        {
+          "kind": "merit",
+          "id": "fame",
+          "minimum": 1
+        },
+        {
+          "kind": "other",
+          "text": "Fame at least equal to this Merit"
+        }
+      ],
+      "summary": "Your Horror has a legend of its own. These dots count as extra Fame dots when you deal with humans. Decide what the legend says of you, and agree with the Storyteller a Condition that suits it: when you act in keeping with that reputation you can put the Condition on a human dealing with you, once per chapter for each dot. Drawback: Heroes find you easily. The Storyteller adds these dots to any attempt to stalk you."
+    },
+    {
+      "id": "fast-reflexes-advanced",
+      "name": "Fast Reflexes (Advanced)",
+      "category": "beast",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 115
+      },
+      "ratings": [
+        1
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "template",
+          "id": "beast",
+          "text": "Beast"
+        },
+        {
+          "kind": "merit",
+          "id": "fast-reflexes",
+          "minimum": 3
+        }
+      ],
+      "summary": "Roll Initiative twice and keep the higher result. Both rolls have the +3 from Fast Reflexes."
+    },
+    {
+      "id": "fist-of-nightmares",
+      "name": "Fist of Nightmares",
+      "category": "beast",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 115
+      },
+      "ratings": [
+        2
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "template",
+          "id": "beast",
+          "text": "Beast"
+        },
+        {
+          "kind": "skill",
+          "id": "brawl",
+          "minimum": 2
+        },
+        {
+          "kind": "skill",
+          "id": "occult",
+          "minimum": 2
+        }
+      ],
+      "summary": "Spend a Willpower to store one Nightmare that targets a single character, making its roll then. The first person you touch in the same scene suffers it, whether or not the touch is a blow, with one success fewer for every two full dots of their relevant Resistance trait."
+    },
+    {
+      "id": "giant-advanced",
+      "name": "Giant (Advanced)",
+      "category": "beast",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 116
+      },
+      "ratings": [
+        2
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "template",
+          "id": "beast",
+          "text": "Beast"
+        },
+        {
+          "kind": "merit",
+          "id": "giant",
+          "minimum": 3
+        }
+      ],
+      "summary": "You are no taller or wider than anyone else with Giant, still Size 6, but dense beyond reason, and heavier the more sated you are. Your Satiety is a penalty to any attempt to knock you over or lift you. An object that smashes into you at speed, such as a car, takes your Satiety in automatic Structure damage; you can still be hurt or knocked down. Drawback: your mass is plainly inhuman. Weak floors break under you and stealth is sometimes impossible, though less so when you are hungry."
+    },
+    {
+      "id": "guilty-pleasure",
+      "name": "Guilty Pleasure",
+      "category": "beast",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 116
+      },
+      "ratings": [
+        1
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "template",
+          "id": "beast",
+          "text": "Beast"
+        }
+      ],
+      "qualifier": {
+        "prompt": "Indulgence",
+        "options": null
+      },
+      "summary": "Choose one food, vice or indulgence you love above all others, something that would embarrass you or leave you exposed if it came out. Whenever indulging in it is part of regaining Satiety, you gain 1 more Satiety, a point of Willpower and the Guilty Condition."
+    },
+    {
+      "id": "hunger-management",
+      "name": "Hunger Management",
+      "category": "beast",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 116
+      },
+      "ratings": [
+        1,
+        2,
+        3
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "template",
+          "id": "beast",
+          "text": "Beast"
+        },
+        {
+          "kind": "attribute",
+          "id": "resolve",
+          "minimum": 3
+        }
+      ],
+      "summary": "For each dot, you can add one die to, or take one die from, the Satiety potential pool rolled when your Horror feeds: to gain more when starving, or to keep the Horror from hibernating when you are nearly sated."
+    },
+    {
+      "id": "iron-skin-advanced",
+      "name": "Iron Skin (Advanced)",
+      "category": "beast",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 117
+      },
+      "ratings": [
+        1,
+        2
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "template",
+          "id": "beast",
+          "text": "Beast"
+        },
+        {
+          "kind": "attribute",
+          "id": "stamina",
+          "minimum": 4
+        },
+        {
+          "kind": "merit",
+          "id": "iron-skin",
+          "minimum": 1
+        }
+      ],
+      "summary": "You have armor equal to this Merit's dots against lethal damage as well as bashing. At two dots, when you take aggravated damage you can reflexively spend a Willpower to downgrade one point of it to lethal. None of this works against Anathemas. The dots are on the scale of Beast's own Iron Skin, which is bought at one or two dots."
+    },
+    {
+      "id": "iron-skin-epic",
+      "name": "Iron Skin (Epic)",
+      "category": "beast",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 117
+      },
+      "ratings": [
+        2
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "template",
+          "id": "beast",
+          "text": "Beast"
+        },
+        {
+          "kind": "attribute",
+          "id": "stamina",
+          "minimum": 5
+        },
+        {
+          "kind": "merit",
+          "id": "iron-skin",
+          "minimum": 1
+        }
+      ],
+      "summary": "Ignore the first point of damage you take from any source except an Anathema."
+    },
+    {
+      "id": "killer-instinct",
+      "name": "Killer Instinct",
+      "category": "fighting",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 117
+      },
+      "ratings": [
+        1,
+        2,
+        3
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "attribute",
+          "id": "composure",
+          "minimum": 3
+        },
+        {
+          "kind": "skill",
+          "id": "medicine",
+          "minimum": 1
+        },
+        {
+          "kind": "attribute",
+          "id": "wits",
+          "minimum": 3
+        }
+      ],
+      "summary": "Take an instant action to size up a creature of any kind. On an attack against it, divide this Merit's dots among these effects: ignore 1/1 of its armor; turn 1 bashing damage from the attack into lethal; ignore 1 point of its Defense. The turn spent sizing it up can also be a turn of aiming."
+    },
+    {
+      "id": "killer-instinct-advanced",
+      "name": "Killer Instinct (Advanced)",
+      "category": "beast",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 117
+      },
+      "ratings": [
+        1,
+        2,
+        3
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "template",
+          "id": "beast",
+          "text": "Beast"
+        },
+        {
+          "kind": "merit",
+          "id": "killer-instinct",
+          "minimum": 3
+        }
+      ],
+      "summary": "Killer Instinct needs no action to switch on: it is always in effect. You can still take a full turn to size up a target. Then, on an Athletics, Brawl, Firearms or Weaponry attack against it, divide this Merit's dots among these effects: turn 1 lethal damage from the attack into aggravated; destroy 1/1 of its armor until the attack's damage heals or the armor is replaced, though not armor that comes from a supernatural power; ignore 2 points of its Defense and one die of penalty for a called shot. The turn spent sizing it up can also be a turn of aiming."
+    },
+    {
+      "id": "library-advanced",
+      "name": "Library (Advanced)",
+      "category": "mental",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 117
+      },
+      "ratings": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "merit",
+          "id": "library",
+          "minimum": 3
+        },
+        {
+          "kind": "other",
+          "text": "Safe Place equal to this Merit, or a Chamber of a Beast's Lair kept for the library"
+        }
+      ],
+      "summary": "Your library also holds thorough material on closely kept supernatural subjects. For each dot, choose a topic, such as vampires or mages. Once per story for each topic, consulting the library gives you the Informed Condition about it. A library kept in a Lair's Chamber is lost if the Chamber collapses. As with Library, several characters can share the cost."
+    },
+    {
+      "id": "relentless-assault",
+      "name": "Relentless Assault",
+      "category": "fighting",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 118
+      },
+      "ratings": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "attribute",
+          "id": "strength",
+          "minimum": 3
+        },
+        {
+          "kind": "attribute",
+          "id": "stamina",
+          "minimum": 3
+        },
+        {
+          "kind": "skill",
+          "id": "brawl",
+          "minimum": 2
+        }
+      ],
+      "styleManeuvers": [
+        {
+          "dots": 1,
+          "name": "Drop of a Hat",
+          "summary": "In the first turn of a fight, add 3 to your Initiative if you mean to make an all-out attack."
+        },
+        {
+          "dots": 2,
+          "name": "Eye of the Tiger",
+          "summary": "Choose a target. On an all-out attack against it you keep your Defense against that target, though not against anyone else. You still count as having sacrificed your Defense for other Style maneuvers."
+        },
+        {
+          "dots": 3,
+          "name": "Dig Deep",
+          "summary": "Before rolling an attack, you can remove one die to add 1 to your weapon damage."
+        },
+        {
+          "dots": 4,
+          "name": "Grin and Bear It",
+          "summary": "Whenever you make an all-out attack you have 1/1 armor against every attack that turn, on top of any other armor."
+        },
+        {
+          "dots": 5,
+          "name": "The Warpath",
+          "summary": "When you fill a character's last Health box with lethal or aggravated damage, you can spend a Willpower, which adds no dice, to attack another character within reach at once."
+        }
+      ],
+      "summary": "Style of fighting with complete abandon, first into the fight and last out of it. Used with Brawl or Weaponry attacks."
+    },
+    {
+      "id": "spoor",
+      "name": "Spoor",
+      "category": "beast",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 120
+      },
+      "ratings": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "template",
+          "id": "beast",
+          "text": "Beast"
+        },
+        {
+          "kind": "other",
+          "text": "Cannot have the Fame Merit"
+        }
+      ],
+      "summary": "You leave false trails for the Heroes who hunt you. Each dot gives one of these once per story, and several can be spent together: cancel one turn of a Hero's rolls in direct pursuit; take one roll away from a Hero's extended investigation of you; or give -1 to a Hero's Heroic Tracking roll."
+    },
+    {
+      "id": "striking-looks-advanced",
+      "name": "Striking Looks (Advanced)",
+      "category": "beast",
+      "source": {
+        "book": "beast-the-primordial",
+        "page": 121
+      },
+      "ratings": [
+        2
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "template",
+          "id": "beast",
+          "text": "Beast"
+        },
+        {
+          "kind": "merit",
+          "id": "striking-looks",
+          "minimum": 2
+        }
+      ],
+      "summary": "Your appearance is the very image of beauty, or of terror, in the minds of millions. When your looks apply, the action gains the rote quality as well as the usual +2 from Striking Looks."
+    }
+  ]
+}

@@ -51,7 +51,7 @@ internal fun SheetDialogs(route: String?, c: CharacterSave, catalog: Catalog, ed
                     else -> CustomEntryDialog(kind, row, c, catalog, onCommit = { name, discipline, dots, cost ->
                         if (kind == EntryKind.Coil && c.coils.any { it.id == id && it.mystery == c.mystery }) edit(SheetEdit.Mystery(catalog.source(CatalogKind.mysteries, name), rename = true))
                         else edit(SheetEdit.RenameEntry(kind, id, name))
-                        if (kind == EntryKind.Ritual) edit(SheetEdit.CustomRitual(id, catalog.source(CatalogKind.disciplines, discipline), dots))
+                        if (kind == EntryKind.Ritual) edit(SheetEdit.CustomRitual(id, discipline, dots))
                         if (kind == EntryKind.Devotion) edit(SheetEdit.CustomDevotionCost(id, cost))
                         close()
                     }, dismiss = ::close)
@@ -64,7 +64,7 @@ internal fun SheetDialogs(route: String?, c: CharacterSave, catalog: Catalog, ed
                     val entry = catalog.entry(kind.catalogKind, source)
                     if (kind == EntryKind.Merit && entry?.qualifierPrompt != null &&
                         !c.validQualifier(entry, qualifier, catalog)) navigate("qualifierAdd|${entry.id}")
-                    else { edit(SheetEdit.AddEntry(kind, source, qualifier, catalog.source(CatalogKind.disciplines, discipline), dots, cost, UUID.fromString(newId))); close() }
+                    else { edit(SheetEdit.AddEntry(kind, source, qualifier, discipline, dots, cost, UUID.fromString(newId))); close() }
                 }, dismiss = ::close)
             }
             "qualifierAdd", "qualifierEdit" -> {
@@ -152,20 +152,23 @@ private fun QualifierDialog(entry: BookEntry, c: CharacterSave, catalog: Catalog
 
 @Composable
 private fun CustomEntryDialog(kind: EntryKind, row: SheetEntry?, c: CharacterSave, catalog: Catalog,
-    onCommit: (String, String, Int, Int) -> Unit, dismiss: () -> Unit) {
+    onCommit: (String, TraitSource, Int, Int) -> Unit, dismiss: () -> Unit) {
     var name by rememberSaveable { mutableStateOf(row?.name.orEmpty()) }
     val ritual = c.rituals.firstOrNull { it.id == row?.id }
     val devotion = c.devotions.firstOrNull { it.id == row?.id }
-    var discipline by rememberSaveable { mutableStateOf(ritual?.let { catalog.name(CatalogKind.disciplines, it.discipline(catalog)) }
-        ?: c.ritualDisciplines(catalog).firstOrNull()?.name ?: "Crúac") }
+    val initialDiscipline = ritual?.discipline(catalog) ?: c.ritualDisciplines(catalog).firstOrNull()?.source()
+        ?: catalog.source(CatalogKind.disciplines, "Crúac")
+    var discipline by rememberSaveable { mutableStateOf(catalog.name(CatalogKind.disciplines, initialDiscipline)) }
+    var disciplineId by rememberSaveable { mutableStateOf(initialDiscipline.catalog) }
+    val disciplineSource = disciplineId?.let { TraitSource(catalog = it) } ?: catalog.source(CatalogKind.disciplines, discipline.trim())
     var dots by rememberSaveable { mutableIntStateOf(ritual?.customDots ?: 1) }
     var cost by rememberSaveable { mutableStateOf((devotion?.customExperienceCost ?: 1).toString()) }
     val legalCost = cost.toIntOrNull()?.takeIf { it in 1..20 }
     val source = if (kind == EntryKind.Merit) catalog.parseMerit(name).first else catalog.source(kind.catalogKind, name)
     val restriction = if (row == null && kind == EntryKind.Discipline) catalog.entry(CatalogKind.disciplines, source)?.let { c.reasonCantLearn(it, catalog) } else null
     val blocked = restriction ?: if (row == null) c.creationEntryRejection(SheetEdit.AddEntry(kind, source,
-        ritualDiscipline = catalog.source(CatalogKind.disciplines, discipline), ritualDots = dots), catalog) else if (kind == EntryKind.Ritual && !c.creationAllowsEdit(
-            SheetEdit.CustomRitual(row.id, catalog.source(CatalogKind.disciplines, discipline), dots), catalog))
+        ritualDiscipline = disciplineSource, ritualDots = dots), catalog) else if (kind == EntryKind.Ritual && !c.creationAllowsEdit(
+            SheetEdit.CustomRitual(row.id, disciplineSource, dots), catalog))
         "The ritual must fit its Discipline's starting dots" else if (kind == EntryKind.Devotion && !c.creationAllowsEdit(
             SheetEdit.CustomDevotionCost(row.id, legalCost ?: 1), catalog)) "Devotions are learned with Experiences after creation" else null
     val focus = remember { FocusRequester() }
@@ -175,9 +178,22 @@ private fun CustomEntryDialog(kind: EntryKind, row: SheetEntry?, c: CharacterSav
                 singleLine = kind != EntryKind.Bane, minLines = if (kind == EntryKind.Bane) 3 else 1, maxLines = 6,
                 modifier = Modifier.fillMaxWidth().focusRequester(focus).revealWhileEditing(name).testTag("custom-name"))
             if (kind == EntryKind.Ritual) {
-                OutlinedTextField(value = discipline, onValueChange = { discipline = it }, label = { SheetText("Ritual Discipline") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                ChoiceMenu("Choose Discipline", discipline, catalog.bookEntries(CatalogKind.disciplines).filter { it.isRitualDiscipline }.map { it.name }) { discipline = it }
-                val rank = c.disciplines.filter { it.source == catalog.source(CatalogKind.disciplines, discipline) }.maxOfOrNull { it.rating } ?: 0
+                OutlinedTextField(value = discipline, onValueChange = { discipline = it; disciplineId = null }, label = { SheetText("Ritual Discipline") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                var choosingDiscipline by remember { mutableStateOf(false) }
+                Box {
+                    TextButton(onClick = { choosingDiscipline = true }) { SheetText("Choose Discipline: $discipline") }
+                    DropdownMenu(expanded = choosingDiscipline, onDismissRequest = { choosingDiscipline = false }) {
+                        catalog.bookSections(c.visibleEntries(CatalogKind.disciplines, catalog).filter { it.isRitualDiscipline }, { it }).forEach { section ->
+                            section.book?.let { SheetText(it, Modifier.padding(12.dp), style = LocalSheetType.current.label) }
+                            section.entries.forEach { entry ->
+                                DropdownMenuItem(text = { SheetText(entry.name) }, onClick = {
+                                    discipline = entry.name; disciplineId = entry.id; choosingDiscipline = false
+                                })
+                            }
+                        }
+                    }
+                }
+                val rank = c.disciplines.filter { it.source == disciplineSource }.maxOfOrNull { it.rating } ?: 0
                 val maxDots = if (c.creation == null) 5 else maxOf(row?.rating ?: 1, rank).coerceAtMost(5)
                 ChoiceMenu("Ritual dots", dots.toString(), (1..maxDots).map { it.toString() }) { dots = it.toInt() }
             }
@@ -186,7 +202,7 @@ private fun CustomEntryDialog(kind: EntryKind, row: SheetEntry?, c: CharacterSav
             blocked?.let { WarningText(it) }
             LaunchedEffect(Unit) { focus.requestFocus() }
         }
-    }, confirmButton = { TextButton(onClick = { onCommit(name.trim(), discipline.trim(), dots, legalCost ?: 1) },
+    }, confirmButton = { TextButton(onClick = { onCommit(name.trim(), disciplineSource, dots, legalCost ?: 1) },
         enabled = blocked == null && name.isNotBlank() && (kind != EntryKind.Devotion || legalCost != null) && (kind != EntryKind.Ritual || discipline.isNotBlank())) { SheetText(if (row == null) "Add" else "Done") } },
         dismissButton = { TextButton(onClick = dismiss) { SheetText("Cancel") } })
 }

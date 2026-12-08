@@ -1,0 +1,4793 @@
+{
+  "format": "requiem-catalog",
+  "version": 1,
+  "book": {
+    "id": "nmd-bloodlines-the-resurrected",
+    "name": "Bloodlines: The Resurrected",
+    "official": false
+  },
+  "bloodlines": [
+    {
+      "id": "alucinor",
+      "name": "Alucinor",
+      "nickname": "Sandmen",
+      "parentClans": [
+        "mekhet"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 7
+      },
+      "summary": "Mekhet dream-walkers who study, shape and haunt the dreams of sleepers, and whose own hold on the waking world slips.",
+      "disciplines": [
+        "auspex",
+        "celerity",
+        "nightmare",
+        "obfuscate"
+      ],
+      "bane": {
+        "name": "The Dreamstruck Curse",
+        "summary": "Once per chapter, usually after a breaking point or contact with one of your banes, the Storyteller may secretly roll your Humanity. On a failure, something unreal slips into what you experience later in the chapter: a conversation that never took place, or a glimpse of the past or future.",
+        "page": 8
+      },
+      "favoredAttributes": [
+        "intelligence",
+        "manipulation"
+      ],
+      "gift": {
+        "name": "Insomnium",
+        "summary": "You gain the Dream Visions Merit free on joining, or an Experience if you already have it. You can also learn the Insomnium Devotions, starting with Dreams of the Many, and the Cauchemar's Kiss Merit.",
+        "page": 9
+      }
+    },
+    {
+      "id": "annunaku",
+      "name": "Annunaku",
+      "nickname": "Landlords",
+      "parentClans": [
+        "gangrel"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 12
+      },
+      "summary": "Gangrel lords of the land, tied to a home territory and the vassals who live on it, which they guard and exploit with the Tenure Devotions.",
+      "disciplines": [
+        "animalism",
+        "auspex",
+        "protean",
+        "resilience"
+      ],
+      "bane": {
+        "name": "The Feudal Curse",
+        "summary": "On joining, your Humanity 6 Touchstone is replaced by some part of your household: the estate, the land or the servants. At a breaking point away from it, all your Touchstones count as attached two dots higher than they are.",
+        "page": 14
+      },
+      "favoredAttributes": [
+        "resolve",
+        "stamina"
+      ],
+      "gift": {
+        "name": "Home Sweet Home",
+        "summary": "You gain a free dot of Safe Place and a free dot of Haven for your chosen resting place, which your blood taints so that it protects you and warns you of threats. Choosing a new one is a breaking point at Humanity 3 or higher. Tenure Devotions used inside it last twice as long if you spend an extra Vitae.",
+        "page": 14
+      }
+    },
+    {
+      "id": "apollinaire",
+      "name": "Apollinaire",
+      "nickname": "Gatekeepers",
+      "parentClans": [
+        "ventrue"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 17
+      },
+      "summary": "Ventrue necromancers marked by the Ghede loa, who guard the gateways between the living and the dead and practise the form of Necromancy they call Carrefour.",
+      "disciplines": [
+        "animalism",
+        "dominate",
+        "obfuscate",
+        "resilience"
+      ],
+      "bane": {
+        "name": "The Liminal Curse",
+        "summary": "The Eye of Guede replaces one of your eyes: -2 on actions where depth perception matters, or -1 if you were born with one eye or lost one young. When a ghost or spirit uses a Manifestation on you, your pool to contest it is capped by your Humanity before any Willpower is added.",
+        "page": 18
+      },
+      "favoredAttributes": [
+        "intelligence",
+        "presence"
+      ],
+      "gift": {
+        "name": "The Eye of Guede",
+        "summary": "A misty orb takes the place of one eye. Through it you see Twilight at all times, ghosts and spirits included, and they can see and understand you in turn. You can also learn Necromancy as Carrefour: you roll Presence + Persuasion + Necromancy, gain Soul Jar (2), Open Avernian Gateway (3), Destroy Avernian Gateway (4) and Create Avernian Gateway (5) free at those dots on top of the usual free rite, and add +3 to Necromancy rites on the night of the Ghede's Absence.",
+        "page": 19
+      }
+    },
+    {
+      "id": "fuketsuki",
+      "name": "Fuketsuki",
+      "nickname": "Outsiders",
+      "parentClans": [
+        "nosferatu"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 21
+      },
+      "summary": "Nosferatu from Japan, long shunned and left the work of handling the dead, whose rotting bodies carry a gift for the corpse-raising Necromancy they call Getsumei.",
+      "disciplines": [
+        "nightmare",
+        "obfuscate",
+        "resilience",
+        "vigor"
+      ],
+      "bane": {
+        "name": "The Impure Curse",
+        "summary": "Each even dot of Blood Potency lowers your Humanity by one when relating to mortals, though not to Touchstones; if that takes it below zero, coming within smelling distance of mortals breaches the Masquerade. The blush of life never hides your corpse's complexion, and gives its other benefits only while your effective Humanity is above zero.",
+        "page": 22
+      },
+      "favoredAttributes": [
+        "composure",
+        "stamina"
+      ],
+      "gift": {
+        "name": "Getsumei",
+        "summary": "You can learn Necromancy by yourself, with no teacher, at out-of-clan cost. Your rites never need their physical sacrifices, though you still pay Willpower and other immaterial costs and use any material focus, and you roll Composure + Occult + Necromancy. Each new dot also brings its associated rite free, on top of the usual free rite: Corpse Preservation (1), Dust to Dust (2), Flesh-Born Servitor (3), Quicken Corpse (4) and Infuse Undead (5), whose durations are doubled for you.",
+        "page": 23
+      }
+    },
+    {
+      "id": "galloi",
+      "name": "Galloi",
+      "nickname": "Pretties",
+      "parentClans": [
+        "nosferatu"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 25
+      },
+      "summary": "Nosferatu devotees of Cybele whose blood-bathing rites make them unnervingly beautiful. Those with Status in the bloodline can learn their own form of Crúac without joining the Circle of the Crone.",
+      "disciplines": [
+        "majesty",
+        "nightmare",
+        "obfuscate",
+        "vigor"
+      ],
+      "bane": {
+        "name": "The Popular Curse",
+        "summary": "A dramatic failure when you try to connect socially with a mortal calls for a Humanity roll. If it fails, they gains Obsession with you, as violent fanaticism or a sense of being unfairly rejected.",
+        "page": 26
+      },
+      "favoredAttributes": [
+        "composure",
+        "presence"
+      ],
+      "gift": {
+        "name": "Cybele's Grace",
+        "summary": "You gain Striking Looks at two dots free on joining; any Experiences you had spent on it are refunded. Once a night, spill a Vitae into a bath of water and sacred oils and go under for a turn to change your physical gender presentation, which lasts until you next bathe this way. Doing it for someone else costs one more Vitae, and it can't be resisted.",
+        "page": 27
+      },
+      "templateAccess": [
+        {
+          "template": "beast",
+          "merits": [
+            "striking-looks-advanced"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nahualli",
+      "name": "Nahualli",
+      "nickname": "Jekylls",
+      "parentClans": [
+        "ventrue"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 29
+      },
+      "summary": "Ventrue who treat the Beast as an equal rather than a prisoner, sating it in ritual sacrifices dressed in borrowed Aztec trappings so that it stays quiet in polite company. Their practice, Tezcatl, works like an Ordo Dracul Mystery.",
+      "disciplines": [
+        "animalism",
+        "auspex",
+        "dominate",
+        "resilience"
+      ],
+      "bane": {
+        "name": "The Bifurcated Curse",
+        "summary": "While you have the Tempted Condition you also suffer the Gangrel clan bane. Your current Tempted penalty also applies to any breaking point caused by something you did outside frenzy.",
+        "page": 31
+      },
+      "favoredAttributes": [
+        "resolve",
+        "strength"
+      ],
+      "gift": {
+        "name": "Tezcatl",
+        "summary": "You can learn Tezcatl, five Aspects and their Rites that are bought the way Coils and Scales are. It counts as your primary Mystery for cost, but you need a teacher. If you join the Ordo Dracul you either keep that or choose a new primary Mystery, never two.",
+        "page": 31
+      }
+    },
+    {
+      "id": "players",
+      "name": "Players",
+      "nickname": "Orphans",
+      "parentClans": [],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 34
+      },
+      "summary": "A line with no parent clan: mortals obsessed with vampires who Embraced themselves through murder and guilt, and now live out every film cliché they can. Majesty and Obfuscate are always in-clan; you choose the other two, one more that belongs to a single clan and one that several clans share (Auspex and Celerity are usual).",
+      "disciplines": [
+        "majesty",
+        "obfuscate"
+      ],
+      "bane": {
+        "name": "The Poseur Curse",
+        "summary": "You start at Humanity 6 and can't Embrace, though you can make revenants and raise them straight into the bloodline. When a mental or social Discipline or Devotion of yours truly fails in front of mortal witnesses (not just because it was resisted), roll Humanity: on a failure it becomes a dramatic failure, and those witnesses are immune to your mental and social Disciplines and Devotions for the rest of the night. You also take one more bane of your choice: any clan bane, a common bane or one of your own devising.",
+        "page": 36
+      },
+      "favoredAttributes": [
+        "manipulation",
+        "wits"
+      ],
+      "gift": {
+        "name": "Method Acting",
+        "summary": "You gain the Barfly Merit free on your self-Embrace, ignoring its prerequisite; dots already bought are refunded. Rolls to pick you out as an interloper take the higher of your Socialize or Blood Potency as a penalty. Spend a Vitae and, for the scene, add Blood Potency to Socialize when resisting discovery, and only characters with Wits 3 or more suspect you at all.",
+        "page": 37
+      }
+    },
+    {
+      "id": "sangiovanni",
+      "name": "Sangiovanni",
+      "nickname": "The Venetians",
+      "parentClans": [
+        "mekhet"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 38
+      },
+      "summary": "A rich, secretive Mekhet family of Venetian necromancers, sheltered by the Lancea et Sanctum and long at odds with the Invictus. They hire out their death magic and dote on the corpses in their care.",
+      "disciplines": [
+        "auspex",
+        "celerity",
+        "dominate",
+        "obfuscate"
+      ],
+      "bane": {
+        "name": "The Uncanny Curse",
+        "summary": "While a corpse or a death-related event such as a funeral or autopsy is in your presence, you lose 10-again on every action that isn't about it. Your Humanity also counts as one dot lower for Social penalties with mortals.",
+        "page": 40
+      },
+      "favoredAttributes": [
+        "intelligence",
+        "resolve"
+      ],
+      "gift": {
+        "name": "Cattiveria",
+        "summary": "You can learn Necromancy by right of blood, casting with Intelligence + Occult + Necromancy. Use Medicine in place of Occult for anything to do with corpses, and swap a rite's sacrifice for a medical equivalent where one fits. From Necromancy 1 to 4, on top of the free rite that Bloodline Status brings, you gain a second rite as if it were one level lower: Eyes of the Departed at 1, Corpse Repair or Flesh-Born Servitor at 2 (the other can still be bought a level early), Quicken Corpse at 3 and Infuse Undead at 4.",
+        "page": 40
+      }
+    },
+    {
+      "id": "septemi",
+      "name": "Septemi",
+      "nickname": "The Passionate",
+      "parentClans": [],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 42
+      },
+      "summary": "Open to any clan, though all were Daeva until recent decades. Christian vampires founded in the Hundred Years' War who call the Lancea et Sanctum's teaching a lie, undo its Theban curses and are hunted by it. In-clan Disciplines are Abjurism, Majesty and the two your clan shares with other clans.",
+      "disciplines": [
+        "abjurism",
+        "majesty"
+      ],
+      "bane": {
+        "name": "The Virtuous Curse",
+        "summary": "You keep your mortal Virtue but gain nothing from it. Whenever you pass up a chance to fulfil it that would have earned Willpower, roll 10 - Humanity dice and lose one Willpower point per success. If you haven't fulfilled it by Sunday night, the next such roll has 9-again. Once you fulfil it, the bane can't affect you again that chapter.",
+        "page": 43
+      },
+      "favoredAttributes": [
+        "dexterity",
+        "resolve"
+      ],
+      "gift": {
+        "name": "Abjurism",
+        "summary": "The bloodline's own Discipline, which wards you against supernatural powers and lets you suppress or dispel them with Willpower.",
+        "page": 44
+      },
+      "clanDisciplinesExcept": [
+        "auspex",
+        "dominate",
+        "majesty",
+        "nightmare",
+        "protean"
+      ]
+    },
+    {
+      "id": "taifa",
+      "name": "Taifa",
+      "nickname": "Chroniclers",
+      "parentClans": [
+        "gangrel"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 46
+      },
+      "summary": "Gangrel born in Muslim Iberia who champion art, science and civilisation and tell its stories, keeping the Beast for behind closed doors. They gather in numbers wherever they settle.",
+      "disciplines": [
+        "animalism",
+        "majesty",
+        "protean",
+        "resilience"
+      ],
+      "bane": {
+        "name": "The Fraternal Curse",
+        "summary": "Unless at least one other vampire is plainly present, or you know one is nearby, your Humanity counts as two dots lower for the Feral Curse. At zero, the pool to resist frenzy is a chance die.",
+        "page": 47
+      },
+      "favoredAttributes": [
+        "composure",
+        "manipulation"
+      ],
+      "gift": {
+        "name": "Oaths",
+        "summary": "Even outside the Invictus you can learn Invictus Oaths from other Taifa and swear them as liege: the Oath of Safe Travel, the Oath of Silence and the Notary Merit always, others if the Storyteller allows. Where an Oath uses Invictus Status and you have none, use your Bloodline Status.",
+        "page": 48
+      }
+    },
+    {
+      "id": "xiao",
+      "name": "Xiao",
+      "nickname": "Sirens",
+      "parentClans": [
+        "daeva"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 50
+      },
+      "summary": "Daeva descended from a Qing court official who tried to cure his clan's cravings and only deepened them. They chase strong emotion, stir it up in the living and feed on it.",
+      "disciplines": [
+        "celerity",
+        "majesty",
+        "nightmare",
+        "vigor"
+      ],
+      "bane": {
+        "name": "The Sensualist Curse",
+        "summary": "While you have a Bestial Triad Condition, the Daeva clan bane applies to every mortal you feed from, even one you've never fed from before. Your Composure also takes -1 on rolls to resist or contest mundane emotional coercion unless you spend Willpower to bolster it.",
+        "page": 52
+      },
+      "favoredAttributes": [
+        "presence",
+        "manipulation"
+      ],
+      "gift": {
+        "name": "Biting the Heart",
+        "summary": "Feeding from a mortal in the grip of strong emotion gives one extra Vitae with no extra damage, once per feeding until the victim heals; take someone from one emotional extreme to its opposite in a scene and you gain two. This also lets you drink blood too weak for your Blood Potency without spending Willpower, as long as you do at least one lethal damage. You also gain a free dot of the Touchstone Merit on joining, which must be a mortal (an Experience instead if you already have five dots).",
+        "page": 52
+      }
+    },
+    {
+      "id": "zelani",
+      "name": "Zelani",
+      "nickname": "The Blessed",
+      "parentClans": [
+        "daeva"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 54
+      },
+      "summary": "Daeva with uncanny good luck, founded by the Carthian \"Lucky\" Lorna Zelani and now recruiting Daeva in every covenant, many of them blood bound to her. Nobody knows what the bloodline is being gathered for.",
+      "disciplines": [
+        "auspex",
+        "celerity",
+        "majesty",
+        "vigor"
+      ],
+      "bane": {
+        "name": "The Threshold Curse",
+        "summary": "You can't enter a private human home, hotel rooms included, without the uncoerced permission of its rightful occupants, and supernatural powers can't obtain it. If you enter uninvited or are forced in, you face a breaking point at your current Humanity with no Beat: succeed and you may stay, fail and you lose Humanity as usual and must resist fear frenzy. Vampires' havens, ghouls' homes and public places are exempt.",
+        "page": 55
+      },
+      "favoredAttributes": [
+        "dexterity",
+        "wits"
+      ],
+      "gift": {
+        "name": "Serendipity",
+        "summary": "You can learn the Serendipity Devotions, which bend luck and timing your way: Guided Steps, Perfect Timing, Prescience and Stars in Alignment.",
+        "page": 56
+      }
+    },
+    {
+      "id": "zelani-lucky-number-7",
+      "name": "Zelani (Lucky Number 7)",
+      "nickname": "The Blessed",
+      "parentClans": [
+        "daeva"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 57
+      },
+      "summary": "An optional take on the Zelani that ties them to Clan Akhud: Praestantia replaces Auspex among their Disciplines. Otherwise they are the Zelani of this book.",
+      "disciplines": [
+        "celerity",
+        "majesty",
+        "praestantia",
+        "vigor"
+      ],
+      "bane": {
+        "name": "The Threshold Curse",
+        "summary": "You can't enter a private human home, hotel rooms included, without the uncoerced permission of its rightful occupants, and supernatural powers can't obtain it. If you enter uninvited or are forced in, you face a breaking point at your current Humanity with no Beat: succeed and you may stay, fail and you lose Humanity as usual and must resist fear frenzy. Vampires' havens, ghouls' homes and public places are exempt.",
+        "page": 55
+      },
+      "favoredAttributes": [
+        "dexterity",
+        "wits"
+      ],
+      "gift": {
+        "name": "Serendipity",
+        "summary": "You can learn the Serendipity Devotions, which bend luck and timing your way: Guided Steps, Perfect Timing, Prescience and Stars in Alignment.",
+        "page": 56
+      },
+      "countsAs": "zelani"
+    },
+    {
+      "id": "agonistes",
+      "name": "Agonistes",
+      "nickname": "Polemicists",
+      "parentClans": [
+        "mekhet"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 75
+      },
+      "summary": "Mekhet historians who study torpor so that the memories it erases can be kept, though nobody is sure whether they guard the truth or rewrite it.",
+      "disciplines": [
+        "auspex",
+        "celerity",
+        "dominate",
+        "obfuscate"
+      ],
+      "favoredAttributes": [
+        "intelligence",
+        "composure"
+      ],
+      "bane": {
+        "name": "The Languorous Curse",
+        "summary": "As well as the Mekhet bane: when you enter torpor against your will, your Humanity counts as one dot lower and your Blood Potency as one dot higher, including for working out what it takes to wake you.",
+        "page": 75
+      },
+      "gift": {
+        "name": "Soma",
+        "summary": "You can wake a torpid vampire whose Blood Potency is equal to your own.",
+        "page": 75
+      }
+    },
+    {
+      "id": "anvari",
+      "name": "Anvari",
+      "nickname": "Pushers",
+      "parentClans": [
+        "daeva"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 75
+      },
+      "summary": "Daeva hooked on opiates, who can pass a drug's haze on to their victims with a touch and deal in the addiction that follows.",
+      "disciplines": [
+        "celerity",
+        "dominate",
+        "majesty",
+        "vigor"
+      ],
+      "favoredAttributes": [
+        "manipulation",
+        "wits"
+      ],
+      "bane": {
+        "name": "The Jonesing Curse",
+        "summary": "The Daeva bane applies from the first time you drink from a vessel, unless the victim is drugged with an opium-based narcotic. Feeding from Kindred doesn't trigger this.",
+        "page": 75
+      },
+      "gift": {
+        "name": "Nepenthe",
+        "summary": "Spend a Vitae and touch a mortal to reproduce the effect of a narcotic you have experienced yourself, inflicting a fitting Condition or Tilt (such as Addicted or Drugged) for the rest of the night.",
+        "page": 75
+      }
+    },
+    {
+      "id": "architects-of-the-monolith",
+      "name": "Architects of the Monolith",
+      "nickname": "Masons",
+      "parentClans": [
+        "ventrue"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 75
+      },
+      "summary": "Ventrue who treat the city itself as the tool of rule, planning its streets and ley lines to bind other Kindred in the service of a distant founder called the Carpenter.",
+      "disciplines": [
+        "auspex",
+        "dominate",
+        "obfuscate",
+        "resilience"
+      ],
+      "favoredAttributes": [
+        "intelligence",
+        "resolve"
+      ],
+      "bane": {
+        "name": "The Megalomaniacal Curse",
+        "summary": "Whenever you fail a contested or resisted action against someone you consider your inferior or of lower status, roll Humanity; on a failure you lose a point of Willpower. Mortals and ghouls always count as inferior.",
+        "page": 76
+      },
+      "gift": {
+        "name": "Gilded Cage",
+        "summary": "With at least one dot of Bloodline Status you can learn Gilded Cage, a form of Theban Sorcery, as an out-of-clan Discipline. Its own rituals are in False Gods: Ventrue; otherwise use ordinary Theban miracles with a change of trappings.",
+        "page": 76
+      }
+    },
+    {
+      "id": "baddacelli",
+      "name": "Baddacelli",
+      "nickname": "Morlocks",
+      "parentClans": [
+        "nosferatu"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 76
+      },
+      "summary": "Blind Nosferatu from beneath the earth who command sound instead of sight, mimicking any voice to keep even other Haunts afraid.",
+      "disciplines": [
+        "auspex",
+        "nightmare",
+        "obfuscate",
+        "vigor"
+      ],
+      "favoredAttributes": [
+        "composure",
+        "stamina"
+      ],
+      "bane": {
+        "name": "The Amaurotic Curse",
+        "summary": "Your Humanity dots cap every action that relies on sight, except Disciplines. In bright light the cap is half your Humanity, rounded up.",
+        "page": 76
+      },
+      "gift": {
+        "name": "Mimetismo",
+        "summary": "Spend a Vitae to imitate any one sound or voice perfectly for a scene; each new sound costs another Vitae. You also add your Auspex dots to rolls to track or pick out sounds.",
+        "page": 76
+      }
+    },
+    {
+      "id": "bohagande",
+      "name": "Bohagande",
+      "nickname": "Jonahs",
+      "parentClans": [
+        "gangrel"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 76
+      },
+      "summary": "Gangrel grifters who steal luck and hand out misfortune, shunned for it by Kindred and by fate alike.",
+      "disciplines": [
+        "animalism",
+        "protean",
+        "obfuscate",
+        "resilience"
+      ],
+      "favoredAttributes": [
+        "composure",
+        "wits"
+      ],
+      "bane": {
+        "name": "The Tainted Curse",
+        "summary": "When you have to convince someone who doesn't know you well that you are telling the truth, your Humanity caps the action unless you spend a Willpower.",
+        "page": 76
+      },
+      "gift": {
+        "name": "Sunnikuse",
+        "summary": "Spend a Willpower and touch a victim to curse them with bad luck for the rest of the night: they can't get an exceptional success on anything, and their Physical and Social Skill rolls lose any dice trick they would have had (8-again, 9-again, rote and the like). If the victim's player chooses to fail an affected contested action against you, the curse ends and they take a Beat.",
+        "page": 76
+      }
+    },
+    {
+      "id": "bron-bloodlines-the-resurrected",
+      "name": "Bron",
+      "nickname": "Fisher Kings",
+      "parentClans": [
+        "ventrue"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 77
+      },
+      "summary": "Ventrue of the British Isles whose founders drank from the Grail and lost their thrones for it. They wander as landless warriors and healers in other Kindred's service.",
+      "disciplines": [
+        "animalism",
+        "crochan-bloodlines-the-resurrected",
+        "dominate",
+        "resilience"
+      ],
+      "favoredAttributes": [
+        "presence",
+        "stamina"
+      ],
+      "bane": {
+        "name": "The Ronin Curse",
+        "summary": "You can never claim a domain. Once you hold any social influence over an area, your Touchstones count as attached one Humanity dot higher than usual while you are in it, and your detachment rolls take -1.",
+        "page": 77
+      },
+      "gift": {
+        "name": "Crochan",
+        "summary": "You can learn the Crochan Discipline, which belongs to the Bron alone.",
+        "page": 77
+      },
+      "countsAs": "bron"
+    },
+    {
+      "id": "bruja",
+      "name": "Bruja",
+      "nickname": "Rabble",
+      "parentClans": [
+        "gangrel"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 77
+      },
+      "summary": "Gangrel biker outlaws of the American Southwest, deep in drug running and extortion and kept at a distance by other Kindred.",
+      "disciplines": [
+        "animalism",
+        "protean",
+        "resilience",
+        "vigor"
+      ],
+      "favoredAttributes": [
+        "stamina",
+        "strength"
+      ],
+      "bane": {
+        "name": "The Indolent Curse",
+        "summary": "You must spend a Vitae before you can spend Willpower to hold off frenzy. This applies only to the first turn of resisting, and not to riding the wave.",
+        "page": 77
+      },
+      "gift": {
+        "name": "Hardcore",
+        "summary": "Devotions that require both Protean and Vigor cost you one Experience less (minimum 1), and your rolls to activate them have 9-again.",
+        "page": 77
+      }
+    },
+    {
+      "id": "carnival",
+      "name": "Carnival",
+      "nickname": "Freaks",
+      "parentClans": [
+        "daeva"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 77
+      },
+      "summary": "Daeva with twisted, pliable bodies who travel as a circus, holding a crowd's eyes while they rob it or feed on it.",
+      "disciplines": [
+        "celerity",
+        "majesty",
+        "nightmare",
+        "vigor"
+      ],
+      "favoredAttributes": [
+        "dexterity",
+        "presence"
+      ],
+      "bane": {
+        "name": "The Sideshow Curse",
+        "summary": "You suffer the Nosferatu clan bane, the Lonely Curse, as well as the Daeva bane.",
+        "page": 77
+      },
+      "gift": {
+        "name": "The Show",
+        "summary": "You gain the Double Jointed Merit free on joining. You can also spend a Vitae, as an instant action, to squeeze through any gap at least as large as your head, moving up to your Speed until you are out the other side.",
+        "page": 77
+      }
+    },
+    {
+      "id": "children-of-judas",
+      "name": "Children of Judas",
+      "nickname": "Suicide Kings",
+      "parentClans": [
+        "daeva"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 77
+      },
+      "summary": "Daeva who feed on guilt and grief, pushing mortals into sin and despair for the taste of it, even as far as suicide.",
+      "disciplines": [
+        "auspex",
+        "celerity",
+        "nightmare",
+        "vigor"
+      ],
+      "favoredAttributes": [
+        "manipulation",
+        "wits"
+      ],
+      "bane": {
+        "name": "The Grievous Curse",
+        "summary": "You are addicted to the blood of people feeling grief, remorse or regret. If you go more than Humanity nights without drinking from one, roll Resolve + Composure each time you rise, with a penalty equal to the nights you have gone without. On a failure you are Deprived until you feed from a suitable vessel.",
+        "page": 77
+      },
+      "gift": {
+        "name": "Despond",
+        "summary": "Spend a Vitae and roll Wits + Empathy to see a vision of a character's most recent breaking point. Like an Auspex vision it is usually symbolic; an exceptional success shows something more literal.",
+        "page": 77
+      }
+    },
+    {
+      "id": "duchagne",
+      "name": "Duchagne",
+      "nickname": "Bacchantes",
+      "parentClans": [
+        "daeva"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 77
+      },
+      "summary": "Daeva sensualists who came out of the French Revolution chasing ever sharper pleasures and pains to keep boredom away.",
+      "disciplines": [
+        "celerity",
+        "majesty",
+        "resilience",
+        "vigor"
+      ],
+      "favoredAttributes": [
+        "dexterity",
+        "presence"
+      ],
+      "bane": {
+        "name": "The Curse of Ennui",
+        "summary": "If you use the same dice pool twice or more in a row, the second and later rolls are capped by your Humanity. This covers successive rolls of an extended action and of a fight, but not supernatural powers.",
+        "page": 78
+      },
+      "gift": {
+        "name": "L'art licencieux",
+        "summary": "While feeding on a mortal, spend a Willpower to flood them with an illusory sensation of agony or bliss. They lose a point of Willpower and you gain two extra Vitae without doing any more damage.",
+        "page": 78
+      }
+    },
+    {
+      "id": "gethsemani",
+      "name": "Gethsemani",
+      "nickname": "Ecstatics",
+      "parentClans": [
+        "nosferatu"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 78
+      },
+      "summary": "Nosferatu marked with stigmata, who take their pain as God's favour and draw strength from the suffering of the sinners they torment.",
+      "disciplines": [
+        "nightmare",
+        "obfuscate",
+        "vigor",
+        "resilience"
+      ],
+      "favoredAttributes": [
+        "stamina",
+        "strength"
+      ],
+      "bane": {
+        "name": "The Stigmatist Curse",
+        "summary": "When you rise each night, spend extra Vitae equal to half your Blood Potency, rounded up, or stigmata open in your flesh. They do no damage and heal in daysleep, but they are ugly and hard to hide: your Humanity counts as one dot lower for the Nosferatu bane.",
+        "page": 78
+      },
+      "gift": {
+        "name": "Stigmatica",
+        "summary": "Once per night, when you feed from a mortal who has lethal wounds equal to their Size that weren't caused by feeding, spend a Willpower to add half their Stamina dots, rounded up, to one of your Physical Attributes for the rest of the night.",
+        "page": 78
+      }
+    },
+    {
+      "id": "gulikan",
+      "name": "Gulikan",
+      "nickname": "Perfumers",
+      "parentClans": [
+        "daeva"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 78
+      },
+      "summary": "Daeva who live through the sense of smell, reading secrets in a scent and selling other Kindred perfumes laced with the power of the Blood.",
+      "disciplines": [
+        "auspex",
+        "celerity",
+        "majesty",
+        "vigor"
+      ],
+      "favoredAttributes": [
+        "manipulation",
+        "wits"
+      ],
+      "bane": {
+        "name": "The Aromatic Curse",
+        "summary": "On joining you gain the equivalent of the Blood of the Unwilling bane, except that what matters is not consent but scent: the vessel must be anointed with your favoured fragrance. Agree one with the Storyteller that is neither trivial to get nor too limiting.",
+        "page": 78
+      },
+      "gift": {
+        "name": "Ortam",
+        "summary": "Spend a Vitae and a Willpower to distil a Discipline you know into a perfume or other scented medium. For that night the wearer can use the first dot of that Discipline. Each preparation can be used once.",
+        "page": 78
+      }
+    },
+    {
+      "id": "khaibit",
+      "name": "Khaibit",
+      "nickname": "Asps",
+      "parentClans": [
+        "mekhet"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 78
+      },
+      "summary": "Mekhet with darkness in their Vitae who find vessels for masters in the Circle of the Crone, a cover for their true work of hunting unseen things and the Strix.",
+      "disciplines": [
+        "auspex",
+        "celerity",
+        "obfuscate",
+        "vigor"
+      ],
+      "favoredAttributes": [
+        "strength",
+        "wits"
+      ],
+      "bane": {
+        "name": "The Aten's Curse",
+        "summary": "When you meet extremely bright light, roll Humanity or suffer the Blinded Tilt in both eyes for the scene.",
+        "page": 78
+      },
+      "gift": {
+        "name": "Obtenebration",
+        "summary": "Spend a Vitae to coat your weapons in shadow. They do +1 lethal damage to corporeal beings, vampires included, and against ephemeral entities and Strix you add your Blood Potency as a weapon bonus to successful attacks. In addition, whenever your bloodline bane isn't affecting you, you can't be possessed.",
+        "page": 78
+      }
+    },
+    {
+      "id": "kuufukuji",
+      "name": "Kuufukuji",
+      "nickname": "The Hungry",
+      "parentClans": [
+        "mekhet"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 78
+      },
+      "summary": "Mekhet ascetics who starve the Beast with harsh fasts and turn the focus it gives them to work as martial artists, assassins and enforcers.",
+      "disciplines": [
+        "animalism",
+        "auspex",
+        "celerity",
+        "obfuscate"
+      ],
+      "favoredAttributes": [
+        "composure",
+        "wits"
+      ],
+      "bane": {
+        "name": "The Abstemious Curse",
+        "summary": "If you drink more Vitae in a night than your Humanity minus your Blood Potency, spend a Willpower or gain the Tempted Condition, which worsens with each feeding after that unless you spend Willpower again. If the Tempted penalty passes five, you must resist frenzy. If your Blood Potency equals or exceeds your Humanity, you can take only one Vitae a night before the curse applies.",
+        "page": 79
+      },
+      "gift": {
+        "name": "Shihai",
+        "summary": "As long as you haven't fed tonight, you can deal a point of lethal damage to yourself to hold off hunger frenzy as if you had spent a Willpower.",
+        "page": 79
+      }
+    },
+    {
+      "id": "macellarius",
+      "name": "Macellarius",
+      "nickname": "Gourmands",
+      "parentClans": [
+        "ventrue"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 79
+      },
+      "summary": "Ventrue who claim descent from Roman Kindred and feast on their victims' flesh as well as their blood, their bodies swelling as their appetites grow.",
+      "disciplines": [
+        "animalism",
+        "dominate",
+        "resilience",
+        "vigor"
+      ],
+      "favoredAttributes": [
+        "resolve",
+        "stamina"
+      ],
+      "bane": {
+        "name": "The Fleshly Curse",
+        "summary": "You gain a point of Size for every even-numbered dot of Blood Potency. It is dead bulk, as fat or grotesque muscle, and adds no Health or other benefit. Your Size can't pass the higher of 10 minus Humanity or 5 (6 with the Giant Merit).",
+        "page": 79
+      },
+      "gift": {
+        "name": "Gustus",
+        "summary": "When you feed violently, spend a Willpower to eat the victim's flesh and gain double the Vitae. A Kindred victim takes your successes in damage and a mortal takes double the usual damage. It also doubles the limit your Blood Potency sets on violent feeding.",
+        "page": 79
+      }
+    },
+    {
+      "id": "malkovians",
+      "name": "Malkovians",
+      "nickname": "The Moonstruck",
+      "parentClans": [
+        "ventrue"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 79
+      },
+      "summary": "Ventrue given over to delusion, whose skewed sight still shows them truths that other Kindred are unwise to ignore.",
+      "disciplines": [
+        "auspex",
+        "dominate",
+        "obfuscate",
+        "resilience"
+      ],
+      "favoredAttributes": [
+        "manipulation",
+        "presence"
+      ],
+      "bane": {
+        "name": "The Fatuous Curse",
+        "summary": "After every breaking point, roll Humanity. On a failure you gain the Delusional Condition about a recent event. It fades unresolved after Blood Potency nights, and this bane can't give you another until it has.",
+        "page": 79
+      },
+      "gift": {
+        "name": "Weird Insight",
+        "summary": "You gain the Dream Visions Merit free, ignoring its clan prerequisite. Once per story you can also ask a Dream Visions question that the Storyteller may not answer with \"maybe\", but doing so gives you the Broken Condition.",
+        "page": 79
+      },
+      "meritAccess": [
+        {
+          "merits": [
+            "dream-visions"
+          ],
+          "inPlaceOf": "mekhet"
+        }
+      ]
+    },
+    {
+      "id": "melissidae",
+      "name": "Melissidae",
+      "nickname": "Queens",
+      "parentClans": [
+        "ventrue"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 79
+      },
+      "summary": "Ventrue who model their rule on the beehive, gathering blood-bound mortal drones into hidden colonies of their own.",
+      "disciplines": [
+        "animalism",
+        "auspex",
+        "dominate",
+        "resilience"
+      ],
+      "favoredAttributes": [
+        "manipulation",
+        "presence"
+      ],
+      "bane": {
+        "name": "The Autophobic Curse",
+        "summary": "You must have at least one blood-bound mortal with you during all your waking hours. Without one, roll Humanity at the start of each scene; on a failure you are Distracted until you can summon one.",
+        "page": 79
+      },
+      "gift": {
+        "name": "Hivemind",
+        "summary": "You get +2 when using Animalism on insects, and a swarm counts as a single animal, so you can command a whole hive even if you see only a few of its members. In exchange, Feral Whispers costs you a Vitae on any other kind of creature. You also gain the Honey Trap Merit free.",
+        "page": 79
+      }
+    },
+    {
+      "id": "morbus-bloodlines-the-resurrected",
+      "name": "Morbus",
+      "nickname": "The Infected",
+      "parentClans": [
+        "mekhet"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 79
+      },
+      "summary": "Mekhet who thrive only on diseased blood, so that their herds become sources of outbreaks. Other Kindred use them as a weapon against rivals' herds. This version has no Cachexy Discipline: its gift of that name is a single inherent power.",
+      "disciplines": [
+        "animalism",
+        "auspex",
+        "celerity",
+        "obfuscate"
+      ],
+      "favoredAttributes": [
+        "stamina",
+        "wits"
+      ],
+      "bane": {
+        "name": "The Pathological Curse",
+        "summary": "Each night, the total Vitae you can take from mortals who aren't suffering from a disease is limited to your Humanity dots.",
+        "page": 80
+      },
+      "gift": {
+        "name": "Cachexy",
+        "summary": "You can tell at a glance whether someone is sick. Spend a Vitae to make a diseased human's illness flare up, inflicting a fitting Tilt with a further -2 modifier for 1 + Blood Potency turns; the victim gets no resistance.",
+        "page": 80
+      },
+      "countsAs": "morbus"
+    },
+    {
+      "id": "morotrophians",
+      "name": "Morotrophians",
+      "nickname": "Monks",
+      "parentClans": [
+        "nosferatu"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 80
+      },
+      "summary": "Nosferatu administrators who shelter inside institutions and rule them through procedure, spreading the dread of faceless bureaucracy.",
+      "disciplines": [
+        "dominate",
+        "nightmare",
+        "obfuscate",
+        "vigor"
+      ],
+      "favoredAttributes": [
+        "composure",
+        "manipulation"
+      ],
+      "bane": {
+        "name": "The Sheltered Curse",
+        "summary": "When you work alone, or outside a building that could count as part of an organised institution, your Humanity caps your dice pools and you can't use your bloodline gift.",
+        "page": 80
+      },
+      "gift": {
+        "name": "Institutionalize",
+        "summary": "A few moments of watching always tells you where a person stands in any pecking order. You can also spend a Willpower to plant one Mesmerize command in a room: mortals who enter must obey it, under that power's usual rules.",
+        "page": 80
+      }
+    },
+    {
+      "id": "nelapsi",
+      "name": "Nelapsi",
+      "nickname": "Gluttons",
+      "parentClans": [
+        "daeva"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 80
+      },
+      "summary": "Insatiable Daeva who stir up lust and terror across a domain to hide how much they feed; they are said to have two hearts.",
+      "disciplines": [
+        "celerity",
+        "majesty",
+        "nightmare",
+        "vigor"
+      ],
+      "favoredAttributes": [
+        "dexterity",
+        "stamina"
+      ],
+      "bane": {
+        "name": "The Excessive Curse",
+        "summary": "When you rise each evening, roll Humanity. On a failure, waking costs you Vitae equal to your Blood Potency on top of the usual cost.",
+        "page": 80
+      },
+      "gift": {
+        "name": "Shadow Heart",
+        "summary": "You can't be staked.",
+        "page": 80
+      }
+    },
+    {
+      "id": "noctuku",
+      "name": "Noctuku",
+      "nickname": "Bogeymen",
+      "parentClans": [
+        "nosferatu"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 80
+      },
+      "summary": "Nosferatu who must eat living flesh as well as drink blood, feared by other Kindred as predators of their own kind.",
+      "disciplines": [
+        "nightmare",
+        "obfuscate",
+        "protean",
+        "vigor"
+      ],
+      "favoredAttributes": [
+        "stamina",
+        "strength"
+      ],
+      "bane": {
+        "name": "The Devouring Curse",
+        "summary": "Every Humanity weeks you must eat a pound of flesh from a living vessel that meets your Blood Potency's feeding restrictions (you can spend Willpower to stomach lesser flesh, as with blood). If you don't, you gain the Tempted Condition, which worsens each night you go without and can be resolved only by eating live meat.",
+        "page": 80
+      },
+      "gift": {
+        "name": "Phagia",
+        "summary": "Your bite does aggravated damage with a -1 weapon modifier, though a successful attack always does at least one point. Eating fresh human flesh also gives you Vitae equal to Size, and you don't have to vomit it up.",
+        "page": 80
+      }
+    },
+    {
+      "id": "oberlochs",
+      "name": "Oberlochs",
+      "nickname": "The Kin",
+      "parentClans": [
+        "gangrel"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 80
+      },
+      "summary": "A backwoods Gangrel family whose bodies go on ageing after the Embrace, holed up in rural territory and hostile to anyone who comes near.",
+      "disciplines": [
+        "animalism",
+        "dominate",
+        "protean",
+        "resilience"
+      ],
+      "favoredAttributes": [
+        "composure",
+        "resolve"
+      ],
+      "bane": {
+        "name": "The Putrefying Curse",
+        "summary": "Any Physical action that isn't boosted by Physical Intensity takes a penalty of half your Blood Potency, rounded up. A successful Humanity roll shakes this off for a scene, but you get only one attempt.",
+        "page": 80
+      },
+      "gift": {
+        "name": "And Stay Out",
+        "summary": "Inside your own territory, add half your Blood Potency, rounded up, to Intimidation rolls, and the effects of Disciplines you use there last twice as long.",
+        "page": 80
+      }
+    },
+    {
+      "id": "qedeshah",
+      "name": "Qedeshah",
+      "nickname": "Hierodules",
+      "parentClans": [
+        "mekhet"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 81
+      },
+      "summary": "Mekhet priestesses who see themselves as mothers to Kindred and kine and Embrace freely in defiance of the Second Tradition, which gets them hunted.",
+      "disciplines": [
+        "auspex",
+        "celerity",
+        "majesty",
+        "obfuscate"
+      ],
+      "favoredAttributes": [
+        "intelligence",
+        "presence"
+      ],
+      "bane": {
+        "name": "The Unbearable Curse",
+        "summary": "Roll Humanity to give a mortal the Kiss. On a failure your bite is only painful, and you must feed violently unless the vessel is strapped down or is willing and able to endure it.",
+        "page": 81
+      },
+      "gift": {
+        "name": "Embrocation",
+        "summary": "You can feed on a subject's wounds instead of their blood. Each turn of feeding moves one point of damage, the most severe first, from them to you, taking no blood and doing no harm. You can't heal that damage until you stop feeding, and Resilience can't reduce it. Feeding this way causes no blood addiction or Vinculum and isn't subject to your bloodline bane.",
+        "page": 81
+      }
+    },
+    {
+      "id": "rakshasa",
+      "name": "Rakshasa",
+      "nickname": "Demons",
+      "parentClans": [
+        "nosferatu"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 81
+      },
+      "summary": "Monstrous Nosferatu warriors who claim descent from the Asuras and work around the world smuggling Kindred who need to disappear.",
+      "disciplines": [
+        "nightmare",
+        "obfuscate",
+        "protean",
+        "vigor"
+      ],
+      "favoredAttributes": [
+        "presence",
+        "strength"
+      ],
+      "bane": {
+        "name": "The Diabolic Curse",
+        "summary": "You suffer the equivalent of the Gangrel clan bane for frenzies provoked by anger or hunger. The Nosferatu bane is also worse for you: you can never pass as human without Obfuscate.",
+        "page": 81
+      },
+      "gift": {
+        "name": "Hell Beast",
+        "summary": "On joining you gain the Pack Alpha Merit (ignoring its clan prerequisite) and the Unsettling Gaze Merit, both free.",
+        "page": 81
+      },
+      "meritAccess": [
+        {
+          "merits": [
+            "pack-alpha"
+          ],
+          "inPlaceOf": "gangrel"
+        }
+      ]
+    },
+    {
+      "id": "rotgrafen",
+      "name": "Rotgrafen",
+      "nickname": "Sea Kings",
+      "parentClans": [
+        "ventrue"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 81
+      },
+      "summary": "Ventrue sea raiders sworn to Loki, sailing as pirates and mercenaries with salt water in their Vitae.",
+      "disciplines": [
+        "animalism",
+        "dominate",
+        "protean",
+        "resilience"
+      ],
+      "favoredAttributes": [
+        "resolve",
+        "strength"
+      ],
+      "bane": {
+        "name": "The Pyrophobic Curse",
+        "summary": "If none of your Touchstones is attached, you lose 10-again on every action when threatened by fire, except actions to flee it. With no Touchstones left at all, merely seeing a flame or smelling smoke is enough to set off frenzy, though you can still try to ride the wave.",
+        "page": 81
+      },
+      "gift": {
+        "name": "Rime of Salt",
+        "summary": "Weapons you manifest with Protean sting with salt: a victim's next Physical action takes -2 from the pain. You also never take environmental penalties to Physical actions for sailing in rough water.",
+        "page": 81
+      }
+    },
+    {
+      "id": "toreador",
+      "name": "Toreador",
+      "nickname": "Patrons",
+      "parentClans": [
+        "daeva"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 81
+      },
+      "summary": "Daeva artists and aesthetes, closer to human feeling than their clanmates and willing to spill blood for the sake of art.",
+      "disciplines": [
+        "celerity",
+        "dominate",
+        "majesty",
+        "vigor"
+      ],
+      "favoredAttributes": [
+        "dexterity",
+        "wits"
+      ],
+      "bane": {
+        "name": "The Rapturous Curse",
+        "summary": "When you come across something you find remarkable, such as a person with Striking Looks or a fine work of art, roll Humanity. On a failure your Social rolls with humans who aren't your Touchstones lose 10-again, and being dragged away from it risks frenzy at -2. Even once you are away, it stays on your mind until the scene ends.",
+        "page": 81
+      },
+      "gift": {
+        "name": "Artist's Soul",
+        "summary": "You gain the Taste Merit free if you meet its prerequisites. Choose Crafts or Expression: three successes are an exceptional success on your rolls with that Skill to create works of art.",
+        "page": 81
+      }
+    },
+    {
+      "id": "xiao-california",
+      "name": "Xiao (California)",
+      "nickname": "Ascended",
+      "parentClans": [
+        "daeva"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 82
+      },
+      "summary": "A Californian Daeva cult that rouses strong feelings in its victims in order to feel something itself, and grows rich and powerful on its following.",
+      "disciplines": [
+        "celerity",
+        "majesty",
+        "nightmare",
+        "vigor"
+      ],
+      "favoredAttributes": [
+        "manipulation",
+        "resolve"
+      ],
+      "bane": {
+        "name": "The Affectless Curse",
+        "summary": "Your Humanity caps mundane Empathy, Expression and Socialize rolls with mortals. The cap is applied before any of the usual penalties for dealing with humans.",
+        "page": 82
+      },
+      "gift": {
+        "name": "Kingjan",
+        "summary": "Once a night, feeding on a victim in the grip of strong emotion, such as a Condition from Majesty or Nightmare, gives you the Inspired Condition. Unless you spend a Willpower you also become Intoxicated, and resolving that earns no Beat. You can't use the gift again until both Conditions are resolved.",
+        "page": 82
+      }
+    },
+    {
+      "id": "yagnatia",
+      "name": "Yagnatia",
+      "nickname": "Boyars",
+      "parentClans": [
+        "nosferatu"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 82
+      },
+      "summary": "Nosferatu nobility of Kievan Rus, born of a witch-goddess's curse on a prince and in exile since the Russian Revolution, who keep the old pagan magic.",
+      "disciplines": [
+        "dominate",
+        "nightmare",
+        "obfuscate",
+        "vigor"
+      ],
+      "favoredAttributes": [
+        "composure",
+        "presence"
+      ],
+      "bane": {
+        "name": "The Curse of Afanasiia",
+        "summary": "If you try to Embrace without permission from one of your elders, the Storyteller rolls 10 minus your Humanity dice. On a failure the Embrace goes ahead and costs you a Humanity dot as usual. On a success the fledgling rots away and dies; on an exceptional success the victim becomes a Nosferatu draugr. The bane also applies to uplifting a revenant, but not to creating one.",
+        "page": 82
+      },
+      "gift": {
+        "name": "The Old Gods' Favor",
+        "summary": "With at least one dot of Status in the bloodline you can learn Crúac as an out-of-clan Discipline, and you gain a free rite with each dot.",
+        "page": 82
+      }
+    },
+    {
+      "id": "ankou-bloodlines-the-resurrected",
+      "name": "Ankou",
+      "nickname": "Guardians",
+      "parentClans": [
+        "mekhet"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 83
+      },
+      "summary": "Mekhet executioners bound by a code of death, culling killers, ghouls and Kindred who meddle with the living, and hunting VII and the Strix. This is Night Horrors: Spilled Blood's bloodline with this book's changes.",
+      "disciplines": [
+        "auspex",
+        "celerity",
+        "obfuscate",
+        "vigor"
+      ],
+      "bane": {
+        "name": "The Distanced Curse",
+        "summary": "When you try to regain Willpower from your Mask, roll Humanity; on a failure you get nothing."
+      },
+      "favoredAttributes": [
+        "composure",
+        "intelligence"
+      ],
+      "countsAs": "ankou",
+      "gift": {
+        "name": "Fear the Reaper",
+        "summary": "Watch someone for a few moments and you know whether their Integrity or Humanity is lower than, equal to or higher than your Humanity. When you kill someone whose rating is at least two dots below yours, the detachment roll that follows gains +2.",
+        "page": 83
+      }
+    },
+    {
+      "id": "icelus-bloodlines-the-resurrected",
+      "name": "Icelus",
+      "nickname": "Auditors",
+      "parentClans": [
+        "mekhet",
+        "ventrue"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 83
+      },
+      "summary": "A dream-therapy foundation of Mekhet and Ventrue who hypnotise patients and feed on their dreams, closely backed by the Ordo Dracul. This is Night Horrors: Spilled Blood's bloodline with this book's changes.",
+      "disciplines": [
+        "auspex",
+        "dominate",
+        "obfuscate",
+        "resilience"
+      ],
+      "bane": {
+        "name": "The Hypnotic Curse",
+        "summary": "On top of the clan bane: when you fail a breaking point, roll Humanity or become Mesmerized, which anyone can exploit as if you'd been Mesmerized by Dominate.",
+        "page": 83
+      },
+      "meritAccess": [
+        {
+          "merits": [
+            "dream-visions"
+          ],
+          "inPlaceOf": "mekhet"
+        }
+      ],
+      "favoredAttributes": [
+        "intelligence",
+        "resolve"
+      ],
+      "countsAs": "icelus"
+    },
+    {
+      "id": "jharana-bloodlines-the-resurrected",
+      "name": "Jharana",
+      "nickname": "Menders",
+      "parentClans": [
+        "daeva"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 83
+      },
+      "summary": "Daeva who were Stigmatics in life, serving and interpreting the God-Machine and easing the Radio Sickness its messages cause. This is Night Horrors: Spilled Blood's bloodline with this book's changes.",
+      "disciplines": [
+        "auspex",
+        "dead-signal-bloodlines-the-resurrected",
+        "celerity",
+        "vigor"
+      ],
+      "bane": {
+        "name": "The Omen Curse",
+        "summary": "You keep the Daeva bane as well. Feeding on the same person more than once calls for a Humanity roll, and a failure gives a persistent Obsession with them; when a Humanity roll fails, the Storyteller decides whether the clan's curse or this one applies.",
+        "page": 83
+      },
+      "favoredAttributes": [
+        "intelligence",
+        "manipulation"
+      ],
+      "countsAs": "jharana"
+    },
+    {
+      "id": "liderc-bloodlines-the-resurrected",
+      "name": "Lidérc",
+      "nickname": "The Beloved",
+      "parentClans": [
+        "daeva"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 83
+      },
+      "summary": "Daeva who feed on the emotions they stir in their lovers and friends, draining willpower rather than blood. This is Night Horrors: Spilled Blood's bloodline with this book's changes.",
+      "disciplines": [
+        "celerity",
+        "majesty",
+        "obfuscate",
+        "vigor"
+      ],
+      "bane": {
+        "name": "The Devoted Curse",
+        "summary": "While Dependent from the clan bane, all your Touchstones together add only one die to detachment and you can regain only one Willpower defending them; if your love was a Touchstone, you lose it outright."
+      },
+      "favoredAttributes": [
+        "manipulation",
+        "presence"
+      ],
+      "countsAs": "liderc",
+      "gift": {
+        "name": "The Look",
+        "summary": "Gained on joining, with no Discipline needed. Spend a Willpower: for the scene, an exceptional success at stirring a mortal's emotions steals a Willpower from them as Vitae, or deals a lethal wound if they have none, once per person. Fulfilling the mortal's Vice, not your own Anchor, takes a second Willpower for another Vitae, or deals another lethal wound.",
+        "page": 83
+      }
+    },
+    {
+      "id": "nosoi-bloodlines-the-resurrected",
+      "name": "Nosoi",
+      "nickname": "Plague Doctors",
+      "parentClans": [
+        "gangrel"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 83
+      },
+      "summary": "Gangrel who cultivate herds of the chronically ill in hospitals and clinics, craving the taste of one particular blood-borne disease. This is Night Horrors: Spilled Blood's bloodline with this book's changes.",
+      "disciplines": [
+        "dominate",
+        "obfuscate",
+        "protean",
+        "resilience"
+      ],
+      "bane": {
+        "name": "The Calamitous Curse",
+        "summary": "Each night you can gain no more Vitae than your Humanity from blood that doesn't carry your favoured disease."
+      },
+      "favoredAttributes": [
+        "manipulation",
+        "stamina"
+      ],
+      "countsAs": "nosoi"
+    },
+    {
+      "id": "parliamentarians-bloodlines-the-resurrected",
+      "name": "Parliamentarians",
+      "nickname": "Hidebound",
+      "parentClans": [],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 83
+      },
+      "summary": "Carthian bureaucrats of any clan who win by outlasting everyone: endless procedure, exhaustive public denunciations and recruits groomed into agreement. They exist only inside the Carthian Movement. This is Night Horrors: Spilled Blood's bloodline with this book's changes.",
+      "disciplines": [
+        "animalism",
+        "auspex",
+        "celerity",
+        "majesty"
+      ],
+      "bane": {
+        "name": "The Ordered Curse",
+        "summary": "As well as your clan's bane: whenever your personal routine or order is disrupted, your Humanity dots cap every Social dice pool."
+      },
+      "requiredCovenant": "carthian-movement",
+      "favoredAttributes": [
+        "manipulation",
+        "resolve"
+      ],
+      "countsAs": "parliamentarians"
+    },
+    {
+      "id": "penumbrae-bloodlines-the-resurrected",
+      "name": "Penumbrae",
+      "nickname": "Seers, Seekers, Sleepers",
+      "parentClans": [],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 83
+      },
+      "summary": "Reclusive seers of the Circle of the Crone who blend Mekhet insight with Crúac to read the blood, consult torpid elders and walk through the dreams of sleeping Kindred. This is Night Horrors: Spilled Blood's bloodline with this book's changes.",
+      "disciplines": [
+        "auspex",
+        "celerity",
+        "cruac",
+        "vigor"
+      ],
+      "bane": {
+        "name": "The Somnolent Curse",
+        "summary": "As well as your clan's bane: torpor lasts as if your Humanity were reduced by your Crúac dots, and rousing you early costs an extra Vitae per Crúac dot. Waking from torpor or from Clotho's Skein leaves you with False Memories until your next daysleep."
+      },
+      "requiredCovenant": "circle-of-the-crone",
+      "favoredAttributes": [
+        "intelligence",
+        "stamina"
+      ],
+      "countsAs": "penumbrae"
+    },
+    {
+      "id": "scions-of-the-first-city-bloodlines-the-resurrected",
+      "name": "Scions of the First City",
+      "nickname": "Harbingers, Scions",
+      "parentClans": [],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 84
+      },
+      "summary": "An Invictus cult who see every city as one living Mother; they bond with their home city, hunt out its secrets and break whatever they think keeps it from perfection. This is Night Horrors: Spilled Blood's bloodline with this book's changes.",
+      "disciplines": [
+        "animalism",
+        "auspex",
+        "obfuscate",
+        "resilience"
+      ],
+      "bane": {
+        "name": "The Mother's Curse",
+        "summary": "As well as your clan's bane: away from a proper city (one of at least 10,000 people), every dice pool is capped at your Humanity dots. Stranded for good, you may adopt a new city."
+      },
+      "requiredCovenant": "invictus",
+      "favoredAttributes": [
+        "stamina",
+        "wits"
+      ],
+      "countsAs": "scions-of-the-first-city",
+      "gift": {
+        "name": "City Attunement",
+        "summary": "Gained on joining, with no prerequisite. Spend a Vitae and touch a building or street to bond with a city of at least 10,000 people for the night: your other Scion Devotions work there, you add your Blood Potency to Streetwise rolls, and you take no untrained penalty on them.",
+        "page": 84
+      }
+    },
+    {
+      "id": "vardyvle-bloodlines-the-resurrected",
+      "name": "Vardyvle",
+      "nickname": "Doppelgängers, Look-Stealers, Skin-Takers, Tiresias",
+      "parentClans": [
+        "ventrue"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 84
+      },
+      "summary": "Envious Ventrue who live their lost ambitions through mortals, borrowing the faces of those who have what they wanted and sometimes stealing their lives outright. This is Night Horrors: Spilled Blood's bloodline with this book's changes.",
+      "disciplines": [
+        "dominate",
+        "obfuscate",
+        "protean",
+        "resilience"
+      ],
+      "bane": {
+        "name": "The Covetous Curse",
+        "summary": "As well as the Ventrue bane: when you feed on someone who embodies your open or hidden desire, roll Humanity. On a failure you take one of their memories as your own (False Memories for a week); on a dramatic failure you also become Addicted to their blood."
+      },
+      "favoredAttributes": [
+        "manipulation",
+        "presence"
+      ],
+      "countsAs": "vardyvle",
+      "gift": {
+        "name": "Shapeshifting",
+        "summary": "Gained on joining, with no prerequisite. Spend 1 Vitae to copy as many features as you like from the last person you fed on, for a night; to do it again you must feed on them again. If they fulfil your secret desire, the change lasts a week.",
+        "page": 84
+      }
+    },
+    {
+      "id": "vilseduire-bloodlines-the-resurrected",
+      "name": "Vilseduire",
+      "nickname": "Tempters, Enablers, Devils",
+      "parentClans": [
+        "daeva",
+        "nosferatu"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 84
+      },
+      "summary": "A meeting of Daeva allure and Nosferatu horror: magnetic, depraved figures who draw cults of followers and drag mortals and Kindred alike into the worst parts of themselves. This is Night Horrors: Spilled Blood's bloodline with this book's changes.",
+      "disciplines": [
+        "celerity",
+        "majesty",
+        "nightmare",
+        "obfuscate"
+      ],
+      "bane": {
+        "name": "The Ablative Curse",
+        "summary": "When you cause a human victim to suffer a breaking point, roll Humanity. On a failure your Touchstones count as unattached until you next succeed at a detachment roll; if none was attached already, you gain a temporary bane of the Storyteller's choice until then instead.",
+        "page": 84
+      },
+      "favoredAttributes": [
+        "composure",
+        "manipulation"
+      ],
+      "countsAs": "vilseduire",
+      "gift": {
+        "name": "Dreadful Seducer",
+        "summary": "A Devotion that needs both Majesty and Nightmare costs you one Experience less, to a minimum of 1, and your rolls to use such Devotions have 9-again.",
+        "page": 84
+      }
+    },
+    {
+      "id": "bron-dark-eras-2-revised",
+      "name": "Bron (Dark Eras 2, revised)",
+      "nickname": "Hedge Knights",
+      "parentClans": [
+        "ventrue"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 82
+      },
+      "summary": "Ventrue whose blood was changed by old magic (the Grail, the Cauldron of Rebirth or the fae, depending on who tells it): knights and hermits who hunt the monsters of the wild and court the favor of the fae. This is Dark Eras 2's bloodline with this book's rewritten Crochan.",
+      "disciplines": [
+        "animalism",
+        "crochan-bloodlines-the-resurrected",
+        "dominate",
+        "resilience"
+      ],
+      "favoredAttributes": [
+        "stamina",
+        "presence"
+      ],
+      "bane": {
+        "name": "The Errant Curse",
+        "summary": "As well as the Ventrue bane: whenever your permanent Blood Potency changes, all your Touchstones come loose until you defend each attachment again. Each night, roll Humanity for every loose Touchstone; on a failure the Storyteller replaces it with a new one. The Touchstone that Sealing the Covenant makes is exempt."
+      },
+      "countsAs": "bron"
+    },
+    {
+      "id": "morbus-dark-eras-companion-revised",
+      "name": "Morbus (Dark Eras Companion, revised)",
+      "nickname": "The Afflicted",
+      "parentClans": [
+        "mekhet"
+      ],
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 82
+      },
+      "summary": "Mekhet who carry and spread disease, often passing themselves off as ordinary Shadows. This is the Dark Eras Companion's bloodline with this book's changes.",
+      "disciplines": [
+        "auspex",
+        "celerity",
+        "cachexy-bloodlines-the-resurrected",
+        "obfuscate"
+      ],
+      "bane": {
+        "name": "The Pathological Curse",
+        "summary": "Each night, the total Vitae you can take from mortals who aren't suffering from a disease is limited to your Humanity dots. You also keep the Mekhet bane.",
+        "page": 80
+      },
+      "countsAs": "morbus"
+    }
+  ],
+  "covenants": [
+    {
+      "id": "harbingers",
+      "name": "Harbingers",
+      "nickname": "Resurrectionists",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 70
+      },
+      "summary": "A small covenant of necromancer-scholars, formally the Harbingers of Thanatos, who hold that undeath is a slow dying and work to purge it from the Blood. Members with Status learn Thanatology, their form of Necromancy: rolled with Intelligence + Medicine, with a free rite for each dot, and without lengthening torpor. Casting one of its procedures, or benefiting from one, takes half the rite's dots, rounded up, from detachment rolls until the next scene."
+    }
+  ],
+  "disciplines": [
+    {
+      "id": "necromancy",
+      "name": "Necromancy",
+      "kind": "ritual",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 61
+      },
+      "summary": "Death magic drawn from the death that clings to every vampire. Anyone can learn it from a teacher, from death magic practised in life, or through a bloodline with its own form, always at the out-of-clan cost. A free rite comes with each dot only with Status in a bloodline or faction that practises it, or a Mentor who teaches it. Its dots add to Blood Potency for the length of torpor, to a limit of 10. An exceptional success can also leave you Sated; a dramatic failure leaves you Spooked.",
+      "powers": [],
+      "ritualRules": {
+        "humanity": "breakingPointAtSeven",
+        "castingCost": {
+          "vitae": {
+            "fixed": 2
+          },
+          "note": "With a material focus, which is kept; 1 Vitae with a sacrifice instead, which is lost"
+        },
+        "castingPool": {
+          "attribute": "resolve",
+          "skill": "occult",
+          "includesDiscipline": true
+        }
+      }
+    },
+    {
+      "id": "abjurism",
+      "name": "Abjurism",
+      "kind": "scaling",
+      "bloodline": "septemi",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 44
+      },
+      "summary": "The Septemi's ward against the supernatural: shrug off powers aimed at you, and suppress or dispel those at work around you.",
+      "powers": [
+        {
+          "id": "abjurism",
+          "name": "Abjurism",
+          "dots": [
+            1,
+            5
+          ],
+          "cost": {
+            "willpower": {
+              "fixed": 1
+            },
+            "optional": true,
+            "note": "The persistent effect is free; each active effect costs 1 Willpower"
+          },
+          "action": "instant",
+          "duration": "Permanent (persistent effect); by dots (active effects)",
+          "summary": "Persistent: add your Abjurism dots to any Resistance Attribute you use to contest, resist or otherwise oppose a rolled supernatural power aimed at you, Clashes of Wills included; if the power allows no resistance, its user's pool takes the dots as a penalty instead. You can reflexively drop this for a friendly power. Active: as an instant action, spend 1 Willpower to provoke a Clash of Wills that suppresses a supernatural effect within range of your Kindred senses, or 1 Willpower to do the same to a Manifestation Condition or an ephemeral being's Embodiment (not Shadow Form or Synthesis); you may pay for more than one in the same turn. Suppression lasts a turn per Blood Potency at one dot, a scene at two, a chapter (or a night per Blood Potency) at three, a story (or a month) at four and for good at five, or less if you choose. An effect whose own duration runs out while suppressed is dispelled, but an enchanted item can't be stripped permanently without five dots. A Manifestation Condition needs enough dots to cover its duration.",
+          "page": 44
+        }
+      ]
+    },
+    {
+      "id": "crochan-bloodlines-the-resurrected",
+      "name": "Crochan",
+      "kind": "scaling",
+      "bloodline": "bron",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 84
+      },
+      "summary": "The Grail's blessing in the blood: heal faster than your Blood Potency allows, mend others' wounds and old injuries, and deny healing to vampires who touch you.",
+      "powers": [
+        {
+          "id": "crochan-bloodlines-the-resurrected",
+          "name": "Crochan",
+          "dots": [
+            1,
+            5
+          ],
+          "cost": {
+            "vitae": {
+              "fixed": 1
+            },
+            "optional": true,
+            "note": "Persistent effects are free; each active effect costs 1 Vitae"
+          },
+          "action": "reflexive",
+          "duration": "Permanent (persistent effects); one turn (active effects)",
+          "summary": "Persistent: when healing wounds, your Blood Potency counts as higher by your Crochan dots, which raises the Vitae you can spend per turn; Vitae spent on anything else that turn counts against the raised limit. If that effective rating is above 10, the usual costs heal twice as much damage. Active, 1 Vitae each, and each effect only once per turn. First, heal a character you touch as though healing yourself, at Crochan's faster rate, including old injuries such as scars and lost eyes or limbs, at the cost of the damage that caused them. Second, heal your own aggravated damage without resting, spreading the Vitae over several turns, up to your Crochan dots in aggravated wounds per night. In both, the Vitae that activates the effect counts towards the healing cost. Third, for turns equal to your Crochan dots, any vampire who touches you can't heal with Vitae; other kinds of healing still work, and the effect doesn't stack on a victim already under it.",
+          "page": 84
+        }
+      ]
+    },
+    {
+      "id": "dead-signal-bloodlines-the-resurrected",
+      "name": "Dead Signal",
+      "kind": "powers",
+      "bloodline": "jharana",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 85
+      },
+      "summary": "Perceive the God-Machine's workings, ease or inflict the Radio Sickness Its messages cause, and at the last command one of Its angels.",
+      "powers": [
+        {
+          "id": "dead-signal-bloodlines-the-resurrected-analyze-signal",
+          "name": "Analyze Signal",
+          "dots": [
+            1,
+            1
+          ],
+          "cost": {},
+          "action": "instant",
+          "duration": "Scene",
+          "summary": "See who has Radio Sickness and how far it has progressed; a reflexive Intelligence + Occult roll identifies the omen that caused it. Examining a Stigmatic shows you in a short vision where their stigmata came from. You also recognise Infrastructure, angels and demons on sight, though not their true appearance, and a demon can still spoof this.",
+          "page": 85
+        },
+        {
+          "id": "dead-signal-bloodlines-the-resurrected-minor-repairs",
+          "name": "Minor Repairs",
+          "dots": [
+            2,
+            2
+          ],
+          "cost": {
+            "vitae": "varies",
+            "note": "1 Vitae per stage of Radio Sickness, point of damage or Tilt"
+          },
+          "action": "instant",
+          "summary": "You must first examine the subject with Analyze Signal, and touch them each turn you use this. Each Vitae lowers their Radio Sickness by one stage, to no less than stage one; it can't remove the Condition. Or, if they have Radio Sickness, each Vitae heals one point of bashing or lethal damage or ends one Personal Tilt, including wounds the Condition caused. A single Vitae relieves a Stigmatic's stigmata until the next sunset.",
+          "page": 85
+        },
+        {
+          "id": "dead-signal-bloodlines-the-resurrected-configure-receiver",
+          "name": "Configure Receiver",
+          "dots": [
+            3,
+            3
+          ],
+          "cost": {
+            "vitae": {
+              "fixed": 2
+            }
+          },
+          "action": "instant",
+          "dicePool": {
+            "attribute": "intelligence",
+            "skill": "science",
+            "includesDiscipline": true,
+            "resistance": "Resolve + Blood Potency"
+          },
+          "summary": "Give a victim the Radio Sickness Condition at stage one. You don't choose the task it demands of them. On an exceptional success you set the Condition's stage. On a dramatic failure you must resist your bloodline bane as if you had fed from the subject more than once.",
+          "page": 85
+        },
+        {
+          "id": "dead-signal-bloodlines-the-resurrected-receive-transmission",
+          "name": "Receive Transmission",
+          "dots": [
+            4,
+            4
+          ],
+          "cost": {
+            "vitae": {
+              "fixed": 2
+            },
+            "note": "Spent when you activate Analyze Signal"
+          },
+          "duration": "As long as Analyze Signal lasts",
+          "summary": "While Analyze Signal lasts, you see the true nature of any Infrastructure, angel or demon you can perceive. Roll Intelligence + Occult to learn its type in symbolic terms; each success also lets you ask a yes/no/maybe question about its purpose, or about a character's Radio Sickness, which the Storyteller answers truthfully. If you feed from someone with Radio Sickness in that time, you can take the Condition on at the same stage. They are free of it for Blood Potency nights; then it fades from you unresolved and returns to them, perhaps at a later stage. If you carry out the God-Machine's will first, both of you are cured, but only you earn a Beat.",
+          "page": 85
+        },
+        {
+          "id": "dead-signal-bloodlines-the-resurrected-broadcast",
+          "name": "Broadcast",
+          "dots": [
+            5,
+            5
+          ],
+          "cost": {
+            "vitae": {
+              "fixed": 1
+            },
+            "willpower": {
+              "fixed": 1
+            }
+          },
+          "action": "contested",
+          "duration": "Scene",
+          "dicePool": {
+            "attribute": "intelligence",
+            "skill": "occult",
+            "includesDiscipline": true,
+            "resistance": "Resistance + Rank"
+          },
+          "summary": "You must have Radio Sickness yourself, and use the Vitae to draw a third eye on your forehead. Success puts an angel under your command with a temporary mission: one that is present, or one from the same city chosen by the Storyteller, which arrives within a scene (the duration starts then). It obeys as if the God-Machine had spoken and holds no grudge afterwards unless you made it sabotage its own mission, though it may call on you later. If the mission isn't finished, spend a Willpower to renew the duration, never past the next sunrise; an exceptional success gives you the angel for the rest of the night. You can command only one angel at a time, and one that completes a mission for you can never be commanded again. On a dramatic failure, the angel becomes the instrument of the God-Machine's punishment.",
+          "page": 85
+        }
+      ]
+    },
+    {
+      "id": "cachexy-bloodlines-the-resurrected",
+      "name": "Cachexy",
+      "kind": "powers",
+      "bloodline": "morbus",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 82
+      },
+      "summary": "Sense, spread and worsen the diseases the vampire has carried. This is the Dark Eras Companion's Discipline with this book's change to Diagnose.",
+      "powers": [
+        {
+          "id": "cachexy-bloodlines-the-resurrected-diagnose",
+          "name": "Diagnose",
+          "dots": [
+            1,
+            1
+          ],
+          "cost": {
+            "vitae": {
+              "fixed": 1
+            },
+            "optional": true,
+            "note": "Only for the fuller reading"
+          },
+          "action": "instant",
+          "summary": "Sense who nearby carries a disease, including hidden infections, with no roll. Spend a Vitae for the extra detail an exceptional success would have given.",
+          "page": 82
+        },
+        {
+          "id": "cachexy-bloodlines-the-resurrected-contaminate",
+          "name": "Contaminate",
+          "dots": [
+            2,
+            2
+          ],
+          "cost": {
+            "vitae": {
+              "fixed": 1
+            },
+            "note": "Spilled on the object or area"
+          },
+          "action": "instant",
+          "duration": "One night",
+          "summary": "Taint an object or small area so that anyone touching it risks infection."
+        },
+        {
+          "id": "cachexy-bloodlines-the-resurrected-inflame",
+          "name": "Inflame",
+          "dots": [
+            3,
+            3
+          ],
+          "cost": {
+            "vitae": {
+              "fixed": 1
+            }
+          },
+          "action": "instant",
+          "dicePool": {
+            "attribute": "wits",
+            "skill": "survival",
+            "includesDiscipline": true,
+            "resistance": "- target's Stamina"
+          },
+          "summary": "Make a mortal's illness flare up, penalising their rolls for a few turns."
+        },
+        {
+          "id": "cachexy-bloodlines-the-resurrected-plague-bearer",
+          "name": "Plague-Bearer",
+          "dots": [
+            4,
+            4
+          ],
+          "cost": {
+            "vitae": {
+              "fixed": 1
+            },
+            "note": "Per turn"
+          },
+          "action": "instant",
+          "dicePool": {
+            "attribute": "intelligence",
+            "skill": "medicine",
+            "includesDiscipline": true
+          },
+          "summary": "Spread a chosen disease to people around the vampire, turn after turn."
+        },
+        {
+          "id": "cachexy-bloodlines-the-resurrected-accelerate-disease",
+          "name": "Accelerate Disease",
+          "dots": [
+            5,
+            5
+          ],
+          "cost": {
+            "willpower": {
+              "fixed": 1
+            }
+          },
+          "action": "instant",
+          "dicePool": {
+            "attribute": "wits",
+            "skill": "survival",
+            "includesDiscipline": true,
+            "resistance": "- target's Stamina"
+          },
+          "summary": "Drive a victim's disease to deal lethal damage within minutes; not on Kindred."
+        }
+      ]
+    }
+  ],
+  "devotions": [
+    {
+      "id": "dreams-of-the-many",
+      "name": "Dreams of the Many",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 9
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "auspex",
+          "minimum": 2
+        },
+        {
+          "kind": "bloodline",
+          "id": "alucinor"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 1
+        },
+        "note": "Optionally 1 Willpower as well"
+      },
+      "dicePool": null,
+      "action": "instant",
+      "requirement": "Once a night. The search takes a few minutes, during which you're insensate: no instant actions and no Defense.",
+      "experienceCost": 2,
+      "summary": "Find a sleeper in your city: anyone you know or have fed on, or with Wits + Investigation someone you've never met (a Clash of Wills against mental shielding). You see their dream, learn their true name and roughly where they rest, to within 2 square kilometres, would know them on sight, and can use Auspex, Nightmare and the other Insomnium Devotions on them. With the Willpower you're also Informed about their dreams and desires, once per victim per lunar month; against a vampire that takes Wits + Occult + Auspex vs. Resolve + Blood Potency."
+    },
+    {
+      "id": "blissful-sleep",
+      "name": "Blissful Sleep",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 10
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "auspex",
+          "minimum": 2
+        },
+        {
+          "kind": "bloodline",
+          "id": "alucinor"
+        },
+        {
+          "kind": "other",
+          "text": "Dreams of the Many"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 1
+        }
+      },
+      "dicePool": {
+        "attribute": "manipulation",
+        "skill": "occult",
+        "discipline": "auspex",
+        "resistance": "Resolve + Blood Potency"
+      },
+      "action": "reflexive",
+      "duration": "One night per dot of Blood Potency",
+      "requirement": "You must be studying the victim with Dreams of the Many.",
+      "experienceCost": 2,
+      "summary": "The victim gains the equivalent of Dream Visions, which succeeds automatically once a night: when you trigger it in their presence, or when they spend a Willpower, if they've worked out what is happening. Study them again with Dreams of the Many or Lay Open the Mind to learn the question and its answer. An exceptional success lets you trigger it twice a night."
+    },
+    {
+      "id": "chain-the-enslumbered-mind",
+      "name": "Chain the Enslumbered Mind",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 10
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "nightmare",
+          "minimum": 2
+        },
+        {
+          "kind": "bloodline",
+          "id": "alucinor"
+        },
+        {
+          "kind": "other",
+          "text": "Dreams of the Many"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 2
+        }
+      },
+      "dicePool": {
+        "attribute": "manipulation",
+        "skill": "intimidation",
+        "discipline": "nightmare",
+        "resistance": "Composure + Blood Potency"
+      },
+      "action": "contested",
+      "requirement": "You must be studying the victim with Dreams of the Many.",
+      "experienceCost": 2,
+      "summary": "Send the victim a vivid nightmare about a person or group you choose, leaving them Paranoid about it. While the Condition lasts, add your Nightmare dots to any action that uses that fear against them. On an exceptional success it lasts a week per dot of your Blood Potency."
+    },
+    {
+      "id": "lucid-dreaming",
+      "name": "Lucid Dreaming",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 11
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "nightmare",
+          "minimum": 2
+        },
+        {
+          "kind": "bloodline",
+          "id": "alucinor"
+        },
+        {
+          "kind": "other",
+          "text": "Dreams of the Many"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 1
+        }
+      },
+      "dicePool": {
+        "attribute": "manipulation",
+        "skill": "expression",
+        "discipline": "nightmare",
+        "resistance": "Composure + Blood Potency"
+      },
+      "action": "contested",
+      "requirement": "You must be studying the victim with Dreams of the Many.",
+      "experienceCost": 2,
+      "summary": "Make yourself the centre of the victim's dream, which they recall only hazily unless they meet you. A pleasant dream leaves them Swooning for you, an unpleasant one Scarred; while that Condition lasts, three successes count as exceptional when you use Auspex or Nightmare on them. On an exceptional success you can also leave them Spooked, with you as what fascinates them."
+    },
+    {
+      "id": "travails-of-morpheus",
+      "name": "Travails of Morpheus",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 11
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "nightmare",
+          "minimum": 2
+        },
+        {
+          "kind": "bloodline",
+          "id": "alucinor"
+        },
+        {
+          "kind": "other",
+          "text": "Dreams of the Many"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 2
+        }
+      },
+      "dicePool": {
+        "attribute": "manipulation",
+        "skill": "empathy",
+        "discipline": "nightmare",
+        "resistance": "Composure + Blood Potency"
+      },
+      "action": "contested",
+      "duration": "One night per dot of Blood Potency",
+      "requirement": "You must be studying the victim with Dreams of the Many.",
+      "experienceCost": 2,
+      "summary": "Give the victim a recurring nightmare with a simple hidden meaning you choose, true or not, which can't be a command. They're Lethargic at the start of each day, and the meaning counts as soft leverage in Social maneuvering; if they accept your reading of it, they become Leveraged as Lethargic resolves. On an exceptional success your impression counts one level better."
+    },
+    {
+      "id": "home-ground",
+      "name": "Home Ground",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 15
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "protean",
+          "minimum": 2
+        },
+        {
+          "kind": "discipline",
+          "id": "resilience",
+          "minimum": 1
+        },
+        {
+          "kind": "other",
+          "text": "Annunaku, or taught by an Annunaku whose Vitae you drink"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 2
+        }
+      },
+      "dicePool": null,
+      "action": "none",
+      "duration": "One night",
+      "requirement": "You rested the previous day in your Unmarked Grave, marked with the Vitae spent.",
+      "experienceCost": 2,
+      "summary": "From when you rise, within twice your Blood Potency in kilometres of the resting place, add your Protean dots to any situational modifier the surroundings give your Physical actions, raising a bonus or offsetting a penalty. While in that area you can reflexively spend a Vitae to ignore an Environmental Tilt for a turn."
+    },
+    {
+      "id": "master-of-the-demesne",
+      "name": "Master of the Demesne",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 15
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "animalism",
+          "minimum": 5
+        },
+        {
+          "kind": "discipline",
+          "id": "auspex",
+          "minimum": 3
+        },
+        {
+          "kind": "other",
+          "text": "Annunaku, or taught by an Annunaku whose Vitae you drink"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 3
+        },
+        "note": "On top of Lord of the Land's cost; then 1 Vitae each time you extend a Discipline"
+      },
+      "dicePool": null,
+      "action": "none",
+      "duration": "As Lord of the Land",
+      "requirement": "You are marking an area with Lord of the Land.",
+      "experienceCost": 4,
+      "summary": "While you stay inside the territory, spend a Vitae to use any of your Disciplines through a place or a member of your household there, mortal servants included, taking the power's usual action. Powers that rely on sight or eye contact, such as Auspex and Dominate, go through a servant or a fitting object like a portrait or statue. Physical Disciplines lend only their active effects."
+    },
+    {
+      "id": "voice-of-the-castle",
+      "name": "Voice of the Castle",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 15
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "animalism",
+          "minimum": 5
+        },
+        {
+          "kind": "other",
+          "text": "Annunaku, or taught by an Annunaku whose Vitae you drink"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "willpower": {
+          "fixed": 1
+        }
+      },
+      "dicePool": null,
+      "action": "reflexive",
+      "duration": "As long as the blood bond lasts",
+      "requirement": "Spend the cost as you apply a blood bond to the victim.",
+      "experienceCost": 2,
+      "summary": "The thrall becomes addicted to your territory: the resting place from your bloodline gift, and any property you own. After nights away equal to their Stamina they're Deprived until they spend a full 24 hours there. The bond lasts only Blood Potency months instead of a year; feeding them again renews this only if you pay again, and giving them an ordinary bond ends it."
+    },
+    {
+      "id": "watching-the-bounds",
+      "name": "Watching the Bounds",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 15
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "auspex",
+          "minimum": 1
+        },
+        {
+          "kind": "discipline",
+          "id": "protean",
+          "minimum": 1
+        },
+        {
+          "kind": "discipline",
+          "id": "resilience",
+          "minimum": 1
+        },
+        {
+          "kind": "other",
+          "text": "Annunaku, or taught by an Annunaku whose Vitae you drink"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 2
+        },
+        "note": "Optionally 1 Willpower as well"
+      },
+      "dicePool": null,
+      "action": "none",
+      "duration": "One night",
+      "requirement": "You rested the previous day in your Unmarked Grave, marked with the Vitae spent.",
+      "experienceCost": 2,
+      "summary": "For 24 hours after you rise, you notice at once any supernatural power used within two kilometres of the resting place, even in daysleep. If whoever used it is inside a Safe Place or Feeding Grounds of yours in that area, spend a Willpower to lash out at the effect and try to break it, even one that couldn't normally be broken, adding the lowest of your Auspex, Protean and Resilience."
+    },
+    {
+      "id": "whispers-of-the-chamber",
+      "name": "Whispers of the Chamber",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 16
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "auspex",
+          "minimum": 3
+        },
+        {
+          "kind": "discipline",
+          "id": "protean",
+          "minimum": 1
+        },
+        {
+          "kind": "other",
+          "text": "Annunaku, or taught by an Annunaku whose Vitae you drink"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {},
+      "dicePool": {
+        "attribute": "wits",
+        "skill": "investigation",
+        "discipline": "auspex"
+      },
+      "action": "instant",
+      "duration": "One night",
+      "requirement": "You rested the previous day in your Unmarked Grave within the area. Only one successful use a night.",
+      "experienceCost": 2,
+      "summary": "Fix on an object or person: for the rest of the night you know its rough direction and whereabouts while it's within twice your Blood Potency in kilometres of your resting place, with a Clash of Wills against Obfuscate. Three successes count as exceptional if you studied it with Auspex in the past week, and an exceptional success gives its exact location. After a failure you can't try for the same subject until you've rested."
+    },
+    {
+      "id": "road-to-nowhere",
+      "name": "Road to Nowhere",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 20
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "dominate",
+          "minimum": 2
+        },
+        {
+          "kind": "discipline",
+          "id": "obfuscate",
+          "minimum": 2
+        },
+        {
+          "kind": "bloodline",
+          "id": "apollinaire"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 2
+        }
+      },
+      "dicePool": {
+        "attribute": "manipulation",
+        "skill": "expression",
+        "discipline": "obfuscate"
+      },
+      "action": "instant",
+      "duration": "One night",
+      "requirement": "Spill the Vitae at two roughly parallel doorways in sight of each other, no more than about five metres per dot of Blood Potency apart, with no other obvious exit between them.",
+      "experienceCost": 2,
+      "summary": "Anyone who passes through either doorway believes the two lead into each other and walks in circles between them. A victim who notices can break out with an instant Resolve + Blood Potency roll, penalised by your Obfuscate dots or your successes, whichever is higher; whoever has the highest traits rolls for a group. On an exceptional success, that attempt also costs a Willpower."
+    },
+    {
+      "id": "faking-it",
+      "name": "Faking It",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 37
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "majesty",
+          "minimum": 2
+        },
+        {
+          "kind": "discipline",
+          "id": "obfuscate",
+          "minimum": 1
+        },
+        {
+          "kind": "bloodline",
+          "id": "players"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 1
+        },
+        "note": "Optionally 1 Willpower as well, to affect Kindred and other supernatural beings"
+      },
+      "dicePool": null,
+      "action": "reflexive",
+      "duration": "Scene",
+      "experienceCost": 1,
+      "summary": "Name a Social Skill: for the scene, when an action using it fails you can reflexively try again with the same pool, up to Blood Potency times, though anything spent on the first try, such as Willpower, doesn't carry over. It works only on ordinary mortals unless you spend a Willpower on activation, which extends it to Kindred and anyone with a Supernatural Tolerance trait and may provoke a Clash of Wills. It never applies to Discipline activation rolls, but does to mundane actions a Discipline enhances."
+    },
+    {
+      "id": "maidens-aura",
+      "name": "Maiden's Aura",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 45
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "majesty",
+          "minimum": 1
+        },
+        {
+          "kind": "discipline",
+          "id": "abjurism",
+          "minimum": 1
+        },
+        {
+          "kind": "bloodline",
+          "id": "septemi"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "willpower": {
+          "fixed": 1
+        }
+      },
+      "dicePool": null,
+      "action": "instant",
+      "duration": "Scene",
+      "experienceCost": 1,
+      "summary": "For the scene, allies in the same immediate area, about a large room, gain the persistent protection of your Abjurism. It doesn't stack with another Septemi's aura or double your own Abjurism, but does stack with other magical protection."
+    },
+    {
+      "id": "aesop",
+      "name": "Aesop",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 49
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "majesty",
+          "minimum": 2
+        },
+        {
+          "kind": "bloodline",
+          "id": "taifa"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 1
+        }
+      },
+      "dicePool": null,
+      "action": "instant",
+      "duration": "Night",
+      "requirement": "You must tell a story you know or believe to be true.",
+      "experienceCost": 1,
+      "summary": "Up to Blood Potency + 1 listeners of your choice who hear the story to its end grasp its moral, and each gains a Willpower for living up to it before the night is out. If at least one does, you regain a Willpower in daysleep, once a day at most. You can't use it on the same person twice in a night."
+    },
+    {
+      "id": "scheherazade",
+      "name": "Scheherazade",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 49
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "majesty",
+          "minimum": 4
+        },
+        {
+          "kind": "bloodline",
+          "id": "taifa"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 2
+        }
+      },
+      "dicePool": {
+        "attribute": "presence",
+        "skill": "expression",
+        "discipline": "majesty",
+        "resistance": "Composure + Blood Potency (highest in the group)"
+      },
+      "action": "instant",
+      "duration": "Scene",
+      "experienceCost": 2,
+      "summary": "Hold an audience with a story. On a success, anyone who looks away or tries to act gains Distracted until they turn their attention back to you or the scene ends. It lasts only while you keep telling it, and ends with the scene regardless; an exceptional success lets it run a second scene. On a dramatic failure the crowd turns on you."
+    },
+    {
+      "id": "shackle-the-soul",
+      "name": "Shackle the Soul",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 53
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "majesty",
+          "minimum": 3
+        },
+        {
+          "kind": "discipline",
+          "id": "nightmare",
+          "minimum": 3
+        },
+        {
+          "kind": "bloodline",
+          "id": "xiao"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 1
+        },
+        "willpower": {
+          "fixed": 1
+        }
+      },
+      "dicePool": {
+        "attribute": "presence",
+        "skill": "expression",
+        "discipline": "majesty",
+        "resistance": "Composure + Blood Potency"
+      },
+      "action": "contested",
+      "duration": "Scene",
+      "experienceCost": 3,
+      "summary": "On a success, whenever you would have to control your emotions or resist rage or fear frenzy, mundane or supernatural, your victim's player rolls instead and you ignore the trigger. Humans who fail act violently or fearfully but won't commit a breaking point unless they want to; vampires frenzy as usual. An exceptional success adds scenes equal to your Blood Potency; a dramatic failure reverses the effect."
+    },
+    {
+      "id": "guided-steps",
+      "name": "Guided Steps",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 56
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "celerity",
+          "minimum": 2
+        },
+        {
+          "kind": "bloodline",
+          "id": "zelani"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 1
+        }
+      },
+      "dicePool": null,
+      "action": "reflexive",
+      "duration": "Turn",
+      "experienceCost": 2,
+      "summary": "For the turn, use your Initiative modifier as your Defense if it's higher, ignoring the reductions for multiple attackers and keeping the passive bonuses of Perfect Timing and Celerity. If you spend your action dodging and bring an attack below zero successes, the attacker's action is a dramatic failure."
+    },
+    {
+      "id": "perfect-timing",
+      "name": "Perfect Timing",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 57
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "auspex",
+          "minimum": 2
+        },
+        {
+          "kind": "bloodline",
+          "id": "zelani"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 1
+        },
+        "note": "Optionally 1 Willpower to step up one result"
+      },
+      "dicePool": null,
+      "action": "instant",
+      "duration": "Scene",
+      "experienceCost": 2,
+      "summary": "For the scene, add your Auspex dots to mundane instant or reflexive actions that hinge on timing (a quick retort, not a prepared speech); in combat, add them to your Initiative modifier instead. While it lasts you can spend a Willpower to step up the result of such an action: dramatic failure to failure, failure to success, or success to exceptional success. That doesn't work on rolls where the number of successes matters, on detachment, or on a dramatic failure you chose to take."
+    },
+    {
+      "id": "prescience",
+      "name": "Prescience",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 57
+      },
+      "prerequisites": [
+        {
+          "kind": "bloodline",
+          "id": "zelani"
+        }
+      ],
+      "prerequisitesAnyOf": [
+        [
+          {
+            "kind": "discipline",
+            "id": "auspex",
+            "minimum": 2
+          }
+        ],
+        [
+          {
+            "kind": "discipline",
+            "id": "celerity",
+            "minimum": 2
+          }
+        ]
+      ],
+      "cost": {
+        "willpower": {
+          "fixed": 1
+        },
+        "note": "Free the first time each night"
+      },
+      "dicePool": null,
+      "action": "reflexive",
+      "experienceCost": 2,
+      "summary": "Roll an instant or reflexive action twice and keep the better result, whether a mundane action, a resistance or a supernatural power. If both rolls fail it's a dramatic failure. If Perfect Timing applies you can step a successful second roll up to an exceptional success, even if that means a second Willpower on the action, or step the double failure back up to a plain one."
+    },
+    {
+      "id": "stars-in-alignment",
+      "name": "Stars in Alignment",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 57
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "vigor",
+          "minimum": 2
+        },
+        {
+          "kind": "bloodline",
+          "id": "zelani"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "willpower": {
+          "fixed": 1
+        }
+      },
+      "dicePool": {
+        "attribute": "wits",
+        "skill": "larceny",
+        "discipline": "vigor",
+        "resistance": "Stamina + Blood Potency"
+      },
+      "action": "contested",
+      "requirement": "You must touch the victim.",
+      "experienceCost": 2,
+      "summary": "On a success, the next rolled instant or reflexive action your victim takes this scene fails automatically (dramatically, on an exceptional success), and at that moment you gain Steadfast. Resolve it as usual, or for a stroke of good luck you describe and the Storyteller approves. You can't use this again until Steadfast is resolved, which earns a Beat only if done before the scene ends. On a dramatic failure your next exceptional success becomes a dramatic failure."
+    },
+    {
+      "id": "blooding-the-hunter",
+      "name": "Blooding the Hunter",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 86
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "crochan-bloodlines-the-resurrected",
+          "minimum": 2
+        },
+        {
+          "kind": "discipline",
+          "id": "resilience",
+          "minimum": 1
+        },
+        {
+          "kind": "bloodline",
+          "id": "bron"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 1
+        }
+      },
+      "dicePool": null,
+      "action": "instant",
+      "duration": "One night",
+      "requirement": "You must have bitten the subject or otherwise tasted their blood within the last 24 hours.",
+      "experienceCost": 1,
+      "summary": "Add your Crochan dots to Perception, Athletics, Investigation and Survival rolls to track your quarry, and to any rolls to pierce Obfuscate along the way. You can use it on only one subject per night."
+    },
+    {
+      "id": "conquering-the-challenge",
+      "name": "Conquering the Challenge",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 86
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "crochan-bloodlines-the-resurrected",
+          "minimum": 5
+        },
+        {
+          "kind": "discipline",
+          "id": "resilience",
+          "minimum": 5
+        },
+        {
+          "kind": "bloodline",
+          "id": "bron"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "willpower": {
+          "fixed": 1
+        }
+      },
+      "dicePool": null,
+      "action": "instant",
+      "duration": "Scene",
+      "requirement": "You must issue an ultimatum, such as a challenge, to at least one other person.",
+      "experienceCost": 4,
+      "summary": "You can't be injured, even by fire or sunlight. The Devotion ends if you attack anyone (grapples and other unwelcome physical actions included) or lash out with your predatory aura, and every hostile use of your Disciplines fails automatically, though the Storyteller may allow some uses of low-level Majesty and Nightmare. You can still stand in someone's way, as long as you do nothing hostile."
+    },
+    {
+      "id": "fine-tuning",
+      "name": "Fine-Tuning",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 87
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "dead-signal-bloodlines-the-resurrected",
+          "minimum": 2
+        },
+        {
+          "kind": "discipline",
+          "id": "vigor",
+          "minimum": 2
+        },
+        {
+          "kind": "bloodline",
+          "id": "jharana"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": "varies",
+        "willpower": {
+          "fixed": 1
+        },
+        "note": "2 Vitae per Skill dot moved"
+      },
+      "dicePool": null,
+      "action": "instant",
+      "duration": "One night",
+      "requirement": "You must touch the subject, who must have the Radio Sickness Condition.",
+      "experienceCost": 2,
+      "summary": "Move the subject's Skill dots around: one dot of a Mental or Physical Skill for every 2 Vitae, up to your Dead Signal dots, placed anywhere among their Mental and Physical Skills as you choose. Each dot moved takes one turn."
+    },
+    {
+      "id": "sealing-the-covenant",
+      "name": "Sealing the Covenant",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 87
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "crochan-bloodlines-the-resurrected",
+          "minimum": 3
+        },
+        {
+          "kind": "discipline",
+          "id": "dominate",
+          "minimum": 3
+        },
+        {
+          "kind": "bloodline",
+          "id": "bron"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": "varies",
+        "willpower": {
+          "fixed": 1
+        },
+        "note": "1 Vitae per participant"
+      },
+      "dicePool": null,
+      "action": "instant",
+      "duration": "Indefinite",
+      "requirement": "Every participant drinks a point of your Vitae (included in the cost), without the usual effects of drinking a vampire's blood.",
+      "experienceCost": 3,
+      "summary": "Bind two or more Kindred by oath to a shared cause that has a clear finish; you can officiate without swearing yourself. Each oath-taker gains a Touchstone tied to the oath that sits on no particular Humanity dot and can't detach. Losing access to it is a breaking point at Humanity 3 or higher and suspends its bonus. Losing it for good, abandoning the oath or failing it counts as a destroyed Touchstone and ends the Devotion; fulfilling the oath ends it with no ill effect. It creates no Vinculum, but gives the participants thrice-removed blood sympathy, or brings existing sympathy one step closer. A character can be under only one such oath at a time."
+    },
+    {
+      "id": "the-one-that-got-away-bloodlines-the-resurrected",
+      "name": "The One That Got Away",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 83
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "majesty",
+          "minimum": 2
+        },
+        {
+          "kind": "discipline",
+          "id": "obfuscate",
+          "minimum": 1
+        },
+        {
+          "kind": "bloodline",
+          "id": "liderc"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 1
+        }
+      },
+      "dicePool": null,
+      "action": "instant",
+      "duration": "One night per dot of Blood Potency",
+      "requirement": "You must drink from the sleeping victim.",
+      "experienceCost": 2,
+      "summary": "Cast yourself as the sleeper's lost love: they gain a Vice of sacrificing for you, and three successes count as exceptional when you stir their emotions."
+    },
+    {
+      "id": "infectious-bite-bloodlines-the-resurrected",
+      "name": "Infectious Bite",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 83
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "protean",
+          "minimum": 2
+        },
+        {
+          "kind": "bloodline",
+          "id": "nosoi"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 2
+        }
+      },
+      "dicePool": {
+        "attribute": "manipulation",
+        "skill": "medicine",
+        "discipline": "protean",
+        "resistance": "Stamina + Supernatural Tolerance"
+      },
+      "action": "contested",
+      "experienceCost": 0,
+      "summary": "Permanently give a mortal your favoured blood-borne disease, even one that isn't normally catching."
+    },
+    {
+      "id": "plague-doctors-mask-bloodlines-the-resurrected",
+      "name": "Plague Doctor's Mask",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 83
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "dominate",
+          "minimum": 1
+        },
+        {
+          "kind": "discipline",
+          "id": "obfuscate",
+          "minimum": 2
+        },
+        {
+          "kind": "bloodline",
+          "id": "nosoi"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 1
+        },
+        "note": "Plus 1 Vitae per extra illness, on top of Touch of Shadow"
+      },
+      "dicePool": null,
+      "action": "instant",
+      "experienceCost": 1,
+      "summary": "Extend Touch of Shadow to hide the symptoms of a blood-borne illness: the patient feels no pain and looks healthy to anyone without medical equipment, though nothing is cured."
+    },
+    {
+      "id": "our-mothers-mind-bloodlines-the-resurrected",
+      "name": "Our Mother's Mind",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 84
+      },
+      "prerequisites": [
+        {
+          "kind": "discipline",
+          "id": "auspex",
+          "minimum": 5
+        },
+        {
+          "kind": "bloodline",
+          "id": "scions-of-the-first-city"
+        }
+      ],
+      "prerequisitesAnyOf": [],
+      "cost": {
+        "vitae": {
+          "fixed": 2
+        }
+      },
+      "dicePool": {
+        "attribute": "intelligence",
+        "skill": "occult",
+        "discipline": "auspex",
+        "resistance": "Resolve + Blood Potency"
+      },
+      "action": "contested",
+      "experienceCost": 3,
+      "requirement": "Use in your attuned city, against someone who wronged it.",
+      "summary": "Walk barefoot on your own Vitae and the city leads you towards a named target until you find them or the night ends, as fast as you can travel, while each success takes 1 from their non-combat pools and Speed. Each success also costs you a dot of Allies, Contacts, Retainer or Resources for a week.",
+      "duration": "One night"
+    }
+  ],
+  "merits": [
+    {
+      "id": "cauchemars-kiss",
+      "name": "Cauchemar's Kiss",
+      "category": "vampire",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 9
+      },
+      "ratings": [
+        1
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "bloodline",
+          "id": "alucinor"
+        }
+      ],
+      "summary": "When you use the Kiss on a human, you can send them into a deep, calm sleep of at least eight hours as well as leaving them Swooning. Only injury (more feeding included), a very loud noise or a determined effort wakes them before morning."
+    },
+    {
+      "id": "corpse-skin",
+      "name": "Corpse Skin",
+      "category": "vampire",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 24
+      },
+      "ratings": [
+        2
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "bloodline",
+          "id": "fuketsuki"
+        }
+      ],
+      "summary": "Ignore wound penalties from bashing and lethal damage. Drawback: -1 to Dexterity actions unless you're using Physical Intensity."
+    },
+    {
+      "id": "putrescence",
+      "name": "Putrescence",
+      "category": "vampire",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 24
+      },
+      "ratings": [
+        2
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "bloodline",
+          "id": "fuketsuki"
+        },
+        {
+          "kind": "discipline",
+          "id": "nightmare",
+          "minimum": 1
+        }
+      ],
+      "summary": "You can always activate Dread Presence reflexively. While it's active, the first attack roll made against you in a scene can't use more dice than your Humanity."
+    },
+    {
+      "id": "unsettling-gaze-bloodlines-the-resurrected",
+      "name": "Unsettling Gaze",
+      "category": "vampire",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 24
+      },
+      "ratings": [
+        1
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "clan",
+          "id": "nosferatu"
+        }
+      ],
+      "summary": "This book's replacement for the core Merit. When you inflict Bestial with the monstrous Beast and get an exceptional success, you can force a breaking point on a victim whose Humanity or Integrity is higher than yours; a vampire rolls it at their current Humanity. Once per chapter, doing so refills your Willpower. Drawback: it's a breaking point for you too at Humanity 3 or higher, and taking a bane never removes it."
+    },
+    {
+      "id": "unsettling-gaze-advanced",
+      "name": "Unsettling Gaze (Advanced)",
+      "category": "vampire",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 24
+      },
+      "ratings": [
+        2
+      ],
+      "repeatable": false,
+      "prerequisites": [],
+      "summary": "Your Unsettling Gaze works on any Kindred or mortal, whatever their Humanity or Integrity compared with yours.",
+      "prerequisitesAnyOf": [
+        [
+          {
+            "kind": "merit",
+            "id": "unsettling-gaze",
+            "minimum": 1
+          }
+        ],
+        [
+          {
+            "kind": "merit",
+            "id": "unsettling-gaze-bloodlines-the-resurrected",
+            "minimum": 1
+          }
+        ]
+      ]
+    },
+    {
+      "id": "unsettling-gaze-epic",
+      "name": "Unsettling Gaze (Epic)",
+      "category": "vampire",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 24
+      },
+      "ratings": [
+        2
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "bloodline",
+          "id": "fuketsuki"
+        },
+        {
+          "kind": "merit",
+          "id": "unsettling-gaze-advanced",
+          "minimum": 1
+        }
+      ],
+      "summary": "Three successes count as exceptional when you evoke the monstrous Beast, and forcing a breaking point with Unsettling Gaze only risks your own detachment if the victim's Humanity or Integrity is higher than yours. Drawback: the blush of life makes no visible change to your body, though it still counts where a power needs it."
+    },
+    {
+      "id": "striking-looks-epic",
+      "name": "Striking Looks (Epic)",
+      "category": "vampire",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 27
+      },
+      "ratings": [
+        2
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "bloodline",
+          "id": "galloi"
+        },
+        {
+          "kind": "merit",
+          "id": "striking-looks-advanced",
+          "minimum": 1
+        }
+      ],
+      "summary": "The first time someone properly meets you, rather than in passing, they're Swooning for you unless they spend a Willpower. Drawback: your Humanity counts as one dot lower for your clan bane. As an optional rule, other Nosferatu may buy this for one dot more."
+    },
+    {
+      "id": "adoptee",
+      "name": "Adoptee",
+      "category": "vampire",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 37
+      },
+      "ratings": [
+        1,
+        3
+      ],
+      "qualifier": {
+        "prompt": "Clan"
+      },
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "bloodline",
+          "id": "players"
+        }
+      ],
+      "summary": "One of the city's clans has taken you in. At one dot you're theirs socially and legally, as if you had two dots of Clan Status. At three dots you can also buy Merits reserved for that clan, unless the Merit depends on an inborn trait you lack."
+    },
+    {
+      "id": "personality-cult",
+      "name": "Personality Cult",
+      "category": "vampire",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 37
+      },
+      "ratings": [
+        1
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "bloodline",
+          "id": "players"
+        },
+        {
+          "kind": "merit",
+          "id": "herd",
+          "minimum": 1
+        }
+      ],
+      "summary": "Each dot of Herd also counts as a dot of Allies, Contacts, Retainer or Staff, shared out as you like. Drawback: your herd knows exactly what you are and how to spot vampires, and may go looking for other Kindred if you neglect them for even a night."
+    },
+    {
+      "id": "blood-money",
+      "name": "Blood Money",
+      "category": "vampire",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 41
+      },
+      "ratings": [
+        1
+      ],
+      "repeatable": false,
+      "prerequisites": [],
+      "prerequisitesAnyOf": [
+        [
+          {
+            "kind": "bloodline",
+            "id": "sangiovanni"
+          }
+        ],
+        [
+          {
+            "kind": "other",
+            "text": "Rossellini ghoul family"
+          }
+        ]
+      ],
+      "summary": "You run one of the family's businesses. For every odd dot of Status in the bloodline or ghoul family you have a dot of Resources, usable once a month and lost if the Status goes. Drawback: it's a real job, with superiors who expect you to turn up and do as you're told."
+    },
+    {
+      "id": "cadet-branch",
+      "name": "Cadet Branch",
+      "category": "vampire",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 41
+      },
+      "ratings": [
+        1
+      ],
+      "qualifier": {
+        "prompt": "Branch",
+        "options": [
+          "Dunsire",
+          "Milner",
+          "Pisanu"
+        ]
+      },
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "bloodline",
+          "id": "sangiovanni"
+        },
+        {
+          "kind": "other",
+          "text": "Only when first joining the bloodline"
+        }
+      ],
+      "summary": "You come from an offshoot of the family with different in-clan Disciplines; nothing else changes. Dunsire: Auspex, Dominate, Obfuscate, Resilience. Milner: Auspex, Dominate, Obfuscate, Vigor. Pisanu: Animalism, Auspex, Celerity, Dominate."
+    },
+    {
+      "id": "family-crypt",
+      "name": "Family Crypt",
+      "category": "vampire",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 41
+      },
+      "ratings": [
+        2
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "bloodline",
+          "id": "sangiovanni"
+        }
+      ],
+      "summary": "You have a dot of Safe Place in the family crypt for each dot of Resources (Blood Money's count). The crypt also supplies the physical foci and sacrifices for Necromancy rites of one to three dots, and about one corpse's worth of material a month. Drawback: you pay towards its upkeep and share your space when the family asks, or you're thrown out."
+    },
+    {
+      "id": "gods-wonders-reclaimed",
+      "name": "God's Wonders Reclaimed",
+      "category": "vampire",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 45
+      },
+      "ratings": [
+        1,
+        2,
+        3
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "bloodline",
+          "id": "septemi"
+        },
+        {
+          "kind": "other",
+          "text": "Religion Specialty in Academics"
+        }
+      ],
+      "summary": "You know one one-dot Theban Sorcery miracle per dot, fixed once chosen. Roll Intelligence + Academics to cast; you can't raise Potency, and anything that scales with the Discipline uses your dots in this Merit. Drawback: other Septemi shun you if you use them openly, and the Lancea et Sanctum will try to destroy you if it finds out."
+    },
+    {
+      "id": "true-virtue",
+      "name": "True Virtue",
+      "category": "vampire",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 45
+      },
+      "ratings": [
+        2
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "bloodline",
+          "id": "septemi"
+        }
+      ],
+      "summary": "You can regain Willpower from your Virtue as a mortal does, twice per chapter. The Virtuous Curse still costs you Willpower when you fail to act on it."
+    },
+    {
+      "id": "oath-of-safe-travel",
+      "name": "Oath of Safe Travel",
+      "category": "covenant",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 48
+      },
+      "ratings": [
+        2
+      ],
+      "repeatable": false,
+      "prerequisites": [],
+      "prerequisitesAnyOf": [
+        [
+          {
+            "kind": "covenant",
+            "id": "invictus"
+          }
+        ],
+        [
+          {
+            "kind": "bloodline",
+            "id": "taifa"
+          }
+        ]
+      ],
+      "summary": "Oath: the vassal must travel to the destination the liege names, or round a tour with a set end, as fast as is safe. Each night, up to the liege's Invictus Status in damage done to him appears on the liege instead (Resilience can negate it), and he adds that Status to mundane Persuasion and Subterfuge actions; each night he dawdles costs him a lethal damage that Resilience can't stop and that won't heal until the journey is done. For a Taifa vassal the Oath satisfies the Fraternal Curse, until he is hurt for dawdling."
+    },
+    {
+      "id": "oath-of-silence",
+      "name": "Oath of Silence",
+      "category": "covenant",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 48
+      },
+      "ratings": [
+        3
+      ],
+      "repeatable": false,
+      "prerequisites": [],
+      "prerequisitesAnyOf": [
+        [
+          {
+            "kind": "covenant",
+            "id": "invictus"
+          }
+        ],
+        [
+          {
+            "kind": "bloodline",
+            "id": "taifa"
+          }
+        ]
+      ],
+      "summary": "Oath: the liege names a topic the vassal may not communicate, or only in a set way; supernatural attempts to force a breach fail. Breaking it, by any kind of expression that goes against its spirit, deals the vassal unpreventable aggravated damage equal to the liege's Invictus Status and tells the liege at once, and roughly where he is. Meanwhile the vassal uses the liege's Invictus Status to buy Merits and in dealings with the liege, who loses the benefit of her own Status with him; the two can agree to end it."
+    },
+    {
+      "id": "controlled-burn",
+      "name": "Controlled Burn",
+      "category": "vampire",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 53
+      },
+      "ratings": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "bloodline",
+          "id": "xiao"
+        },
+        {
+          "kind": "skill",
+          "id": "empathy",
+          "minimum": 3
+        }
+      ],
+      "styleManeuvers": [
+        {
+          "dots": 1,
+          "name": "Clear the Path",
+          "summary": "No Social penalty for low Humanity when relating to mortals in the grip of strong emotion, including Conditions from Majesty or Nightmare. With Humanity above 8, double the bonus your Humanity gives instead."
+        },
+        {
+          "dots": 2,
+          "name": "Stoke the Flame",
+          "summary": "On an exceptional success at a Social action with someone feeling strong emotion, you can provoke an outburst of it. It lasts a turn and leaves them Guilty, resolved only by making it up to you. About once a week per victim, and only once the last one is resolved."
+        },
+        {
+          "dots": 3,
+          "name": "Fuel for the Fire",
+          "summary": "Spend a Willpower among ten or fewer mortals to put on an emotional display. Anyone who chooses to comfort you or join in regains a Willpower and gains Swooning, and while it lasts the first two techniques work on them."
+        },
+        {
+          "dots": 4,
+          "name": "Guide the Conflagration",
+          "summary": "Addressing a group of humans, spend a Willpower and roll Presence + Empathy - the highest Composure present, -1 per ten people; you need at least one real die. On a success they all take -1 Composure against you for the scene, and three successes are exceptional on your Empathy and Socialize rolls with them, Disciplines included. On a failure you gain Shaken."
+        }
+      ],
+      "summary": "A Style of four techniques for inflaming human feelings and hiding what you are behind them."
+    },
+    {
+      "id": "intuition",
+      "name": "Intuition",
+      "category": "vampire",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 56
+      },
+      "ratings": [
+        2
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "bloodline",
+          "id": "zelani"
+        }
+      ],
+      "summary": "Once a night, on meeting a new person or entering a new place, roll Wits + Blood Potency. On a success, ask the Storyteller or another player a yes, no or maybe question about it. Drawback: it works once per person, at first meeting only, and on one subject if several are new."
+    },
+    {
+      "id": "twist-of-fate",
+      "name": "Twist of Fate",
+      "category": "vampire",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 56
+      },
+      "ratings": [
+        3
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "bloodline",
+          "id": "zelani"
+        }
+      ],
+      "summary": "Once per chapter the Storyteller can give you a lucky break in the story or a three-die bonus. The timing is theirs, though you can ask for it on a particular action; if a chapter passes without it and you didn't ask, you gain a Beat. Drawback: once per story the Storyteller can hand you disastrous luck instead, such as -5 on a roll."
+    },
+    {
+      "id": "necrotic-stoppage",
+      "name": "Necrotic Stoppage",
+      "category": "covenant",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 74
+      },
+      "ratings": [
+        2
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "covenant",
+          "id": "harbingers",
+          "minimum": 1
+        },
+        {
+          "kind": "discipline",
+          "id": "necromancy",
+          "minimum": 1
+        }
+      ],
+      "summary": "Add half your Thanatology dots, rounded up, to your Humanity when working out how long a torpor lasts, to a maximum of 10. You must cast a Thanatology rite each night before you rest, or the benefit is lost until you next cast one."
+    },
+    {
+      "id": "watcher-of-graves",
+      "name": "Watcher of Graves",
+      "category": "covenant",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 74
+      },
+      "ratings": [
+        1
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "covenant",
+          "id": "harbingers",
+          "minimum": 1
+        }
+      ],
+      "summary": "You are one of the covenant's keepers and procurers of torpid Kindred. For each dot of Harbingers Status you gain a dot of Resources or Staff, split as you choose. Neglecting or abusing the post is harshly punished."
+    },
+    {
+      "id": "psychognosis-bloodlines-the-resurrected",
+      "name": "Psychognosis",
+      "category": "vampire",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 83
+      },
+      "ratings": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "bloodline",
+          "id": "icelus"
+        },
+        {
+          "kind": "other",
+          "text": "Psychology Specialty in Medicine"
+        }
+      ],
+      "prerequisitesAnyOf": [
+        [
+          {
+            "kind": "discipline",
+            "id": "auspex",
+            "minimum": 2
+          }
+        ],
+        [
+          {
+            "kind": "discipline",
+            "id": "dominate",
+            "minimum": 2
+          }
+        ]
+      ],
+      "styleManeuvers": [
+        {
+          "dots": 1,
+          "name": "Hypnotic Precognition",
+          "summary": "Needs Dominate 2. Mesmerize or Iron Edict lets you ask a Dream Visions question about the victim, as many times a night as your dots in this Merit."
+        },
+        {
+          "dots": 2,
+          "name": "Diagnostic Dreaming",
+          "summary": "Needs Auspex 2. Beast's Hackles successes count as exceptional; spend a Vitae for extra Uncanny Perception questions."
+        },
+        {
+          "dots": 3,
+          "name": "Waking Prescience",
+          "summary": "Needs Auspex 3. The Spirit's Touch succeeds automatically with one success; spend Willpower for more answers."
+        },
+        {
+          "dots": 4,
+          "name": "Morphean Blackmail",
+          "summary": "Needs Dominate 4. Spend a Vitae when using Dominate and victims resist with only half the relevant Attribute."
+        },
+        {
+          "dots": 5,
+          "name": "Shared Minds",
+          "summary": "Needs Auspex 4. Spend a Vitae with Lay Open the Mind to share the victim's senses for a scene, at -3 to your own Perception."
+        }
+      ],
+      "summary": "Hypnotise a consenting patient into dream-sleep (Willpower, Manipulation + Medicine - Resolve). Using the Merit gives you one of its techniques of your choice; each further one costs a Willpower."
+    },
+    {
+      "id": "recruitment-tactics-bloodlines-the-resurrected",
+      "name": "Recruitment Tactics",
+      "category": "vampire",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 83
+      },
+      "ratings": [
+        2
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "bloodline",
+          "id": "parliamentarians"
+        }
+      ],
+      "summary": "Once per chapter, add your Blood Potency as successes to one Social roll made in a live, back-and-forth argument (not a speech or broadcast). Afterwards you're Competitive for Blood Potency days, or gain Obsession if you already were."
+    },
+    {
+      "id": "denouncement-bloodlines-the-resurrected",
+      "name": "Denouncement",
+      "category": "covenant",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 83
+      },
+      "ratings": [
+        4
+      ],
+      "repeatable": false,
+      "prerequisites": [
+        {
+          "kind": "bloodline",
+          "id": "parliamentarians"
+        }
+      ],
+      "summary": "Spend 1 Willpower to denounce someone, true or not, for breaking a group's customs in front of at least two of its members; win a contested Social roll and they're Shamed. You take -2 on Social rolls with that group for a week. It is a Carthian Law, so whatever affects Laws affects it.",
+      "group": "carthian-law"
+    }
+  ],
+  "rituals": [
+    {
+      "id": "skeleton-key",
+      "name": "Skeleton Key",
+      "discipline": "necromancy",
+      "dots": 2,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 20
+      },
+      "targetSuccesses": 4,
+      "sacrifice": "A metal key coated in one Vitae",
+      "summary": "Apollinaire rite. Enchants the key for the night: touch it to one ordinary door, gate or similar opening, keyhole or not, and it opens for you. Barricades give way, and alarms and other security tied to it stay quiet for the scene. Wards and other supernatural protection fall if you win a Clash of Wills."
+    },
+    {
+      "id": "skeleton-key-advanced",
+      "name": "Skeleton Key (Advanced)",
+      "discipline": "necromancy",
+      "dots": 3,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 20
+      },
+      "targetSuccesses": 9,
+      "sacrifice": "A metal key coated in one Vitae",
+      "summary": "Apollinaire rite. Enchants the key for the night to open one door or portal with a touch, whether ordinary or wholly supernatural: a gateway to another realm, a teleportation portal and the like. Barricades give way, and alarms tied to it stay quiet for the scene. A Clash of Wills is needed against wards, and against a portal another being made or protects."
+    },
+    {
+      "id": "veve-passageway",
+      "name": "Vévé Passageway",
+      "discipline": "necromancy",
+      "dots": 4,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 20
+      },
+      "targetSuccesses": 7,
+      "sacrifice": "Chalk made by hand with ash from a cremation",
+      "summary": "Apollinaire rite. Empowers the chalk for a night: whoever holds it can draw a doorway on a wall or other solid barrier, which opens onto the nearest space within two kilometres of that spot, with a Clash of Wills if the place is warded against intrusion. The door lasts for the rest of the scene, and you can lock or unlock it with a touch."
+    },
+    {
+      "id": "veve-passageway-advanced",
+      "name": "Vévé Passageway (Advanced)",
+      "discipline": "necromancy",
+      "dots": 5,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 20
+      },
+      "targetSuccesses": 15,
+      "sacrifice": "Chalk made by hand with ash from a cremation",
+      "summary": "Apollinaire rite. Mark an existing doorway and join it for good to a passage anywhere in the world, so long as it isn't already under this rite or other teleportation magic. You may set a key that opens the way to the other side: an object, a passphrase or a circumstance. Opened without the key, it's an ordinary door."
+    },
+    {
+      "id": "criobolium",
+      "name": "Criobolium",
+      "discipline": "cruac",
+      "dots": 1,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 28
+      },
+      "targetSuccesses": 7,
+      "contestedBy": "Resolve + Blood Potency, if unwilling",
+      "summary": "Galloi rite. The subject bathes in the sacrifice scented with Cybele's sacred oils and perfumes and a little ram's blood. For a month they have Striking Looks at two dots, or, if they already had it, three successes count as exceptional on rolls it applies to; a Galloi who casts it on themself also gains a dot of Presence. Afterwards the subject rolls Resolve + Composure - Potency (-1 for each time under this rite in the past lunar month) or becomes Addicted to it."
+    },
+    {
+      "id": "visage-of-attis",
+      "name": "Visage of Attis",
+      "discipline": "cruac",
+      "dots": 2,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 28
+      },
+      "targetSuccesses": 5,
+      "contestedBy": "Stamina + Blood Potency, if unwilling",
+      "summary": "Galloi rite. A bath prepared with fruit seeds and a few drops of animal semen makes the subject physically younger for nights equal to Potency: any age from their current or apparent one down to the year they finished puberty, so it does nothing for children or vampires with a child's body. Afterwards the subject rolls Resolve + Composure - Potency (-1 for each time under this rite in the past lunar month) or becomes Addicted to it."
+    },
+    {
+      "id": "visage-of-attis-advanced",
+      "name": "Visage of Attis (Advanced)",
+      "discipline": "cruac",
+      "dots": 4,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 28
+      },
+      "targetSuccesses": 7,
+      "contestedBy": "Stamina + Blood Potency, if unwilling",
+      "summary": "Galloi rite. A bath prepared with fruit seeds and a few drops of animal semen makes the subject physically younger for nights equal to Potency, to any age down to the year they finished puberty, and gives them a dot of Strength, Dexterity or Stamina, which may pass the limit for a human or for their Blood Potency. Afterwards the subject rolls Resolve + Composure - Potency (-1 for each time under this rite in the past lunar month) or becomes Addicted to it."
+    },
+    {
+      "id": "taurobolium",
+      "name": "Taurobolium",
+      "discipline": "cruac",
+      "dots": 3,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 28
+      },
+      "targetSuccesses": 8,
+      "contestedBy": "Resolve + Blood Potency, if unwilling",
+      "summary": "Galloi rite. Bathe the subject in the sacrifice and a bowl of bull's blood. For a week they ignore the first Door in Social maneuvering, and plants bloom where their blood falls; taking a lethal damage or spilling a Vitae makes one flower and bear fruit. A living subject also has Hardy at three dots, is cured of infertility and conceives whenever they have penetrative sex; a vampire can use the blush of life at no cost, but takes -5 on Humanity rolls to avoid creating revenants. Afterwards the subject rolls Resolve + Composure - Potency (-1 for each time under this rite in the past lunar month) or becomes Addicted to it."
+    },
+    {
+      "id": "darkened-soul",
+      "name": "Darkened Soul",
+      "discipline": "necromancy",
+      "dots": 1,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 62
+      },
+      "targetSuccesses": 8,
+      "sacrifice": "A candle",
+      "summary": "At any time for the rest of the night, reflexively release a pool of darkness about 10 metres in radius around you. Anyone who can't see or act in total darkness has the Blinded Tilt. Lights inside go out; light from outside reduces it to the Poor Light Tilt, and sunlight is unaffected."
+    },
+    {
+      "id": "appraise-the-dead",
+      "name": "Appraise the Dead",
+      "discipline": "necromancy",
+      "dots": 1,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 62
+      },
+      "targetSuccesses": 2,
+      "focus": "The corpse to be studied",
+      "summary": "Read a corpse of any age without disturbing it. Each level of Potency gives one fact, a turn apiece: its name, its looks in life, the clinical cause of death (always the Embrace for Kindred remains), foreign matter in the body, the likely cause of wounds or disfigurements, or the exact date and time of death."
+    },
+    {
+      "id": "corpse-preservation",
+      "name": "Corpse Preservation",
+      "discipline": "necromancy",
+      "dots": 1,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 62
+      },
+      "targetSuccesses": 5,
+      "sacrifice": "A small piece of another corpse, burned",
+      "summary": "Keep a corpse from rot and the wear of time for one month per level of Potency. It gives no protection from damage or the environment and does nothing for other undead, but it works on animated corpses that would otherwise decay."
+    },
+    {
+      "id": "dead-hand",
+      "name": "Dead Hand",
+      "discipline": "necromancy",
+      "dots": 1,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 62
+      },
+      "targetSuccesses": 7,
+      "focus": "Taxidermist's equipment or a piece of a different corpse",
+      "summary": "Resculpt a corpse. Each level of Potency changes one detail: move or add a wound, change the apparent cause of death, or alter a physical feature. With more than five, the Storyteller may let you remake it entirely. The changes last indefinitely, but the magic can be sensed and undone."
+    },
+    {
+      "id": "divining-the-dead",
+      "name": "Divining the Dead",
+      "discipline": "necromancy",
+      "dots": 1,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 62
+      },
+      "targetSuccesses": 8,
+      "focus": "A lens soaked in Vitae or ectoplasm",
+      "summary": "For turns equal to your Necromancy dots, you know of every corpse of Size 1 or more within 50 metres, buried or hidden; supernatural concealment calls for a Clash of Wills. With more than five levels of Potency you also know what kind of corpse each one is."
+    },
+    {
+      "id": "invisible-rot",
+      "name": "Invisible Rot",
+      "discipline": "necromancy",
+      "dots": 1,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 63
+      },
+      "targetSuccesses": 3,
+      "sacrifice": "The nutrients of the targeted food",
+      "summary": "Strip all nourishment from up to your Blood Potency in cubic metres of food and drink within line of sight. It tastes stale or rotten, and fills the stomach without feeding the body."
+    },
+    {
+      "id": "smell-of-death",
+      "name": "Smell of Death",
+      "discipline": "necromancy",
+      "dots": 1,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 63
+      },
+      "targetSuccesses": 8,
+      "contestedBy": "Stamina + Blood Potency",
+      "sacrifice": "A pound of rotten organic matter",
+      "summary": "Curse someone within Potency miles with a faint stench of rot: -2 to Social rolls the smell would hinder, and -1 to actions it could distract from."
+    },
+    {
+      "id": "spiritual-sight",
+      "name": "Spiritual Sight",
+      "discipline": "necromancy",
+      "dots": 1,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 63
+      },
+      "targetSuccesses": 4,
+      "sacrifice": "A handful of grave dirt",
+      "summary": "For the rest of the night you perceive beings in Twilight as a ghost does. Anything hidden by a supernatural power, a vampire using Twilight Projection included, calls for a Clash of Wills."
+    },
+    {
+      "id": "black-veins",
+      "name": "Black Veins",
+      "discipline": "necromancy",
+      "dots": 2,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 63
+      },
+      "targetSuccesses": 8,
+      "sacrifice": "Ectoplasm, in varying amounts",
+      "summary": "Take in ectoplasm from a Cenote, Ectoplasmic Purge or a willing donor as Plasm equal to Potency, losing one point in the transfer. Plasm is held and spent like Vitae but fuels only Necromancy rites and ghostly powers you have; Vitae and Plasm together can reach your usual Vitae maximum plus your Necromancy dots. Holding more than your usual maximum raises pulsing black veins on your skin, a Masquerade risk unless covered."
+    },
+    {
+      "id": "black-veins-advanced",
+      "name": "Black Veins (Advanced)",
+      "discipline": "necromancy",
+      "dots": 3,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 63
+      },
+      "targetSuccesses": 9,
+      "sacrifice": "Ectoplasm, in varying amounts",
+      "summary": "Take in ectoplasm as Plasm equal to Potency, less one lost in the transfer, held and spent like Vitae on Necromancy rites and ghostly powers only, up to your usual Vitae maximum plus your Necromancy dots between the two. This version can also let a willing character store Plasm: non-Kindred use their own energy maximum (as Blood Potency 0 if they have none) and may spend it on their own necromantic or ghostly powers."
+    },
+    {
+      "id": "blush-of-death",
+      "name": "Blush of Death",
+      "discipline": "necromancy",
+      "dots": 2,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 63
+      },
+      "targetSuccesses": 5,
+      "sacrifice": "A small square of your own skin, costing you 1 bashing damage",
+      "summary": "Lay the skin on a living subject, who then shows no sign of life: pale, without a pulse, breathing only to speak. Powers that would detect life must beat you in a Clash of Wills, and attempts to feign death gain the rote quality. It is only a mask; the subject still needs air and a working heart."
+    },
+    {
+      "id": "blush-of-death-advanced",
+      "name": "Blush of Death (Advanced)",
+      "discipline": "necromancy",
+      "dots": 3,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 63
+      },
+      "targetSuccesses": 6,
+      "sacrifice": "A small square of your own skin, costing you 1 bashing damage",
+      "summary": "A living subject shows no sign of life (powers that detect it must beat you in a Clash of Wills, and feigning death gains the rote quality), and their life is truly suppressed: they needn't breathe and don't depend on their blood flowing. They still take damage normally and can die."
+    },
+    {
+      "id": "corrosive-touch",
+      "name": "Corrosive Touch",
+      "discipline": "necromancy",
+      "dots": 2,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 63
+      },
+      "targetSuccesses": 4,
+      "sacrifice": "A mildly corrosive substance",
+      "summary": "Before dawn, touch an object and spend a turn to lower its Durability by Potency; armour loses that much from its general rating. It affects objects up to Size 20, plus 10 for each additional level of Potency."
+    },
+    {
+      "id": "dust-to-dust",
+      "name": "Dust to Dust",
+      "discipline": "necromancy",
+      "dots": 2,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 63
+      },
+      "targetSuccesses": 8,
+      "sacrifice": "A highly flammable substance, about a Size 1 container's worth",
+      "summary": "Reduce a corpse entirely to dust and ash that scatter on the wind. Anyone who analyses the residue finds only a jumble of unrelated dead matter."
+    },
+    {
+      "id": "eyes-of-the-departed",
+      "name": "Eyes of the Departed",
+      "discipline": "necromancy",
+      "dots": 2,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 64
+      },
+      "targetSuccesses": 2,
+      "sacrifice": "Incense or another burnt offering",
+      "summary": "Touch a corpse to live through the turns before its death, as many as your Necromancy dots, with all five senses but nothing beyond what the subject perceived. Roll Resolve + Composure afterwards; on a failure you gain the Shaken Condition."
+    },
+    {
+      "id": "line-of-salt",
+      "name": "Line of Salt",
+      "discipline": "necromancy",
+      "dots": 2,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 64
+      },
+      "targetSuccesses": 11,
+      "sacrifice": "Enough purified salt to encircle the area",
+      "summary": "Ward an area about the size of a small room for the rest of the chapter. Ghosts take a penalty equal to Potency on any Manifestation used there, and on Influences or Numina meant to affect, create or improve a Manifestation Condition; where no roll is involved, the ghost must win a Clash of Wills against you."
+    },
+    {
+      "id": "line-of-salt-advanced",
+      "name": "Line of Salt (Advanced)",
+      "discipline": "necromancy",
+      "dots": 4,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 64
+      },
+      "targetSuccesses": 13,
+      "sacrifice": "Enough purified salt to encircle the area, and 1 Willpower",
+      "summary": "Ward an area about the size of a small room for the rest of the chapter. Ghosts take a penalty equal to Potency on every action they take there; a ghost using a Manifestation power that involves no roll must win a Clash of Wills against you."
+    },
+    {
+      "id": "soul-jar",
+      "name": "Soul Jar",
+      "discipline": "necromancy",
+      "dots": 2,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 64
+      },
+      "targetSuccesses": 5,
+      "contestedBy": "Resistance + Rank",
+      "focus": "A jar or sealable container of Size 1 or more",
+      "summary": "Prepare a container, which keeps indefinitely until used. Open it near a ghost in Twilight and roll Presence + Occult + Necromancy against its Resistance + Rank: if the ghost loses, it is trapped inside for hours equal to Potency, or until the container is opened or broken."
+    },
+    {
+      "id": "soul-jar-advanced",
+      "name": "Soul Jar (Advanced)",
+      "discipline": "necromancy",
+      "dots": 3,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 64
+      },
+      "targetSuccesses": 7,
+      "contestedBy": "Resistance + Rank",
+      "focus": "A jar or sealable container of Size 1 or more",
+      "summary": "Prepare a container, which keeps indefinitely until used. Open it near a ghost in Twilight and roll Presence + Occult + Necromancy against its Resistance + Rank: if the ghost loses, it is trapped inside for nights equal to Potency, or until the container is opened or broken."
+    },
+    {
+      "id": "soul-jar-advanced-4",
+      "name": "Soul Jar (Advanced, ••••)",
+      "discipline": "necromancy",
+      "dots": 4,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 64
+      },
+      "targetSuccesses": 10,
+      "contestedBy": "Resistance + Rank",
+      "focus": "A jar or sealable container of Size 1 or more",
+      "summary": "Prepare a container, which keeps indefinitely until used. Open it near a ghost in Twilight and roll Presence + Occult + Necromancy against its Resistance + Rank: if the ghost loses, it is trapped inside for months equal to Potency, or with no time limit if you spent a Willpower at casting, until the container is opened or broken."
+    },
+    {
+      "id": "corpse-repair",
+      "name": "Corpse Repair",
+      "discipline": "necromancy",
+      "dots": 3,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 64
+      },
+      "targetSuccesses": 4,
+      "sacrifice": "Extra Vitae equal to half the wound levels healed, rounded up",
+      "summary": "Mend the dead, seeing or touching the subject for the whole casting. A corpse regains Structure or Durability equal to Potency, an animated corpse heals that much damage of any kind, and Kindred and other thinking dead heal that much bashing or lethal damage, worst first. The spent Vitae visibly seeps into the wounds as black mist."
+    },
+    {
+      "id": "corpse-repair-advanced",
+      "name": "Corpse Repair (Advanced)",
+      "discipline": "necromancy",
+      "dots": 5,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 64
+      },
+      "targetSuccesses": 4,
+      "sacrifice": "2 Vitae per level of aggravated damage healed",
+      "summary": "Mend the dead, seeing or touching the subject for the whole casting: a corpse regains Structure or Durability equal to Potency, an animated corpse heals that much damage of any kind, and Kindred and other thinking dead heal that much bashing or lethal damage. This version can also heal aggravated damage on Kindred, at 2 Vitae a level in place of the usual sacrifice."
+    },
+    {
+      "id": "dead-aura",
+      "name": "Dead Aura",
+      "discipline": "necromancy",
+      "dots": 3,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 64
+      },
+      "targetSuccesses": 7,
+      "focus": "A rusty iron blade",
+      "summary": "Drive the blade into the chest of a vampire or another willing supernatural being, dealing 6 bashing damage to Kindred or 6 lethal to most others, reduced only by internal armour or powers such as Resilience. For the rest of the chapter the subject seems an ordinary mortal to every supernatural sense, and marks such as a diablerist's stain or active magic are hidden. It ends if the subject uses their aura, as when a vampire lashes out."
+    },
+    {
+      "id": "death-curse",
+      "name": "Death Curse",
+      "discipline": "necromancy",
+      "dots": 3,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 64
+      },
+      "targetSuccesses": 15,
+      "contestedBy": "Composure + Blood Potency",
+      "sacrifice": "A sympathetic link to the victim (hair, blood, an important possession) or line of sight",
+      "summary": "For the rest of the chapter, whenever the victim takes bashing or lethal damage from any source, it rises by half your Necromancy dots, rounded up, to no more than double the original amount."
+    },
+    {
+      "id": "death-curse-advanced",
+      "name": "Death Curse (Advanced)",
+      "discipline": "necromancy",
+      "dots": 5,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 64
+      },
+      "targetSuccesses": 17,
+      "contestedBy": "Composure + Blood Potency",
+      "sacrifice": "A sympathetic link to the victim (hair, blood, an important possession) or line of sight",
+      "summary": "For the rest of the chapter, whenever the victim takes bashing, lethal or aggravated damage from any source, it rises by half your Necromancy dots, rounded up, to no more than double the original amount."
+    },
+    {
+      "id": "ectoplasmic-purge",
+      "name": "Ectoplasmic Purge",
+      "discipline": "necromancy",
+      "dots": 3,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 64
+      },
+      "targetSuccesses": 7,
+      "sacrifice": "1 Vitae",
+      "summary": "In a place with the Anchor Condition or that serves as a Haunt, bring up a few cubic metres of ectoplasm that lasts the rest of the night. Up to two ghosts can use it to gain the Materialized Condition without the Manifestation, or you can coat yourself or objects in it to touch things in Twilight. A Sin-Eater gains one Plasm from a casting, plus one for each extra Vitae you spend."
+    },
+    {
+      "id": "flesh-born-servitor",
+      "name": "Flesh-Born Servitor",
+      "discipline": "necromancy",
+      "dots": 3,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 65
+      },
+      "targetSuccesses": 7,
+      "focus": "The corpse of a small animal (Size 1 to 3)",
+      "summary": "Animate a small animal's corpse as a servant for one month per Potency. It has the living animal's traits with Strength and Dexterity each one lower (minimum 1), and follows very simple commands without hesitation, even to its destruction. It can't heal, and takes 1 lethal damage every Stamina nights unless under Corpse Preservation; casting the rite on it again heals damage equal to Potency and resets the duration."
+    },
+    {
+      "id": "open-avernian-gateway",
+      "name": "Open Avernian Gateway",
+      "discipline": "necromancy",
+      "dots": 3,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 65
+      },
+      "targetSuccesses": 5,
+      "focus": "The Avernian Gateway to be opened",
+      "sacrifice": "A trickle of mortal blood",
+      "summary": "Open an Avernian Gateway you can see without its key, spilling the blood towards it. It gains the Underworld Gate Condition for turns equal to your Necromancy dots, then closes again."
+    },
+    {
+      "id": "soul-shackles",
+      "name": "Soul Shackles",
+      "discipline": "necromancy",
+      "dots": 3,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 65
+      },
+      "targetSuccesses": 9,
+      "focus": "Manacles the subject cannot remove",
+      "summary": "Lock iron or silver cuffs on the subject's wrists to anchor their soul for up to a month, or until the cuffs come off. Anyone trying to manipulate, damage or steal that soul must win a Clash of Wills against you, and on a failure can't try again that night. A thwarted diablerist still destroys the victim but gains nothing, and the soul passes on."
+    },
+    {
+      "id": "banishment",
+      "name": "Banishment",
+      "discipline": "necromancy",
+      "dots": 4,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 65
+      },
+      "targetSuccesses": 11,
+      "contestedBy": "Resistance + Rank",
+      "focus": "A religious symbol of pure silver",
+      "summary": "Empower the symbol for a year. Whoever breaks it rolls Presence + Occult + Necromancy against a ghost in line of sight to drive it from a host or place: winning strips Manifestation Conditions other than Anchor from the ghost or the area, as many as the rite's Potency and of the wielder's choice. An exceptional success also forces the ghost to flee."
+    },
+    {
+      "id": "create-fetter",
+      "name": "Create Fetter",
+      "discipline": "necromancy",
+      "dots": 4,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 65
+      },
+      "targetSuccesses": 9,
+      "contestedBy": "Resistance + Rank (if unwilling)",
+      "focus": "An object made to hold the entity (at least 10 successes on an extended Crafts roll)",
+      "sacrifice": "1 extra Vitae per Fetter dot, and an iron chain",
+      "summary": "Target successes are 6 plus three times the Fetter's rating. Bind a ghost or other entity of death within two kilometres into the object. Whoever knowingly holds it can use as many of the entity's Influence dots, chosen at casting, as the Fetter's rating, rolling Resolve + Composure minus the rating while the entity pays the Essence. An unwilling entity rolls Resistance + Rank each new moon and escapes if it beats the rite's Potency."
+    },
+    {
+      "id": "death-of-concept",
+      "name": "Death of Concept",
+      "discipline": "necromancy",
+      "dots": 4,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 66
+      },
+      "targetSuccesses": 12,
+      "contestedBy": "Resolve + Blood Potency",
+      "sacrifice": "A sympathetic link to the victim (hair, blood, an important possession) or line of sight",
+      "summary": "Erase one concept, a single noun, from the victim's mind for a month. They still perceive the thing but can't think about it, make sense of it, reason from it or speak of it. On a player's character this is the Amnesia Condition limited to that one concept."
+    },
+    {
+      "id": "destroy-avernian-gateway",
+      "name": "Destroy Avernian Gateway",
+      "discipline": "necromancy",
+      "dots": 4,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 66
+      },
+      "targetSuccesses": 5,
+      "focus": "The Avernian Gateway to be destroyed",
+      "sacrifice": "1 Willpower",
+      "summary": "Destroy an Avernian Gateway within view: the arch or doorway symbolically collapses, and nothing can cross to or from the Underworld there. A gateway made by another necromancer or a supernatural being calls for a Clash of Wills."
+    },
+    {
+      "id": "drain-understanding",
+      "name": "Drain Understanding",
+      "discipline": "necromancy",
+      "dots": 4,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 66
+      },
+      "targetSuccesses": 8,
+      "contestedBy": "Resolve + Blood Potency",
+      "sacrifice": "A dot of Humanity",
+      "summary": "Keep both hands on the victim for the whole casting. You permanently take one dot of a random Skill they have at a higher rating than you, unless that would pass your Blood Potency's maximum; if they have no such Skill, you take a Specialty you lack instead. It works on any one victim only once a month."
+    },
+    {
+      "id": "empowering-the-dead",
+      "name": "Empowering the Dead",
+      "discipline": "necromancy",
+      "dots": 4,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 66
+      },
+      "targetSuccesses": 8,
+      "focus": "A statue of a dead hero, with Availability equal to the rite's rating",
+      "sacrifice": "1 Willpower",
+      "summary": "One dead subject in line of sight, bodily (a vampire or animated corpse) or ephemeral (a ghost), gains temporary dots in a single Attribute equal to your Necromancy dots. The Attribute can reach 10 whatever the subject's usual limit, and is worked out before bonuses such as Vigor. A dead Retainer gains bonus dice on fitting pools instead. A subject can be under only one casting at a time."
+    },
+    {
+      "id": "empowering-the-dead-advanced",
+      "name": "Empowering the Dead (Advanced)",
+      "discipline": "necromancy",
+      "dots": 5,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 66
+      },
+      "targetSuccesses": 9,
+      "focus": "A statue of a dead hero, with Availability equal to the rite's rating",
+      "sacrifice": "1 Willpower",
+      "summary": "One dead subject in line of sight, bodily or ephemeral, gains temporary Attribute dots equal to your Necromancy dots, split among as many Attributes as you like. Each can reach 10 whatever the subject's usual limit, and is worked out before bonuses such as Vigor. A subject can be under only one casting at a time."
+    },
+    {
+      "id": "quicken-corpse",
+      "name": "Quicken Corpse",
+      "discipline": "necromancy",
+      "dots": 4,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 66
+      },
+      "targetSuccesses": 8,
+      "focus": "An intact humanoid corpse",
+      "summary": "Touch a humanoid corpse to raise it as a mindless, obedient zombie for a lunar month: in effect a free Retainer rated at the rite's Potency, fit for labour and simple violence. It has no wound penalties, never heals or falls unconscious, and is destroyed when its last Health box takes aggravated damage; casting the rite on it again heals damage equal to Potency. Cast on another necromancer's zombie, a Clash of Wills decides who controls it."
+    },
+    {
+      "id": "return-to-dust",
+      "name": "Return to Dust",
+      "discipline": "necromancy",
+      "dots": 4,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 66
+      },
+      "targetSuccesses": 5,
+      "contestedBy": "The victim's former Resolve + Blood Potency (if unwilling)",
+      "focus": "The remains of a vampire who has met Final Death",
+      "summary": "Call a destroyed vampire's soul back into its remains, where its face forms to hear and answer you. Ask one question per Potency, letting no more turns than your Necromancy dots pass between questions or it vanishes. It must answer as well as it can, but knows nothing that happened after its death."
+    },
+    {
+      "id": "servant-from-the-beyond",
+      "name": "Servant from the Beyond",
+      "discipline": "necromancy",
+      "dots": 4,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 67
+      },
+      "targetSuccesses": 10,
+      "contestedBy": "Resistance + Rank",
+      "focus": "An Anchor of the ghost, or someone bound to it by family or the like",
+      "summary": "Summon a ghost you picture from anywhere in Twilight on Earth (not from the Underworld, unless you are there yourself) to a marked spot in line of sight, where it is held for the scene. With Potency 5 or more it can't act to harm you unless you harm it first. You may offer early release for a small favour it can finish within a scene, such as answering questions, which it must carry out in good faith."
+    },
+    {
+      "id": "servant-from-the-beyond-advanced",
+      "name": "Servant from the Beyond (Advanced)",
+      "discipline": "necromancy",
+      "dots": 5,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 67
+      },
+      "targetSuccesses": 12,
+      "contestedBy": "Resistance + Rank",
+      "focus": "An Anchor of the ghost, or someone bound to it by family or the like",
+      "summary": "Summon a ghost you picture to a marked spot in line of sight and hold it for the whole night; you can demand a task lasting as long, and make it Materialize. With Potency 5 or more it can't act to harm you unless you harm it first. This version can also call a willing ghost up from the Underworld, letting it open an Avernian Gateway to reach you."
+    },
+    {
+      "id": "create-avernian-gateway",
+      "name": "Create Avernian Gateway",
+      "discipline": "necromancy",
+      "dots": 5,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 67
+      },
+      "targetSuccesses": 11,
+      "focus": "An example of the key, if there is one (optional)",
+      "sacrifice": "3 Vitae and at least a drop of mortal blood",
+      "summary": "Turn an opening you are touching, ringed in mixed Kindred and mortal blood, into a new Avernian Gateway that lasts months equal to Potency. You may set its key from something to hand or true of the moment; otherwise one forms by itself and you know it. It can open at once, with the Underworld Gate Condition for turns equal to your Necromancy dots. Casting again on the same spot needs only 5 successes to add months equal to Potency."
+    },
+    {
+      "id": "cheat-final-death",
+      "name": "Cheat Final Death",
+      "discipline": "necromancy",
+      "dots": 5,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 67
+      },
+      "targetSuccesses": 8,
+      "sacrifice": "1 Willpower and a breaking point at your current Humanity",
+      "summary": "For the rest of the night you can take an instant action and another breaking point at your current Humanity to be protected for an hour. Your last Health box can't be filled; damage wraps round to the start of the track as though you had one box fewer. If your injuries would otherwise have brought torpor or Final Death by the hour's end, you face a further breaking point at Humanity 5 or higher."
+    },
+    {
+      "id": "dark-union",
+      "name": "Dark Union",
+      "discipline": "necromancy",
+      "dots": 5,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 67
+      },
+      "targetSuccesses": 12,
+      "sacrifice": "A dot of Humanity, which can't be regained while the union lasts",
+      "summary": "Touch a willing ghost that has no Anchors, of Rank no higher than half your Necromancy dots (rounded up), and become its Fetter. You use its Influences as your own with Presence + Occult + Necromancy and gain the Urged Condition; the ghost can gain Manifestations that need a Fetter. If your actions turn it unwilling, it rolls Resistance + Rank each new moon and breaks free with more successes than your Necromancy dots."
+    },
+    {
+      "id": "deepest-sleep",
+      "name": "Deepest Sleep",
+      "discipline": "necromancy",
+      "dots": 5,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 68
+      },
+      "targetSuccesses": 12,
+      "sacrifice": "3 Willpower",
+      "summary": "The next time you enter torpor, your mind travels in dream form to the Autochthonous Depths of the Underworld beneath where you lie, for as long as the torpor lasts. There your Mental Attributes replace the matching Physical ones and you have a separate Health track of Resolve + your Blood Potency's trait maximum; if that form is destroyed you return to your body. A Strix or ghost can possess your empty body unresisted, stranding your mind below until it leaves, and dying there loses your mind for good."
+    },
+    {
+      "id": "false-shade",
+      "name": "False Shade",
+      "discipline": "necromancy",
+      "dots": 5,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 68
+      },
+      "targetSuccesses": 12,
+      "sacrifice": "A sapient living being",
+      "summary": "Target successes are 12 plus the Potency you choose beforehand; extra successes add none. Kill a bound, helpless person to forge their essence into a Rank 2 ghost that must obey you, with you as its only Anchor. Spend Potency one-for-one on its Power, Finesse and Resistance, on Disciplines you know or Numina you can use, or on Manifestations beyond its Rank (never Claim or Bargain), within Rank 2 limits. It never re-forms once discorporated, and you can have only one unless another is locked in a Fetter."
+    },
+    {
+      "id": "infuse-undead",
+      "name": "Infuse Undead",
+      "discipline": "necromancy",
+      "dots": 5,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 68
+      },
+      "targetSuccesses": 9,
+      "sacrifice": "2 extra Vitae, spilled on the ground",
+      "summary": "Give an animated corpse, yours or any other caster's, a measure of awareness until the next sunrise: basic memory of its life, speech, and for a human the Retainer field or Mental traits it had in life (an animal gains the cunning of its kind). It still obeys. You may also give it dots of your own Disciplines equal to Potency, and Vitae up to its Resistance or Stamina, which it uses as a ghoul does."
+    },
+    {
+      "id": "lichs-touch",
+      "name": "Lich's Touch",
+      "discipline": "necromancy",
+      "dots": 5,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 69
+      },
+      "targetSuccesses": 8,
+      "sacrifice": "A living creature of Size 2 or more, drained to death (you gain no Vitae from it)",
+      "summary": "At any time later that night, touch a living victim to release the stored death: they take aggravated damage equal to the rite's Potency minus their Stamina, and you gain a Vitae for each point they suffer."
+    },
+    {
+      "id": "poppet",
+      "name": "Poppet",
+      "discipline": "necromancy",
+      "dots": 5,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 69
+      },
+      "targetSuccesses": 15,
+      "contestedBy": "Stamina + Blood Potency",
+      "focus": "A doll made with a sympathetic tie to the victim (an important possession, hair or blood)",
+      "summary": "Tie a doll to a named victim within twice your Blood Potency in kilometres for a month. Once a night, a pin in it holds one effect for up to an hour: heart (a vampire is staked; others count Stamina as 0), eye (Blind), ear (Deafened), mouth (Mute), stomach (can't feed, eat or regain supernatural energy), head (a penalty equal to Potency on Mental actions), or limbs (the same penalty on Physical actions, or an Arm or Leg Wrack Tilt)."
+    },
+    {
+      "id": "measure-of-potency",
+      "name": "Measure of Potency",
+      "discipline": "necromancy",
+      "dots": 1,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 73
+      },
+      "targetSuccesses": 7,
+      "sacrifice": "A drop of Vitae mixed with a drop of mercury",
+      "summary": "Harbingers procedure. Cast in a place resonant with death (a graveyard, a haunt, the haven of a vampire of Blood Potency 3 or more, the Underworld). For the rest of the night you sense everything tied to death within reach of your Kindred Senses: vampires, ghouls, ghosts, other beings with power over death, and places and objects marked by death or necromancy; hidden things call for a Clash of Wills. You know which are vampiric, recognise kinds you have catalogued before, and can tell whether a vampire has more or less Blood Potency and Vitae than you."
+    },
+    {
+      "id": "measure-of-potency-advanced",
+      "name": "Measure of Potency (Advanced)",
+      "discipline": "necromancy",
+      "dots": 3,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 73
+      },
+      "targetSuccesses": 9,
+      "sacrifice": "A drop of Vitae mixed with a drop of mercury, and 1 more Vitae",
+      "summary": "Harbingers procedure. Cast anywhere, it lets you sense for the rest of the night everything tied to death within reach of your Kindred Senses, know which are vampiric, and tell whether a vampire has more or less Blood Potency and Vitae than you; hidden things call for a Clash of Wills. With four more target successes than the basic procedure's 7, you can also ask Potency yes, no or maybe questions about the nature or ties to death of what you sense, before the night ends."
+    },
+    {
+      "id": "necrophage",
+      "name": "Necrophage",
+      "discipline": "necromancy",
+      "dots": 4,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 73
+      },
+      "targetSuccesses": 9,
+      "resistedBy": "Stamina",
+      "sacrifice": "A mouthful of rotten teeth",
+      "summary": "Harbingers procedure. After casting, release it on anyone within reach of your Kindred Senses, rolling Presence + Occult + Thanatology - Stamina. Each success strips a point of Vitae, Plasm, Essence or another death-aligned energy from the victim; you gain half that much Vitae (rounded up), or the full amount as Plasm if you are under Black Veins. Those with no such energy are unaffected, and for a caster who isn't a Harbinger the drain shows as black ectoplasm."
+    },
+    {
+      "id": "necrophage-advanced",
+      "name": "Necrophage (Advanced)",
+      "discipline": "necromancy",
+      "dots": 5,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 73
+      },
+      "targetSuccesses": 10,
+      "resistedBy": "Stamina",
+      "sacrifice": "A mouthful of rotten teeth",
+      "summary": "Harbingers procedure. After casting, release it on anyone within reach of your Kindred Senses, rolling Presence + Occult + Thanatology - Stamina. Each success strips a point of Vitae, Plasm, Essence or another death-aligned energy; you gain half that much Vitae (rounded up), or the full amount as Plasm if you are under Black Veins. This version affects any living being, and one with no such energy takes aggravated damage instead."
+    },
+    {
+      "id": "shift-the-scales",
+      "name": "Shift the Scales",
+      "discipline": "necromancy",
+      "dots": 5,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 73
+      },
+      "targetSuccesses": 10,
+      "contestedBy": "Stamina + Blood Potency (if unwilling)",
+      "sacrifice": "3 Vitae (or the equivalent) from each party",
+      "summary": "Harbingers procedure. With a subject resonant with death who has Supernatural Tolerance 2 or more present throughout (restrained if unwilling), take one dot of Blood Potency from them or give them one of yours, or two dots at Potency 5 or more. It lasts 24 hours or until either of you dies, and can be renewed before it lapses. Used on a torpid vampire it changes how long they sleep. It counts as affecting both body and soul."
+    },
+    {
+      "id": "sanguine-auger-bloodlines-the-resurrected",
+      "name": "Sanguine Auger",
+      "discipline": "cruac",
+      "dots": 1,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 83
+      },
+      "targetSuccesses": 6,
+      "summary": "Divine through the blood of a victim you fed on within the last week: your next daysleep brings a cryptic vision of something new about them (Touchstones, Merits, lineage back Crúac generations, a mortal's blood bonds). Extra Vitae buys more facts or clearer visions."
+    },
+    {
+      "id": "clothos-skein-bloodlines-the-resurrected",
+      "name": "Clotho's Skein",
+      "discipline": "cruac",
+      "dots": 5,
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 84
+      },
+      "targetSuccesses": 9,
+      "resistedBy": "Resolve + Blood Potency",
+      "summary": "In your next daysleep, walk the dream-threads linking Kindred within a mile, and two kilometres more for each extra Potency, and plant one idea or goal in a chosen sleeper, who pursues it in their own way; a player's character is Tasked until it's resolved. It can't make them harm themselves."
+    }
+  ],
+  "mysteries": [
+    {
+      "id": "tezcatl",
+      "name": "Tezcatl",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 31
+      },
+      "summary": "Nahualli only. The bloodline's answer to the Coils: give the Man and the Beast each their turn so that neither rules the other. Learned from a teacher and bought as a Mystery's Coils are.",
+      "coil": {
+        "name": "Aspects of Tezcatl",
+        "summary": "Five Aspects that quiet the predatory aura, set the Man or the Beast in charge for a while, and let you start or put off frenzy on your own terms."
+      },
+      "tiers": [
+        {
+          "dots": 1,
+          "id": "conciliation",
+          "name": "Conciliation",
+          "page": 31,
+          "summary": "In a scene where you haven't lashed out, you can choose flight against another vampire's or supernatural being's predatory aura without taking the Condition or effect that goes with it. You then can't lash out for the rest of the scene unless you fall into uncontrolled frenzy."
+        },
+        {
+          "dots": 2,
+          "id": "lifes-reflection",
+          "name": "Life's Reflection",
+          "page": 31,
+          "summary": "With blush of life active, you take no low-Humanity penalties with mortals and your predatory aura is hidden from other Kindred. Lashing out ends both until you spend another Vitae to renew the blush."
+        },
+        {
+          "dots": 3,
+          "id": "focus-the-aspect",
+          "name": "Focus the Aspect",
+          "page": 31,
+          "summary": "With blush of life, you may swap your Dirge for a Virtue that fits your Mask while it lasts, and gain a temporary Touchstone, \"The Man\", at your first open spot, even Humanity 1. Or spend a Willpower to swap your Mask for a Vice that fits your Dirge for the night: you can't resist frenzy (you can still ride the wave), but have 8-again to lash out or hunt and add half your Blood Potency again, rounded up, to the relevant traits in frenzy."
+        },
+        {
+          "dots": 4,
+          "id": "the-smoking-mirror",
+          "name": "The Smoking Mirror",
+          "page": 32,
+          "summary": "Spend a Willpower to enter frenzy as though involuntarily for the rest of the scene; it can't be prevented or cut short. If the Beast gets what it wanted, you can't be driven into involuntary frenzy for the rest of the night, though the Coil of the Wyrm can still provoke one."
+        },
+        {
+          "dots": 5,
+          "id": "complete-separation",
+          "name": "Complete Separation",
+          "page": 32,
+          "summary": "Spend a Willpower when about to frenzy to hold it off for a whole scene instead of a turn, and again to keep holding. With less than an hour to sunrise the Beast breaks through and you resist as usual, with the Willpower you spent as a bonus."
+        }
+      ],
+      "bloodline": "nahualli"
+    }
+  ],
+  "scales": [
+    {
+      "id": "ceasing-water",
+      "name": "Ceasing Water",
+      "mystery": "tezcatl",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 32
+      },
+      "prerequisiteCoils": [
+        {
+          "mystery": "tezcatl",
+          "tier": "conciliation",
+          "dots": 1
+        }
+      ],
+      "cost": {},
+      "dicePool": null,
+      "duration": "The rest of the chapter",
+      "summary": "Nahualli rite. Beat a victim until they cry out, then drown them. For the rest of the chapter, every resisted action aimed at you takes -2, as if you had spent Willpower to resist; real Willpower doesn't add to it, and contested actions are unaffected."
+    },
+    {
+      "id": "day-of-the-dead",
+      "name": "Day of the Dead",
+      "mystery": "tezcatl",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 32
+      },
+      "prerequisiteCoils": [
+        {
+          "mystery": "tezcatl",
+          "tier": "the-smoking-mirror",
+          "dots": 4
+        }
+      ],
+      "cost": {},
+      "dicePool": null,
+      "summary": "Nahualli rite. Burn a victim alive, drag them from the fire before they die and cut out the heart. Make a detachment roll at your current Humanity: on a success gain a dot of Humanity, to no more than 7. Any failure counts as a dramatic failure, and you can't use the rite again until you resolve Jaded."
+    },
+    {
+      "id": "the-great-feast-day-rite",
+      "name": "The Great Feast-Day Rite",
+      "mystery": "tezcatl",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 32
+      },
+      "prerequisiteCoils": [
+        {
+          "mystery": "tezcatl",
+          "tier": "focus-the-aspect",
+          "dots": 3
+        }
+      ],
+      "cost": {},
+      "dicePool": null,
+      "duration": "Turns equal to your maximum Vitae",
+      "summary": "Nahualli rite. Behead a standing female captive and drag the body about to spread the blood. You, and up to one more vampire per dot of your Blood Potency standing on the bloodied ground, gain one Vitae a turn for as many turns as your maximum Vitae."
+    },
+    {
+      "id": "rite-of-the-flayed-man",
+      "name": "Rite of the Flayed Man",
+      "mystery": "tezcatl",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 33
+      },
+      "prerequisiteCoils": [
+        {
+          "mystery": "tezcatl",
+          "tier": "lifes-reflection",
+          "dots": 2
+        }
+      ],
+      "cost": {},
+      "dicePool": null,
+      "duration": "72 hours from the following night",
+      "summary": "Nahualli rite. At the start of a night, capture a male victim on your own, flay him alive and wear the skin until dawn; it fails if you frenzy. Your Blood Potency and Humanity then count as one dot higher for dice pools and passive calculations such as torpor and maximum Vitae, but not for diablerie, the Embrace, detachment or anything permanent."
+    },
+    {
+      "id": "tezcatlipocas-gift",
+      "name": "Tezcatlipoca's Gift",
+      "mystery": "tezcatl",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 33
+      },
+      "prerequisiteCoils": [
+        {
+          "mystery": "tezcatl",
+          "tier": "complete-separation",
+          "dots": 5
+        }
+      ],
+      "cost": {},
+      "dicePool": null,
+      "duration": "The rest of the night",
+      "summary": "Nahualli rite. Keep a male vampire captive in comfort for a year and a day, then cut out his heart at a shrine and destroy him. Until sunrise one vampire can drink the blood in the heart for the benefits of diablerie with no risk of addiction, no Tainted Condition and no breaking point for the diablerie itself."
+    }
+  ],
+  "conditions": [
+    {
+      "id": "paranoid",
+      "name": "Paranoid",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 10
+      },
+      "persistent": false,
+      "summary": "You're sure someone or something is after you. -1 to dice pools using Composure. Pick one thing as the sign of it, such as a phrase, a colour, a business or a government body; you treat anyone you connect with that sign as a threat. It lasts for nights equal to the Blood Potency of the vampire who caused it.",
+      "resolution": "Find conclusive proof that no one is after you, or expose the conspiracy.",
+      "possibleSources": "Chain the Enslumbered Mind",
+      "affects": [
+        {
+          "targets": [
+            "attribute:composure"
+          ],
+          "text": "Paranoid: -1 to dice pools using Composure"
+        }
+      ]
+    },
+    {
+      "id": "radio-sickness-bloodlines-the-resurrected",
+      "name": "Radio Sickness",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 86
+      },
+      "persistent": true,
+      "summary": "The God-Machine gave you a message you couldn't understand or act on. Ringing ears, grinding teeth and stabbing nerve pain give -1 to Mental rolls, Stealth rolls and rolls in combat, worsening by one each week you leave Its instructions undone, to -5. If you stay at -5 for another week without carrying them out, you bleed inside: 1 lethal damage a day, which can't be prevented or healed until the Condition is resolved.",
+      "resolution": "Carry out the God-Machine's orders.",
+      "beat": "Someone notices your strange behaviour in a way that harms or endangers you.",
+      "possibleSources": "An omen from the God-Machine; Configure Receiver (Dead Signal)"
+    }
+  ],
+  "tilts": [
+    {
+      "id": "poor-light",
+      "name": "Poor Light",
+      "source": {
+        "book": "nmd-bloodlines-the-resurrected",
+        "page": 62
+      },
+      "kind": "environmental",
+      "summary": "Dim, strobing or flickering light makes it hard to see and to follow movement. -2 to sight-based Perception actions and ranged attacks, -3 at medium range and -4 at long range.",
+      "cause": "Natural darkness with only dim ambient light, such as open country at night away from city lights, or a disorienting setting such as a nightclub with its light show running. Light from outside reaching into a Darkened Soul's darkness also causes it.",
+      "ending": "Bringing, finding or making a light source."
+    }
+  ]
+}

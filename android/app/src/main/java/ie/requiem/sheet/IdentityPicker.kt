@@ -45,13 +45,13 @@ internal fun IdentityRow(field: CharacterDetail, c: CharacterSave, catalog: Cata
 internal fun IdentityDialogs(route: String, c: CharacterSave, catalog: Catalog, edit: (SheetEdit) -> Unit, navigate: (String?) -> Unit) {
     val parts = route.split('|'); val field = CharacterDetail.valueOf(parts[1])
     val value = field.value(c, catalog)
-    val entry = field.catalogKind?.let { catalog.entry(it, catalog.source(it, value)) }
+    val entry = field.catalogKind?.let { catalog.entry(it, field.source(c, catalog)) }
     when {
         parts[0] == "identityCustom" -> TextPrompt("Custom ${field.label}", field.label, value, false, true, {
             edit(SheetEdit.Detail(field, it)); navigate(null)
         }, { navigate(null) })
         parts[0] == "identityDetail" && entry != null -> EntryDetailSheet(c.bookDetail(entry, catalog)) { navigate(null) }
-        else -> IdentityPicker(field, c, catalog, { edit(SheetEdit.Detail(field, it)); navigate(null) },
+        else -> IdentityPicker(field, c, catalog, { edit(SheetEdit.Identity(field, it)); navigate(null) },
             { navigate("identityCustom|${field.name}") }, { navigate(null) })
     }
 }
@@ -59,7 +59,7 @@ internal fun IdentityDialogs(route: String, c: CharacterSave, catalog: Catalog, 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun IdentityPicker(field: CharacterDetail, c: CharacterSave, catalog: Catalog,
-    onChoose: (String) -> Unit, onCustom: () -> Unit, dismiss: () -> Unit) {
+    onChoose: (TraitSource) -> Unit, onCustom: () -> Unit, dismiss: () -> Unit) {
     var search by rememberSaveable { mutableStateOf("") }
     var closing by remember { mutableStateOf(false) }
     val options = remember(field, c, search) { c.identityOptions(field, catalog, search) }
@@ -76,14 +76,15 @@ private fun IdentityPicker(field: CharacterDetail, c: CharacterSave, catalog: Ca
         "identity", dismiss, state) {
         item { TextButton(onClick = { finish(onCustom) }, enabled = !closing) { SheetText("Custom ${field.label}") } }
         if (field in listOf(CharacterDetail.Bloodline, CharacterDetail.Covenant)) item {
-            TextButton(onClick = { finish { onChoose("") } }, enabled = !closing) { SheetText(if (field == CharacterDetail.Bloodline) "No Bloodline" else "Unaligned") }
+            TextButton(onClick = { finish { onChoose(TraitSource(custom = "")) } }, enabled = !closing) { SheetText(if (field == CharacterDetail.Bloodline) "No Bloodline" else "Unaligned") }
         }
         if (options.isEmpty()) item { SheetText("No matching entries", Modifier.padding(12.dp)) }
         catalog.bookSections(options, { it.entry }, { it.group }).forEach { section ->
             item("group-${section.id}") { CatalogSectionHeading(section.book, section.title) }
             items(section.entries, key = { "${section.id}/${it.entry.id}" }) { option ->
-                val selected = option.entry.name == field.value(c, catalog)
-                Column(Modifier.fillMaxWidth().clickable(enabled = !closing, role = Role.Button) { finish { onChoose(option.entry.name) } }
+                val selected = if (field == CharacterDetail.Mask || field == CharacterDetail.Dirge)
+                    option.entry.name == field.value(c, catalog) else option.entry.source() == field.source(c, catalog)
+                Column(Modifier.fillMaxWidth().clickable(enabled = !closing, role = Role.Button) { finish { onChoose(option.entry.source()) } }
                     .testTag("identity-option-${option.entry.id}").padding(vertical = 12.dp)
                     .semantics(mergeDescendants = true) { this.selected = selected }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {

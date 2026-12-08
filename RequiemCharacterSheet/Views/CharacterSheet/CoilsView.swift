@@ -89,10 +89,10 @@ struct CoilsView: View {
             }
             Menu {
                 // Grouped by book. Coils without a Mystery, like the Coil of Zirnitra, are learned as Coils, not followed
-                ForEach(Catalog.bundled.books, id: \.id) { book in
+                ForEach(Catalog.bundled.books.visible(includingUnofficial: character.showsUnofficialContent), id: \.id) { book in
                     let mysteries = Catalog.bundled.mysteries.all.filter { !$0.coilOnly && $0.source.book == book.id }
                     if !mysteries.isEmpty {
-                        Section(book.name) {
+                        Section(book.heading) {
                             ForEach(mysteries) { entry in
                                 Button(entry.name) {
                                     editsCustomMystery = false
@@ -138,10 +138,10 @@ struct CoilsView: View {
             let present = Set(character.coils.map(\.mystery))
             // Grouped by book, so it's clear where each Coil comes from. At creation, only the character's own
             // Mystery's Coil, which choosing the Mystery adds.
-            ForEach(Catalog.bundled.books, id: \.id) { book in
+            ForEach(Catalog.bundled.books.visible(includingUnofficial: character.showsUnofficialContent), id: \.id) { book in
                 let coils = Catalog.bundled.mysteries.all.filter { $0.source.book == book.id && !present.contains(.catalog($0.id)) }
                 if !coils.isEmpty {
-                    Section(book.name) {
+                    Section(book.heading) {
                         ForEach(coils) { entry in
                             Button(entry.coil.name) {
                                 character.coils.append(Coil(mystery: .catalog(entry.id)))

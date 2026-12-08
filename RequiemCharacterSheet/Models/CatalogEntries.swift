@@ -29,10 +29,16 @@ struct CatalogFile: Decodable {
     let archetypes: [ArchetypeEntry]
     let conditions: [ConditionEntry]
     let elderBanes: [ElderBaneEntry]
+    let tilts: [TiltEntry]
+    let weapons: [WeaponEntry]
+    let weaponTags: [WeaponTagEntry]
+    let armor: [ArmorEntry]
+    let equipment: [EquipmentEntry]
 
     enum CodingKeys: CodingKey {
         case format, version, book, disciplines, merits, banes, clans, bloodlines, covenants
         case rituals, devotions, mysteries, scales, archetypes, conditions, elderBanes
+        case tilts, weapons, weaponTags, armor, equipment
     }
 
     init(from decoder: Decoder) throws {
@@ -54,6 +60,11 @@ struct CatalogFile: Decodable {
         archetypes = try container.decode(.archetypes, default: [])
         conditions = try container.decode(.conditions, default: [])
         elderBanes = try container.decode(.elderBanes, default: [])
+        tilts = try container.decode(.tilts, default: [])
+        weapons = try container.decode(.weapons, default: [])
+        weaponTags = try container.decode(.weaponTags, default: [])
+        armor = try container.decode(.armor, default: [])
+        equipment = try container.decode(.equipment, default: [])
     }
 }
 
@@ -102,15 +113,29 @@ struct DisciplineEntry: CatalogEntry {
 
 /// How a Ritual Discipline is learned and cast (Vampire: The Requiem pp. 150–152).
 struct RitualRules: Decodable {
-    /// The covenant that teaches it.
-    let covenant: CatalogEntryID
-    /// The Status in that covenant needed to learn new rituals.
+    /// The covenant that teaches it. None for one that no covenant keeps to itself, e.g. Necromancy, which is learned
+    /// from a teacher or through a bloodline.
+    let covenant: CatalogEntryID?
+    /// The Status in that covenant needed to learn new rituals. Left out, with the covenant, when there is none.
     let covenantStatusMinimum: Int
     /// How the Discipline limits Humanity.
     let humanity: HumanityRule
     /// What casting a ritual costs.
     let castingCost: Cost
     let castingPool: DicePool
+
+    enum CodingKeys: CodingKey {
+        case covenant, covenantStatusMinimum, humanity, castingCost, castingPool
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        covenant = try container.decodeIfPresent(CatalogEntryID.self, forKey: .covenant)
+        covenantStatusMinimum = try container.decode(.covenantStatusMinimum, default: 0)
+        humanity = try container.decode(HumanityRule.self, forKey: .humanity)
+        castingCost = try container.decode(Cost.self, forKey: .castingCost)
+        castingPool = try container.decode(DicePool.self, forKey: .castingPool)
+    }
 
     enum HumanityRule: String, Decodable {
         /// Humanity can't rise above 10 minus the Discipline's dots, and learning a dot is a breaking point
@@ -122,6 +147,8 @@ struct RitualRules: Decodable {
         case none
         /// Casting a ritual is a breaking point at Humanity 6 minus its dots or higher. Therion.
         case breakingPointAtSixMinusDots
+        /// Casting a ritual is a breaking point at Humanity 7 or higher. Necromancy.
+        case breakingPointAtSeven
     }
 }
 
@@ -264,9 +291,11 @@ struct ClanEntry: CatalogEntry {
     let summary: String
     /// Another clan's Merits its members may take.
     let meritAccess: [ClanMeritAccess]
+    /// Merits of another kind of character that its members may take.
+    let templateAccess: [TemplateMeritAccess]
 
     enum CodingKeys: CodingKey {
-        case id, name, nickname, source, favoredAttributes, disciplines, bane, summary, meritAccess
+        case id, name, nickname, source, favoredAttributes, disciplines, bane, summary, meritAccess, templateAccess
     }
 
     init(from decoder: Decoder) throws {
@@ -280,6 +309,7 @@ struct ClanEntry: CatalogEntry {
         bane = try container.decode(ClanBane.self, forKey: .bane)
         summary = try container.decode(String.self, forKey: .summary)
         meritAccess = try container.decode(.meritAccess, default: [])
+        templateAccess = try container.decode(.templateAccess, default: [])
     }
 }
 
@@ -340,9 +370,22 @@ struct BloodlineEntry: CatalogEntry {
     let requiredCovenant: CatalogEntryID?
     /// Another clan's Merits its members may take, e.g. the Icelus with Dream Visions as though Mekhet.
     let meritAccess: [ClanMeritAccess]
+    /// Merits of another kind of character that its members may take, e.g. the Galloi with a Beast's Striking Looks
+    /// (Advanced).
+    let templateAccess: [TemplateMeritAccess]
+    /// What members gain on joining besides their Disciplines, if the book gives it a name, e.g. the Annunaku's Home
+    /// Sweet Home.
+    let gift: BloodlineGift?
+    /// Set for a bloodline whose members keep their own clan's Disciplines beside the ones listed, all but these,
+    /// e.g. the Septemi, who keep the two their clan shares with others and lose the one that is its alone.
+    let clanDisciplinesExcept: [CatalogEntryID]?
+    /// The bloodline this is another book's version of, e.g. Bloodlines: The Resurrected's Bron for Dark Eras 2's.
+    /// Its members count as that bloodline for everything only that bloodline may learn.
+    let countsAs: CatalogEntryID?
 
     enum CodingKeys: CodingKey {
         case id, name, nickname, parentClans, source, summary, disciplines, bane, favoredAttributes, requiredCovenant, meritAccess
+        case gift, clanDisciplinesExcept, countsAs, templateAccess
     }
 
     init(from decoder: Decoder) throws {
@@ -358,10 +401,27 @@ struct BloodlineEntry: CatalogEntry {
         favoredAttributes = try container.decode(.favoredAttributes, default: [])
         requiredCovenant = try container.decodeIfPresent(CatalogEntryID.self, forKey: .requiredCovenant)
         meritAccess = try container.decode(.meritAccess, default: [])
+        gift = try container.decodeIfPresent(BloodlineGift.self, forKey: .gift)
+        clanDisciplinesExcept = try container.decodeIfPresent([CatalogEntryID].self, forKey: .clanDisciplinesExcept)
+        countsAs = try container.decodeIfPresent(CatalogEntryID.self, forKey: .countsAs)
+        templateAccess = try container.decode(.templateAccess, default: [])
+    }
+
+    /// The in-clan Disciplines of a member from this clan: the bloodline's own, with the clan's as well for a
+    /// bloodline that keeps them.
+    func inClanDisciplines(clan: ClanEntry?) -> [CatalogEntryID] {
+        guard let except = clanDisciplinesExcept, let clan else { return disciplines }
+        return disciplines + clan.disciplines.filter { !except.contains($0) && !disciplines.contains($0) }
     }
 }
 
 struct BloodlineBane: Decodable {
+    let name: String
+    let summary: String
+    let page: Int?
+}
+
+struct BloodlineGift: Decodable {
     let name: String
     let summary: String
     let page: Int?
@@ -431,6 +491,14 @@ struct ClanMeritAccess: Decodable, Equatable {
     let inPlaceOf: CatalogEntryID
 }
 
+/// Members of a clan or bloodline may take these Merits although they are written for another kind of character,
+/// `template`: the Merits' own "template" prerequisite counts as met. Their other prerequisites still apply. E.g. the
+/// Galloi with Striking Looks (Advanced), which Beast: The Primordial gives to Beasts.
+struct TemplateMeritAccess: Decodable, Equatable {
+    let template: String
+    let merits: [CatalogEntryID]
+}
+
 // MARK: - Blood sorcery, Devotions, Coils and Scales
 
 /// A Crúac rite or Theban miracle.
@@ -448,6 +516,10 @@ struct RitualEntry: CatalogEntry {
     let resistedBy: String?
     /// The object a Theban miracle consumes.
     let sacrament: String?
+    /// The object a necromantic rite is worked through, which the casting leaves intact.
+    let focus: String?
+    /// What a necromantic rite destroys or gives up.
+    let sacrifice: String?
     let summary: String
 }
 
@@ -506,9 +578,11 @@ struct MysteryEntry: CatalogEntry {
     /// The Mystery this Coil counts as part of, for Experience costs and the Status limit, e.g. the Coil of the
     /// Quintessence is part of the Mystery of the Voivode.
     let partOfMystery: CatalogEntryID?
+    /// The bloodline that keeps this to itself and learns it without the Ordo Dracul, e.g. the Nahualli's Tezcatl.
+    let bloodline: CatalogEntryID?
 
     enum CodingKeys: CodingKey {
-        case id, name, source, summary, coil, tiers, coilOnly, partOfMystery
+        case id, name, source, summary, coil, tiers, coilOnly, partOfMystery, bloodline
     }
 
     init(from decoder: Decoder) throws {
@@ -521,6 +595,7 @@ struct MysteryEntry: CatalogEntry {
         tiers = try container.decode([CoilTier].self, forKey: .tiers)
         coilOnly = try container.decode(.coilOnly, default: false)
         partOfMystery = try container.decodeIfPresent(CatalogEntryID.self, forKey: .partOfMystery)
+        bloodline = try container.decodeIfPresent(CatalogEntryID.self, forKey: .bloodline)
     }
 
     func tier(_ dots: Int) -> CoilTier? {

@@ -32,8 +32,8 @@ android {
         applicationId = "ie.requiem.sheet"
         minSdk = 36
         targetSdk = 36
-        versionCode = 11
-        versionName = "1.0.0-beta.3"
+        versionCode = 12
+        versionName = "1.0.0-parity.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     signingConfigs {

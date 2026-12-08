@@ -72,6 +72,7 @@ class VisualParityUiTest {
         ui.onNodeWithTag("character-sheet").performScrollToNode(hasText("Add Shadow Facet"))
         ui.onNodeWithText("Add Shadow Facet").performClick(); capture("20-facet-picker")
         ui.onNodeWithTag("play-picker-search").performTextInput("Unchained")
+        ui.onNodeWithTag("play-picker-search").assertIsDisplayed().assertTextContains("Unchained")
         ui.onNodeWithTag("play-picker-options").performScrollToNode(hasText("Unchained"))
         ui.onNode(hasText("Unchained") and hasAnyAncestor(hasTestTag("play-picker-options"))).assertIsDisplayed()
         capture("21-picker-keyboard")

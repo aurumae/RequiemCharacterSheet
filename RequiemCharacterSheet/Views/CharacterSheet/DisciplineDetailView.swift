@@ -82,7 +82,10 @@ extension DisciplineDetailView {
         let known = character.rituals(of: .catalog(entry.id))
         Section(header: Text("Rituals").themedText(.subsectionHeader)) {
             VStack(alignment: .leading, spacing: 4) {
-                fact("Learned with", Character.ritualRequirementText(for: entry).prefix(1).uppercased() + Character.ritualRequirementText(for: entry).dropFirst())
+                let requirement = Character.ritualRequirementText(for: entry)
+                if !requirement.isEmpty {
+                    fact("Learned with", requirement.prefix(1).uppercased() + requirement.dropFirst())
+                }
                 fact("Casting cost", rules.castingCost.displayText == "Varies"
                      ? (rules.castingCost.note ?? "Varies")
                      : rules.castingCost.displayText + (rules.castingCost.note.map { " (\($0))" } ?? ""))
@@ -90,7 +93,9 @@ extension DisciplineDetailView {
                     fact("Dice pool", formula)
                 }
                 fact("Humanity", rules.humanity.description)
-                fact("Rituals", "Each dot comes with one ritual; others cost 2 Experiences each. A ritual can't be rated above your dots.")
+                // Without a covenant behind it, the free ritual depends on who taught it, which the summary explains
+                fact("Rituals", (rules.covenant == nil ? "A dot can come with one ritual" : "Each dot comes with one ritual")
+                     + "; others cost 2 Experiences each. A ritual can't be rated above your dots.")
             }
             .padding(.vertical, 4)
             .accessibilityElement(children: .combine)

@@ -164,9 +164,9 @@ internal fun ConditionDialogs(route: String, c: CharacterSave, catalog: Catalog,
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable private fun ConditionPicker(c: CharacterSave, catalog: Catalog, choose: (TraitSource) -> Unit, dismiss: () -> Unit) {
     var search by rememberSaveable { mutableStateOf("") }
-    val options = remember(catalog, search) {
+    val options = remember(catalog, search, c.showsUnofficialContent) {
         val query = CatalogSearch(search)
-        catalog.bookEntries(CatalogKind.conditions).filter { query.matches("${it.name} ${it.summary} ${it.citation}") }
+        c.visibleEntries(CatalogKind.conditions, catalog).filter { query.matches("${it.name} ${it.summary} ${it.citation}") }
     }
     val recent = c.recentConditionIDs(catalog).mapNotNull { id -> options.firstOrNull { it.id == id } }
     CatalogPicker("Add Condition", "Search Conditions", search, { search = it },

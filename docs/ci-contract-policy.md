@@ -108,3 +108,28 @@ On 13 November 2026 GitHub reported no repository rulesets and no protection on
 
 Automated strict parity does not certify visual, physical-device, TalkBack or Play
 delivery acceptance. Those remain recorded in the release handoff.
+
+## When GitHub has no runner
+
+GitHub's macOS runners are sometimes full. A job that waits about 15 minutes without one is cancelled before it
+starts, with the annotation "The job was not acquired by Runner of type hosted even after multiple attempts".
+`CI result` then fails with `got abandoned`, and the run is red although nothing was tested. This happened to
+`exchange` or `ios` on 9 and 30 November and 7 December 2026, twice on the weekly scheduled run.
+
+`.github/workflows/retry-unstarted-jobs.yml` runs after every "Character save contract" run and re-runs the failed
+jobs when `scripts/ci_retry.py` finds all of these:
+
+- the run ended as a failure, not cancelled (a newer push or a person cancelling also leaves unstarted jobs);
+- at least one job was cancelled with no runner and no steps;
+- no other job except `CI result` ran and failed, so a real failure is never re-run or hidden;
+- the run has had fewer than three attempts;
+- no newer run exists on the same branch or pull request. Those share a concurrency group, so re-running the old
+  one would cancel the new one.
+
+It waits five minutes before the second attempt and ten before the third. A run that got no runner three times stays
+red: re-run it later with `gh run rerun <run id> --failed`. The decision is in the retry run's summary, and
+`scripts/tests/test_ci_retry.py` covers it.
+
+The retry workflow's own runs are listed on `main`, so name the workflow when asking for the latest result:
+`gh run list --workflow save-contract.yml --branch main --limit 1`. To see what it would do with a run without
+re-running it: `python3 scripts/ci_retry.py <run id> --dry-run`, or run the workflow by hand with a run id.

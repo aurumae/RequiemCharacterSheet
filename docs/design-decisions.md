@@ -110,8 +110,8 @@ on that sheet leaves unofficial books out; while it's on, they appear after the 
 "(Unofficial)". Official books are always shown and still can't be switched off. Turning the switch off doesn't
 remove anything the character already took. An unofficial entry is cited by its URL if it has one.
 
-The switch appears once an app has unofficial content. Forsaken has it now; Requiem will show it when its first
-unofficial catalog is added, which needs a Requiem save-format key.
+The switch appears once an app has unofficial content. Both apps have it: Forsaken from the start, Requiem since
+Bloodlines: The Resurrected was added on 30 November 2026 (see below).
 
 ## Werewolf: Moon Gifts come with auspice Renown, and can be swapped (2026-11-16)
 
@@ -354,3 +354,154 @@ The Android application ID is **`com.omccolgan.ForsakenCharacterSheet`**, matchi
 iOS. No Forsaken Play listing exists yet. Development starts with the approved
 save-protection/shared-foundation work; listing and release preparation come later
 and do not depend on Requiem's Play release.
+
+## Chronicles of Darkness books are shared by every game (2026-11-30)
+
+Hurt Locker is a Chronicles of Darkness "blue book": its content is open to nearly every kind of character. The user
+asked for it in both apps now, set up so that a later app for mortals, and other games, can use the same material.
+
+- **One file, every game.** A shared book is a single catalog file that every app reads, listed in each picker under
+  its own name like any other book. `docs/shared-catalog-format.md` describes it.
+- **Material for mortals goes in, marked.** The Supernatural Merits, and the Merits and Conditions of Hurt Locker's six
+  minor templates (the Atariya, the Dreamers, the Infected, the Plain, the Lost Boys and psychic vampires), are in the
+  catalog. A vampire's sheet marks them "Not available to Kindred" and a werewolf's "Only for mortals", as a warning:
+  outside guided creation they can still be put on the sheet, since the book lets a Storyteller allow them.
+- **Weapons, armor, equipment and Tilts are in the catalog**, with every number from the book's charts. The sheets
+  don't use them yet; they wait for the combat tools, as Tilts already did.
+- **Extra maneuvers for a core Style** (Hurt Locker's for Grappling and Martial Arts) are an entry of their own under
+  Hurt Locker, with the Style's name, as with a lodge that two books describe.
+
+Where the book misprints a chart, the catalog follows the reading below until the user rules otherwise:
+- The revolvers follow the Ranged Weapons chart on p. 133; its copy on p. 152 has their columns out of step.
+- Smoke, thermite and white phosphorous grenades have Initiative 0: their rows on p. 135 are missing the number, which
+  pushes the others one column left.
+- The sword's effect is the fuller one on p. 154, "+1 Durability (katana) or +1 Initiative (long sword)".
+- "AP" in the explosives charts is the Piercing tag.
+
+## Third-party books are unofficial content, and every book's version is offered (2026-11-30)
+
+None More Dark Publishing continues Vampire: The Requiem on the Storytellers Vault; many of its writers worked on the
+official line. Its books go in the catalogs as **unofficial content**, behind the switch. Bloodlines: The Resurrected
+(Revised) is the first.
+
+- **Requiem has the Unofficial Content switch**, at the foot of the Character section as in Forsaken, off by default
+  and saved with the character. Its line of description is each game's own; Requiem's reads "Fan-made and third-party
+  books, e.g. from the Storytellers Vault."
+- **Every book's version is offered.** We don't know which books a group plays with, so when two books give
+  different versions of the same thing, both are in the lists, each under its own book, and the player picks. The
+  user's words: "we include all variants and mark which book they come from." This covers Hurt Locker's extra
+  maneuvers for a core Style, and it covers a third-party book's rewrites and errata of official material: the rewrite
+  is an entry of its own under that book, and the official entry is never changed.
+- **A book's version of a bloodline counts as the original** for everything only that bloodline may learn. Someone
+  who picks this book's Lidérc can still take Spilled Blood's Lidérc Devotions, and either book's Bron can learn
+  either book's Crochan.
+- **A typed name never picks up an unofficial entry.** Typing "Sangiovanni" as a bloodline, or opening an older
+  character with that typed in, leaves it as the player's own text. Unofficial entries are taken only by choosing
+  them from a list. Otherwise an update that adds a book would silently give existing characters its rules.
+- **A book with pages is cited by them**, e.g. "Bloodlines: The Resurrected, p. 17". Only a source read online is
+  cited by its address.
+
+How Bloodlines: The Resurrected is read, until the user rules otherwise:
+- **Its errata to official books are separate entries**, named as the originals: its versions of ten Spilled Blood
+  bloodlines, with the Merits, Devotions and rites it changes, and "Bron (Dark Eras 2, revised)" and "Morbus (Dark Eras
+  Companion, revised)" beside its own short write-ups of the Bron and the Morbus.
+- **An "Advanced" rite is a rite of its own** at the higher dots, as the book lets it be bought separately. Its target
+  successes are the basic rite's plus the extra the book asks for. Soul Jar has two.
+- **Tezcatl is a Mystery with Scales**, as the book says it is bought. A Nahualli sees the Coils section without being
+  in the Ordo Dracul.
+- **The Septemi's "two common clan Disciplines"** are the two their clan shares with other clans: its three less
+  Auspex, Dominate, Majesty, Nightmare or Protean.
+- **Necromancy needs no covenant.** The sheet counts a rite with each dot as free, as for Crúac, though the book gives
+  the free rite only to those with Status in a bloodline or faction that practises it, or a Mentor.
+- **Left out:** the "General Specialists" Jharana without the God-Machine (the book doesn't say what replaces Dead
+  Signal in its dice pools), the Parliamentarians as a concordat (needs another book), the Rossellini ghoul family,
+  and the choices the sheet can't hold: the Players' two chosen Disciplines and extra bane, and the Sangiovanni cadet
+  branches' Disciplines. Those are described in the entries' text.
+
+How Bloodlines: The Devoted (Revised) is read, until the user rules otherwise (2026-12-08):
+- **A full write-up and a short one are both offered.** Nine of its thirty bloodlines have a short write-up in
+  Bloodlines: The Resurrected, and its own short Annunaku and Zelani are written up in full there. This book's entry
+  counts as the other's, so a Baddacelli of either book learns Mimetismo, which is a Discipline here and a one-line
+  gift there.
+- **"X can access the following" means only X.** Merits and Devotions under that heading need the bloodline, including
+  two whose own prerequisite line leaves it out (Because I Built It, Gifted Nightmares). The Therion's Devotions and the
+  Sotoha's Oaths are open to others, as the book says.
+- **Suikast is the Azerkatil's own Ritual Discipline**, with their six formulae. It caps Humanity as Crúac does. The
+  book's adjustments to Kimiya itself (no formula above your Humanity; Sated and Jaded) aren't entered: a second Kimiya
+  would have no formulae, since a rite belongs to one Discipline. For the same reason an Azerkatil doesn't see Dark Eras
+  2's Kimiya formulae under Suikast, though the book lets them be cast with it.
+- **Necromancy and its five sample rites are reprints** of the first book's and aren't entered again.
+- **The Mystery of the Vigilant is the Libitinarii's, and the Agon the Agonistes'.** The book prints one Coil and says
+  the Agon "works exactly the same", so the Agon is a Mystery of its own with the same five steps, and the three sample
+  Scales are entered again as its Trials. Each bloodline learns its own outside the Ordo Dracul; anyone else gets the
+  usual warning, though the book lets a Storyteller offer the Vigilant to any Dragon. Kamen is the Sotoha's Mystery
+  with Tatemae as its Scale, and the optional Coil of the Diviner is open to every Dragon.
+- **Bloodlines of any clan.** The Mortifiers of the Flesh keep their clan's three Disciplines and add Scourge. The
+  Therion and the Icarians keep the one only their clan has. The Icarians also keep one their clan shares, which the
+  player chooses: the sheet can't hold that choice and counts it as out-of-clan.
+- **A Merit that swaps an in-clan Discipline** (Vital Versatility, Snake Sister, Atavistic Throwback, Mean Girl,
+  Mecenas, Systems Analyst) says so in its text, like Cadet Branch. The sheet doesn't change what is in-clan.
+- **Its errata for three clans are clans of their own**: "Dukhan", "Pijavica" and "Bekaak", under this book. The
+  Qareen take either Dukhan.
+- **The Betrayed are six clans and seven bloodlines.** Each house is a clan, e.g. "Betrayed (House Irinov)", with the
+  clan's bane and the house's in one. Each Specter is a bloodline of those clans that adds its one Discipline, e.g.
+  "Anfisa (Betrayed Specter)". The sheet doesn't know that a Discipline outside the house costs them 5 Experiences.
+- **Options the book prints in a sidebar are entries**: the Dunia as a Gangrel bloodline, "Dunia (Gangrel)", and the
+  Society of Libitina's five initiation benefits as a Merit.
+- **The Therion's Investments are described, not listed.** They are Strix Dread Powers, which the sheet has no place
+  for.
+- **Misprints.** Refuge of Forbiddance is headed "•• or •••" and its text speaks of three and four dots: the heading is
+  followed. The Crow's Curse turns a success "to" a failure, not "or".
+- **"Cursed" is listed as "Cursed (Sunnikuse)" for now.** Android still links a typed name to an unofficial entry, and
+  would have taken over custom Conditions called "Cursed". The name can lose its bracket once Android has that rule.
+- **Left out:** the Devoted Status system, the Qareen's Dream Systems and "Sleeping with the Fishes" (rules for a
+  scene, not traits), the Nepheshim as a concordat and Geist Ceremonies as Merits (each needs another book), the one-dot
+  Merits for a Courtoisie maneuver passed over, Nereids, the Montanari ghoul family, and what the book says about
+  ritual sorcery Themes, instant casting, the Overseers and the Necropolis.
+
+## Another game's Merits are listed, marked, and opened by whoever grants them (2026-12-08)
+
+Beast: The Primordial introduced Advanced and Epic Merits, and other books give vampires ways to take them. The user
+asked for its Merits in the catalog, with care, since Beast may get an app of its own, and for a way to open them to
+another kind of character who belongs to a bloodline, or the like, that grants them.
+
+- **Beast: The Primordial is a book in its own file**, official, which Requiem reads beside its own. A Beast app would
+  read the same file. `docs/shared-catalog-format.md` has the format.
+- **Only what the other books lack is entered**: the Advanced and Epic Merits, the Merits of a Beast alone (Epic
+  Potential, Fist of Nightmares, Guilty Pleasure, Hunger Management, Spoor), and three open to anyone (Killer
+  Instinct, Relentless Assault, Library (Advanced)). The book's reprints of Chronicles of Darkness Merits are the same
+  Merits and stay under their own books.
+- **A Merit that says "Beast" is marked "Only for Beasts"** on a vampire's sheet. It is a warning: the Merit can still
+  be added outside guided creation, as the book lets a Storyteller allow it (p. 112).
+- **A bloodline or clan can open such a Merit to its members.** The grant belongs to the entry that makes it, so it
+  comes and goes with the bloodline, and with the Unofficial Content switch only in that the bloodline does.
+- **A book's rewrite of such a Merit for Kindred is that book's version**, as everywhere else.
+
+How the books are read, until the user rules otherwise:
+- **The None More Dark books reprint three of Beast's Advanced Merits with "Kindred" for "Beast".** Two are word for
+  word, each in a bloodline's section, and are entered as that bloodline being given Beast's Merit: Striking Looks
+  (Advanced) for the Galloi (The Resurrected) and the Kallisti (The Devoted), and Eidetic Memory (Advanced) for The
+  Devoted's Agonistes. The third, Giant (Advanced), is rewritten around Blood Potency and is The Devoted's own version,
+  open to Kindred as it was. The other reading is that "Kindred" opens the first two to every vampire, which is how
+  they were entered before; the books' own Advanced Merits (Taste, Interdisciplinary Specialty, Unsettling Gaze) are
+  still entered that way.
+- **Spoor is a Beast's**, though its prerequisite line doesn't say so: it works only against the Heroes who hunt one.
+- **Direction Sense (Epic) and Library (Advanced) don't name Beasts** and are entered as printed. The first needs the
+  Advanced Merit, which does.
+- **Iron Skin (Advanced) and (Epic) need Iron Skin**, by the book's general rule (p. 112), though their own lines leave
+  it out.
+- **Beast's own Iron Skin isn't entered.** It is the Chronicles of Darkness Merit at half the dots (one or two, with
+  Brawl 2), a change for that game's characters. Iron Skin (Advanced) says its dots are on that scale.
+- **Forsaken doesn't read the book yet**: nothing gives a werewolf any of it.
+
+
+## Android parity takes priority over store releases (2026-12-08)
+
+The user has put official Android releases on the back burner because getting a
+Play Store release is challenging. Bring the Android apps up to parity with iOS,
+starting with Requiem, then return to Forsaken. Play listing, production access,
+release-policy and delivery work are deferred, not prerequisites for parity work.
+Keep character preservation, local installation and functional device validation
+in scope. The current Requiem follow-up is `docs/android-requiem-parity-plan.md`.
+This supersedes the earlier Forsaken-first implementation priority; it does not
+cancel or discard Forsaken's existing work or change either app's product scope.

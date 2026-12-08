@@ -65,8 +65,51 @@ struct ForsakenRulesTests {
     @Test func catalogHasTheChroniclesCoreMeritsAndConditions() {
         #expect(Catalog.bundled.merits.entry("fast-reflexes") != nil)
         #expect(!Catalog.bundled.conditions.all.isEmpty)
-        #expect(Catalog.bundled.books.map(\.id) == ["wtf2e-core", "cofd-core", "dark-eras", "dark-eras-2", "dark-eras-companion", "night-horrors-shunned-by-the-moon",
-                                                    "the-pack", "giver-of-gifts-1", "giver-of-gifts-2"])
+        #expect(Catalog.bundled.books.map(\.id) == ["wtf2e-core", "cofd-core", "dark-eras", "dark-eras-2", "dark-eras-companion", "hurt-locker",
+                                                    "night-horrors-shunned-by-the-moon", "the-pack", "giver-of-gifts-1", "giver-of-gifts-2"])
+    }
+
+    @Test func hurtLockerIsSharedWithRequiem() throws {
+        let catalog = Catalog.bundled
+        let fromBook = { (source: SourceReference) in source.book == "hurt-locker" }
+        #expect(catalog.book("hurt-locker")?.name == "Hurt Locker")
+        #expect(catalog.merits.all.filter { fromBook($0.source) }.count == 139)
+        // Nothing here was in a Werewolf book already, so all eighteen Conditions are Hurt Locker's
+        #expect(catalog.conditions.all.filter { fromBook($0.source) }.count == 18)
+        #expect(catalog.conditions.entry("lethargic")?.source.book == "hurt-locker")
+        // Its Tilts join the Werewolf books', and its weapons, armor and equipment are held for later
+        #expect(catalog.tilts.all.filter { fromBook($0.source) }.map(\.id)
+                == ["anticipated-blow", "bleeding", "burning", "pierced-armor", "pinned"])
+        #expect(catalog.weapons.all.count == 65 && catalog.armor.all.count == 12 && catalog.equipment.all.count == 30)
+        #expect(catalog.weapons.all.flatMap(\.tags).allSatisfy { catalog.weaponTags.entry($0.id) != nil })
+        #expect(catalog.weapons.entry("shotgun")?.tags.map(\.id) == ["9-again"])
+        #expect(catalog.merits.entry("iron-chin")?.styleTags.contains("Striking") == true)
+        // Every Merit it asks for is one a werewolf's catalogs have
+        let wanted = catalog.merits.all.filter { fromBook($0.source) }
+            .flatMap { $0.prerequisites + $0.prerequisitesAnyOf.flatMap { $0 } }.filter { $0.kind == .merit }
+        #expect(!wanted.isEmpty && wanted.allSatisfy { catalog.merits.entry($0.id ?? "") != nil })
+    }
+
+    @Test func supernaturalMeritsAreForMortals() throws {
+        let catalog = Catalog.bundled
+        let character = ForsakenCharacter()
+        // Chronicles of Darkness's and Hurt Locker's alike, the minor templates' included
+        for id in ["telekinesis", "mind-control", "damn-lucky", "psychic-vampirism"] {
+            let merit = try #require(catalog.merits.entry(id))
+            #expect(merit.category == .supernatural)
+            #expect(character.meritUnavailableReason(merit) == "Only for mortals", "\(id)")
+            // It's a warning, shown first, and the Merit can still be put on the sheet
+            #expect(character.unmetPrerequisites(for: merit).first?.isUnavailability == true, "\(id)")
+            #expect(character.unmetPrerequisites(for: merit).warningText.hasPrefix("Only for mortals"), "\(id)")
+        }
+        // The general and Fighting Merits are open to werewolves
+        for id in ["air-of-menace", "boxing", "trigger-discipline", "scarred"] {
+            #expect(character.meritUnavailableReason(try #require(catalog.merits.entry(id))) == nil, "\(id)")
+        }
+        // A Merit that builds on a mortal's says what it needs
+        let fixer = try #require(catalog.merits.entry("protocol-fixer"))
+        #expect(character.meritUnavailableReason(fixer) == nil && character.unmetPrerequisites(for: fixer).map(\.description) == ["The Protocol"])
+        #expect(character.unmetPrerequisites(for: try #require(catalog.merits.entry("apocalypsis-fidei"))).first?.description == "Only for humans")
     }
 
     @Test func werewolfCoreBookIsLoaded() {

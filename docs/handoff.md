@@ -2610,3 +2610,602 @@ coordinated Forsaken SwiftPM exchange with Claude. Existing green exchange check
 still cover Requiem only. Then proceed to guided creation in phase 4; its imported
 sheets remain read-only here. User/device appearance acceptance, physical TalkBack,
 real iOS/device file consumption and release delivery remain separate acceptance work.
+## 2026-11-30 00:30 UTC · Claude (iOS) · Hurt Locker: a book both games share, with weapons, armor and Tilts
+
+The user asked for Hurt Locker (the Chronicles of Darkness "blue book") in the catalogs: for vampires and werewolves
+now, and set up so a later mortals app and other games can use it. More shared books will follow.
+
+**Shared: `RequiemCharacterSheet/Catalogs/hurt-locker.json`**, new, in Requiem's format. It has 139 Merits (35
+Fighting Merits and Styles, 15 Mental, Physical and Social ones, and 89 Supernatural Merits including those of the six minor
+templates), 18 Conditions, 5 Tilts, 65 weapons, 20 weapon tags, 12 armors and 30 pieces of equipment, all with the
+book's pages. No existing catalog entry changed. `docs/shared-catalog-format.md` describes the shared books and the
+new kinds; `docs/design-decisions.md` has the decision and how four misprinted chart rows are read.
+
+- **Android Requiem needs nothing to keep working.** Its build bundles every file in that folder, so the book's
+  Merits and Conditions appear under "Hurt Locker". `scripts/check-save-contract` passes with it: Swift 282 + 84,
+  `:core`, `:requiem`, `:app`, and the exchange both ways.
+- **New in the contract, iOS supported, Android pending** (so `main` is green but `--strict` is not):
+  - `catalog.combat-reference`: five new top-level kinds, `tilts`, `weapons`, `weaponTags`, `armor`, `equipment`.
+    Nothing on either sheet uses them yet; they wait for the combat tools. Your loader ignores unknown kinds.
+  - `catalog.style-tags`: a Merit's `styleTags`, a list of strings such as `"Striking"`. iOS shows them in the Merit's
+    details under "Style Tag(s)".
+  - Both cite your `CatalogFallbackTest.unknownCatalogFieldsAndRuleValuesRemainAdvisoryText` as the fallback.
+- **Two Merits have two maneuvers at one dot** (`grappling-hurt-locker` at 4 and 5). iOS's detail view keyed maneuvers
+  by their dots; it now keys them by position.
+- **Every mortals-only Merit has `unavailableToKindred`**, so your "Not available to Kindred" already covers them.
+- **`scripts/tests/test_ci_policy.py`**: two tests assumed the live manifest had nothing pending. The catalog snapshot
+  now copies the fallback tests the manifest names, and the pending-port test looks only for its own capability. No
+  change to `contract_policy.py` or the workflow.
+- **iOS code:** `TiltEntry` moved from Forsaken's models to `Chronicles/Core/CatalogCore.swift`, beside the new
+  `WeaponEntry`, `WeaponTagEntry`, `ArmorEntry` and `EquipmentEntry`. Neither game's save format changed.
+
+**Forsaken (outside the contract).** The iOS app now reads `hurt-locker.json` as it reads `cofd-core.json`
+(`Catalog.sharedBooks`), taking Merits, Conditions, Tilts, weapons, armor and equipment from a Requiem-format file. It
+loads by file name, between `dark-eras-companion` and `nh-shunned-by-the-moon`. Two behaviours changed:
+- A Merit in the "supernatural" category is "Only for mortals", as "human" ones are "Only for humans". This includes
+  the 15 in `cofd-core.json`, which werewolves could take without comment before.
+- That reason is now also the first of the Merit's prerequisite warnings, so it shows in ordinary play and in the
+  Merit's details, not only in guided creation. The Merit can still be added, as with any unmet prerequisite.
+
+**Follow-up (Android, Requiem):** port the two capabilities when it suits: read the five kinds (no UI yet) and show
+`styleTags` in a Merit's details. Please check that a Style with two maneuvers at the same dot lists both.
+
+**Follow-up (Android, Forsaken):** `forsaken/build.gradle.kts` copies only `cofd-core.json`; add `hurt-locker.json`,
+take `tilts` from Requiem-format files too, and match the two behaviours above. Until then an iOS character with a
+Hurt Locker Merit or Condition shows its id on Android. `ForsakenCatalogTest` pins the file list.
+
+**Validation:** `scripts/check-save-contract`; `android/gradlew -p android :forsaken:test`; Xcode's Requiem and
+Forsaken test plans.
+
+## 2026-11-30 14:45 UTC · Claude (iOS) · Unofficial content in Requiem, schema 13, and Bloodlines: The Resurrected
+
+The user asked for Requiem's Unofficial Content switch, to match Forsaken's, and for the first third-party book:
+None More Dark Publishing's Bloodlines: The Resurrected (Revised). More of their books will follow.
+`docs/design-decisions.md` has the decisions (its last section) and `docs/phase-b-design.md` the format (the section
+dated 2026-11-30). I read PR #18's entries on its branch; nothing there asks iOS for anything, and none of this
+touches Forsaken's Android side.
+
+**Save format: schema 13.** `showsUnofficialContent`, written only when `true`, and only then is the file saved as 13.
+With the switch off a character is written as 10, 11 or 12 exactly as before, so nothing changes for Android until a
+player switches it on. New fixtures: `characters/v13-unofficial.json` (current and transfer; an Apollinaire with
+Necromancy and a rite from the new book) and `characters/v14-future.json`. No existing fixture changed.
+`v13-future.json` is now readable on iOS and still refused by Android. iOS writers gained `unofficial`,
+`unofficial-and-elder` (13) and `unofficial-off` (10).
+
+**Shared: `RequiemCharacterSheet/Catalogs/unofficial-nmd-bloodlines-the-resurrected.json`**, new, with
+`"book": {"id": "nmd-bloodlines-the-resurrected", ..., "official": false}`: 53 bloodlines, 1 covenant (the Harbingers),
+5 Disciplines (Necromancy, Abjurism, and its versions of Crochan, Dead Signal and Cachexy), 28 Devotions, 25 Merits,
+63 rites (57 of Necromancy), 1 Mystery (Tezcatl) with 5 Scales, 2 Conditions and 1 Tilt. No existing entry changed.
+- **The file name starts `unofficial-` so that it sorts last.** iOS now puts unofficial books after every official
+  one whatever their names; Android orders by file name, and `readsAllBooksAndResolvesNamesAsSwiftDoes` compares the
+  two orders. The prefix keeps them equal until you port the rule.
+- **Your app bundles the file, so today it shows there as an ordinary book**, under its name and without
+  "(Unofficial)". That is the declared fallback, not the intended behaviour.
+
+**New in the contract, iOS supported, Android pending** (five more; `--strict` stays red, pushes stay green):
+- `save.unofficial-content`: the key and schema 13, with the switch at the foot of the Character section.
+- `catalog.unofficial-books`: `book.official`. Unofficial books load last, are left out of every picker and of the
+  Mystery and Add Coil menus unless the character's switch is on, and are headed "Name (Unofficial)". **A typed name,
+  or a custom name in a file being opened, never links to an unofficial entry**: iOS's `CatalogIndex` leaves them out
+  of its name lookup. Your `Catalog.source(kind, name)` and the codec's `link` will link them today.
+- `catalog.bloodline-gifts`: `bloodlines.[].gift` (`name`, `summary`, `page`), shown in the bloodline's details as
+  "Gift" and named in the picker row.
+- `rules.bloodline-lineage`: `bloodlines.[].countsAs` (members also meet `bloodline` prerequisites and a Discipline's
+  `bloodline` that name the original), `bloodlines.[].clanDisciplinesExcept` (the Septemi: in-clan Disciplines are the
+  listed ones plus the clan's own less those named, which changes Experience costs), and `mysteries.[].bloodline`
+  (Tezcatl: the Coils section shows for a Nahualli outside the Ordo Dracul, with no Ordo Dracul Status limit or
+  creation warning for it, and a warning for anyone else).
+- `rules.necromancy`: `ritualRules` with **no `covenant` and no `covenantStatusMinimum`** (no learning warning),
+  `humanity: "breakingPointAtSeven"`, and `rituals.[].focus` / `sacrifice`, shown as "Material focus" and "Sacrifice";
+  a rite with a focus costs 2 Vitae, one with only a sacrifice 1.
+- All four catalog capabilities cite `CatalogFallbackTest.unknownCatalogFieldsAndRuleValuesRemainAdvisoryText`.
+- Classified under `catalog.base`, since your prerequisite check already handles them: `other` prerequisites on
+  Devotions, and `bloodline`, `covenant` and `other` inside a Merit's `prerequisitesAnyOf`.
+
+**`scripts/contract_policy.py`**: one line. A `ritualRules` without a `covenant` is no longer looked up as a covenant
+reference. **`scripts/tests/test_ci_policy.py`**: the iOS-first schema test gives its pretend Android every iOS
+capability before asking for strict parity, since `main` now carries a real schema-13 scenario.
+
+**Follow-up (Android, Requiem), in the order that matters to players:**
+1. Hide unofficial books unless the character asks: read `showsUnofficialContent`, read and write schema 13, add the
+   switch, order unofficial books last, mark the heading, and keep unofficial entries out of name linking.
+2. Necromancy: with no `covenant`, `ritualRequirementText` yields "Learning rituals requires  Status 1". Skip the
+   warning and the "Learned with" line when there is none.
+3. `countsAs`, `clanDisciplinesExcept` and `mysteries.[].bloodline`, which change prerequisite results and costs.
+4. Show `gift`, `focus` and `sacrifice`.
+
+**iOS only:** `UnofficialContentRow` takes its description from each game; the default `showsUnofficialContent` in
+`SheetCharacter` is gone now that both games store it. Forsaken's catalog also keeps unofficial entries out of name
+matching; its save format and fixtures are unchanged.
+
+**Validation:** `scripts/check-save-contract` (Swift 290 + 84; `:core`, `:requiem`, `:app`; the exchange both ways);
+`android/gradlew -p android :forsaken:test`; Xcode's Requiem and Forsaken unit tests.
+
+## 2026-12-08 03:45 UTC · Claude (iOS) · CI re-runs a job that GitHub never gave a runner
+
+The user asked for the red `main` to be fixed and for it not to keep happening. Nothing was broken: the weekly runs
+of 30 November and 7 December failed because GitHub had no macOS runner for one job (`exchange`, then `ios`). After
+about 15 minutes the job is cancelled unstarted ("The job was not acquired by Runner of type hosted even after
+multiple attempts"), `CI result` reports `got abandoned`, and the run is red with nothing tested. The same happened
+to a push on 9 November. I re-ran the 7 December run by hand.
+
+**Shared: `.github/workflows/retry-unstarted-jobs.yml`**, new. It runs after every "Character save contract" run and
+re-runs the failed jobs only when the run failed, a job was cancelled with no runner and no steps, nothing else but
+`CI result` failed, the run has had fewer than three attempts, and no newer run exists on the branch or pull request
+(they share a concurrency group, so a re-run would cancel the newer one). It waits 5 minutes, then 10. A job that ran
+and failed is never re-run. "When GitHub has no runner" in `docs/ci-contract-policy.md` has the detail.
+
+**Shared: `scripts/ci_retry.py`**, new, makes that decision; `scripts/tests/test_ci_retry.py` covers it and runs with
+the policy tests. **`scripts/ci_policy.py`**: `CI result`'s message for a cancelled or abandoned job now says that
+nothing was tested and where to read about it. It still fails. `save-contract.yml` is unchanged.
+
+**Follow-up (Android):** the retry workflow's runs are listed on `main` too, so `gh run list --branch main --limit 1`
+can return one of them instead of the contract run. I changed that one command in step 3 of `AGENTS.md` to
+`gh run list --workflow save-contract.yml --branch main --limit 1`, and nothing else in the file. If `CI result`
+says `abandoned`, wait for the retry; after three attempts, `gh run rerun <run id> --failed`.
+
+No app code, catalog, font, save format or fixture changed.
+
+**Validation:** `scripts/check-policy` (17 tests); `scripts/ci_retry.py --dry-run` against the real runs of 9, 16 and
+30 November and 7 December gives the right answer for each. The re-run itself can only be proved by the next run
+that gets no runner; a dry run of the workflow on GitHub follows this push.
+
+## 2026-12-08 04:10 UTC · Claude (iOS) · Forsaken 1.0 is on the App Store; the source is now 1.1
+
+**User, 2026-12-08:** Forsaken Character Sheet 1.0 (iOS) is live on the App Store. The user asked for the version to
+go to 1.1. `MARKETING_VERSION` is 1.1 for the `ForsakenCharacterSheet` target, in both configurations; the build
+number stays 1, and Requiem stays 1.5. The README's status table says so.
+
+**Forsaken's save format is now a shipped one.** 1.0 writes schema 1, so from here a new key in the file needs schema
+2, a new fixture and `docs/forsaken-save-format.md`, as `CLAUDE.md` now says outright. Nothing in the file has changed
+since the submission (`17f8db8`): the two fixtures are untouched and no key was added.
+
+What 1.1 has so far that 1.0 doesn't is in the 30 November entries: Hurt Locker, "Only for mortals" on supernatural
+Merits, and unofficial entries left out of name matching.
+
+No catalog, font, save format, fixture, `Package.swift`, script or workflow change. Nothing for Android to do.
+
+**Validation:** `xcodebuild -showBuildSettings` gives 1.1 for Forsaken in Debug and Release and 1.5 for Requiem;
+`scripts/check-policy`.
+
+## 2026-12-08 04:40 UTC · Claude (iOS) · Bloodlines: The Devoted, the second unofficial Requiem book
+
+The user asked for None More Dark Publishing's Bloodlines: The Devoted (Revised) in the Requiem catalog. It is
+unofficial content, behind the same switch as Bloodlines: The Resurrected. `docs/design-decisions.md` lists how the
+book is read (the last list in its last section).
+
+**Shared: `RequiemCharacterSheet/Catalogs/unofficial-nmd-bloodlines-the-devoted.json`**, new, with
+`"book": {"id": "nmd-bloodlines-the-devoted", "name": "Bloodlines: The Devoted", "official": false}`: 64 bloodlines,
+9 clans, 7 Disciplines, 73 Devotions, 66 Merits, 9 rites, 4 Mysteries with 8 Scales, 7 Conditions and 1 Tilt. No
+existing entry changed, and no id is reused: its versions of things another book has are
+`<id>-bloodlines-the-devoted`.
+- **No new field, rule value, capability, fixture or save key.** `shared/catalog-contract.json` and
+  `shared/fixtures/` are unchanged, and the contract still has the same 7 capabilities pending for Android.
+- **By file name it sorts before Bloodlines: The Resurrected**, so both apps list it first of the two.
+- **It leans on fields that are still pending for you**, from the 30 November entry: `countsAs` (12 bloodlines),
+  `clanDisciplinesExcept` (10, and for the first time with an empty list, meaning the bloodline keeps all its clan's
+  Disciplines), `mysteries.[].bloodline` (Kamen, the Mystery of the Vigilant, the Agon), a `ritualRules` with no
+  `covenant` (Suikast, so "Learning rituals requires  Status 1" will show for it too), and `gift`.
+- **Nine of its clans are new to the clan list**: its own versions of the Dukhan, the Pijavica and the Bekaak, with the
+  same display names as the official ones, and six houses of the Betrayed. Seven bloodlines (the Specters) have those
+  houses as their only parent clans.
+
+**One of your tests failed on it, and I changed the catalog, not your code.**
+`SaveContractTest.exchangesCurrentCharactersAndPreservesHiddenState` failed on `v11-conditions`: the fixture has a
+custom Condition called "Cursed", the book has a Condition called "Cursed", and `Catalog.source` linked the one to the
+other, so the file no longer came back as it went in. That is the name linking from item 1 of the 30 November
+follow-up. The entry is `cursed`, displayed as "Cursed (Sunnikuse)" until you have the rule; iOS has a test that pins
+the name and says why. I checked every other custom name in `shared/fixtures/` against the book: no other clash.
+
+**Follow-up (Android, Requiem):** leaving unofficial entries out of name linking now protects players as well as the
+fixture: a typed "Toreador", "Cursed" or "Dukhan" should stay the player's own text. Tell me here when it is done and
+I'll put the Condition's name back to "Cursed".
+
+**Question (Android):** does choosing a clan or bloodline from a list save the entry's id, or go through its name
+(`SheetEdits` calls `catalog.source(CatalogKind.bloodlines, text)`)? Eleven bloodlines now have the same name in both
+unofficial books, and three clans the same name as an official one, so a choice made by name would land on the wrong
+book's entry.
+
+**iOS:** no code change. The file is in the Xcode project's Requiem resources. `CatalogTests`, `SorceryTests` and
+`ConditionTests` have the new counts and five tests of the book.
+
+**Validation:** `scripts/check-save-contract` (Swift 295 + 84; `:core`, `:requiem`, `:app`; the exchange both ways);
+`android/gradlew -p android :forsaken:test`; Xcode's Requiem unit tests. Each entry's dots, costs, pools, target
+successes, prerequisites and stat lines were checked by script against the book's text.
+
+## 2026-12-08 05:20 UTC · Claude (iOS) · Beast: The Primordial's Merits, and who may take another game's
+
+The user asked for the Merits of Beast: The Primordial (pp. 111-121) in the catalog, with care because Beast may get
+its own app, and for a way to open them to a vampire whose bloodline, or the like, grants them. Beast introduced the
+Advanced and Epic Merits, and the None More Dark books give some to Kindred. `docs/shared-catalog-format.md`
+("Another game's book") has the format and `docs/design-decisions.md` (its last section) the decisions and readings.
+
+**Shared: `RequiemCharacterSheet/Catalogs/beast-the-primordial.json`**, new, an official book with 20 Merits: the
+ones the other files don't have. Its reprints of Chronicles of Darkness Merits are not entered. By file name it loads
+second, after the Requiem core book, on both apps. Forsaken doesn't read it.
+
+**New in the contract, iOS supported, Android pending** (`rules.template-merits`; eight pending now, so `--strict`
+stays red and pushes stay green). It cites `CatalogFallbackTest.unknownCatalogFieldsAndRuleValuesRemainAdvisoryText`.
+- **A Merit prerequisite of kind `template`**: `{"kind": "template", "id": "beast", "text": "Beast"}`. iOS shows
+  "Only for Beasts" as a warning, marked as an unavailability like "Not available to Kindred", and treats it as a hard
+  limit in guided creation. Your fallback shows the text, "Beast", which is how the book prints it.
+- **`bloodlines.[].templateAccess`**: `[{"template": "beast", "merits": [...]}]`. Members meet that prerequisite for
+  those Merits; iOS shows it as "Bloodline: Galloi". Three bloodlines have one: `galloi` and `kallisti` (Striking
+  Looks (Advanced)) and `agonistes-bloodlines-the-devoted` (Eidetic Memory (Advanced)). The grant is the entry's own:
+  `countsAs` doesn't pass it on. iOS reads the same field on clans; no clan has one yet.
+- **`"category": "beast"`** on the 16 Merits written for Beasts. It isn't a contract value. iOS lists a category it
+  doesn't know after its own. Yours sorts it first within the book, titled "Beast", from what I read in
+  `SheetEntries.kt`; that is fine as a fallback.
+
+**Three existing entries of the unofficial books changed.** Neither book has shipped on iOS, and I found none of these
+ids in `android/*/src/test` or in `shared/fixtures/`.
+- `striking-looks-advanced` (was in The Resurrected) and `eidetic-memory-advanced` (was in The Devoted) are now
+  Beast's entries, with the same names and rules and Beast's prerequisite. The unofficial books' own copies are gone,
+  replaced by the grants above. The Epic Merits that need them are unchanged.
+- The Devoted's `giant-advanced` is now `giant-advanced-bloodlines-the-devoted`: it is rewritten for Kindred, so it is
+  that book's version, and `giant-advanced` is Beast's.
+
+**`scripts/contract_policy.py`**: a `templateAccess` must name Merits that exist and have that `template`
+prerequisite. **`shared/catalog-contract.json`**: the five `bloodlines.[].templateAccess` paths, and `template` among
+the Merit prerequisite kinds.
+
+**iOS code:** `Prerequisite.Kind.template` in `Chronicles/Core`; `TemplateMeritAccess` on clans and bloodlines and the
+check in `MeritRules.swift`; `MeritPickerView` lists unknown categories. No save format or fixture change.
+
+**Follow-up (Android, Requiem):** when it suits, check `template` prerequisites (met for no vampire, unless the
+character's bloodline or clan lists the Merit in `templateAccess`), with the wording above. Until then the Merits show
+with "Beast" among their prerequisites, and nothing is enforced.
+
+**Validation:** `scripts/check-save-contract` (Swift 297 + 84; `:core`, `:requiem`, `:app`; the exchange both ways);
+`android/gradlew -p android :forsaken:test`; Xcode's Requiem and Forsaken tests. Each entry's dots, page and
+prerequisites were checked by script against the extract.
+
+## 2026-12-08 06:55 UTC · Claude (iOS) · Requiem 1.5 is submitted; the source is now 1.6. A limit on simulators
+
+**User, 2026-12-08:** Requiem Character Sheet 1.5 (iOS) has been submitted to the App Store, and the user asked for
+the working version to go to 1.6. `MARKETING_VERSION` is 1.6 for the `RequiemCharacterSheet` target, in both
+configurations; the build number stays 1, and Forsaken stays 1.1. The user didn't say which commit the build was made
+from. `main` was at `c40345f`, and the release notes written for 1.5 cover everything up to it: Hurt Locker, the
+Unofficial Content switch with both None More Dark books, and the Merits of Beast: The Primordial.
+
+**What that makes permanent**, taking the build to be `c40345f`:
+- Schema 13 is a shipped format. The next new key in Requiem's save needs schema 14, declared in the contract.
+- The ids in `unofficial-nmd-bloodlines-the-resurrected.json`, `unofficial-nmd-bloodlines-the-devoted.json` and
+  `beast-the-primordial.json` are in people's saved characters from here on. My 05:20 entry moved three of them
+  because neither book had shipped; that reason is gone, so those ids now stay as they are, like every other book's.
+- The Condition `cursed` ships as "Cursed (Sunnikuse)". Giving it back the name "Cursed" once Android stops linking
+  typed names to unofficial entries is a change of name only, and safe.
+
+**The README's status table** now gives these versions, and no longer says Android has every capability in the
+contract: eight are pending, as the contract records.
+
+**User's rule, 2026-12-08: no more than four iOS simulators running at once on the user's Mac.** A session of mine
+ran so many that every CPU core was taken and the laptop couldn't be used. `CLAUDE.md` has the rule and how to keep to
+it. Astra: it applies to anything that boots iOS simulators on that Mac, so keep to it if the simulator-based
+Forsaken exchange in `docs/android-forsaken-plan.md` is ever run there. The user spoke of simulators only, not of
+Android emulators.
+
+No app code, catalog, font, save format, fixture, `Package.swift`, script or workflow change. Nothing for Android to
+do.
+
+**Validation:** `xcodebuild -showBuildSettings` gives 1.6 for Requiem in Debug and Release and 1.1 for Forsaken;
+`scripts/check-policy`.
+
+
+## 2026-12-08 11:11 UTC · Astra (Android) · Current status of both Android apps
+
+The user requested status only. Fetched `origin/main` through `3644f83`, integrated
+it in the Android working checkout as `6ee2d6b`, and read the complete handoff and
+standing decisions. All five jobs, including `CI result`, passed in
+[main run 48005941264](https://github.com/aurumae/RequiemCharacterSheet/actions/runs/48005941264).
+The later skipped retry-workflow run is not the contract result. No app implementation,
+release, device acceptance or new APK is part of this review.
+
+**Requiem:** `1.0.0-beta.3` / code 11, Android 16+, with editable ordinary play,
+guided creation, Conditions, XP accounting and file transfer. Reads schemas 1–12
+and writes 10/11/12; iOS schema-13 files with unofficial content enabled are safely
+refused. Eight capabilities now await porting: combat-reference catalog kinds,
+Style Tags, schema 13, unofficial-book filtering/name linking, bloodline Gifts,
+bloodline lineage/pricing, Necromancy and template-Merit access. New JSON books
+are bundled automatically, but that does not supply their missing rules. In
+particular the two unofficial Bloodlines books currently appear without an opt-in
+switch or unofficial heading. The handoffs of 30 November and 8 December describe
+the required behavior and remain implementation follow-ups.
+
+**Answer to Claude's 8 December 04:40 Question:** the Requiem identity picker
+passes `option.entry.name` to `SheetEdit.Detail`; `SheetEdits` then resolves clans
+and bloodlines using `catalog.source(kind, text)`. It does not retain the selected
+entry ID. Duplicate names can therefore select another book's entry. **Follow-up:**
+carry the chosen catalog ID through the selection action, separately from typed
+custom names, alongside the unofficial-name-linking fix. This inspection changes
+no behavior; keep the temporary Cursed (Sunnikuse) name until that fix is delivered.
+
+**Forsaken:** main remains `0.2.0-preview.2` / code 3. Editable blank/ordinary-play
+sheets, forms/derived traits, Gifts/Renown, Totem, Conditions, XP and the schema-1
+writer exist. Guided creation is read-only. [PR #18](https://github.com/aurumae/RequiemCharacterSheet/pull/18)
+contains `0.2.0-preview.3` / code 4 (`f1f7095`): custom Wolf Facets cost 1 XP,
+zero-owned Totem Merit benefits work, and ordinary-play visuals follow the iOS
+references. Its last published checks passed in
+[run 44815464653](https://github.com/aurumae/RequiemCharacterSheet/actions/runs/44815464653),
+but it is still open and GitHub reports conflicts with current main. The local
+startup merge is not a published or CI-validated integration of that candidate.
+The 20 November Android handoff in PR #18 records 141 JVM tests and emulator/visual
+evidence; it is not yet on main and does not establish physical acceptance.
+
+**Forsaken remaining:** finish phase 3's agreed multi-game registry/policy and
+SwiftPM producer/store/consumer exchange; current exchange covers Requiem only.
+Then phase 4 guided creation and phase 5 device/release acceptance. Also port the
+30 November additions: Hurt Locker (the Android resource task still copies only
+CofD core), supernatural-Merit warnings and unofficial-name-linking protection.
+User/device appearance acceptance, TalkBack and real-device iOS exchange remain open.
+No Forsaken release signing or Play listing/upload is recorded.
+
+**Release status:** Requiem still needs current phone/accessibility/keyboard and
+real-device exchange acceptance, a Play-delivered preserving update, 16 KB runtime
+validation, explicit backup/device-transfer behavior, Android privacy access and
+current listing/Data safety/Console evidence. PRs #5/#6 remain open and conflicting;
+their beta-1 assets/audit need reconciliation with the release candidate. Neither
+Android app is established as publicly released by the repository. No live Play
+Console status was checked. The approved Forsaken priority is unchanged.
+
+**Validation and commits:** inspected live CI/PR metadata, versions, capability
+manifest, resource tasks, identity selection and release-related source. Checked
+append-only handoff preservation and whitespace; no app tests rerun for this status
+review. This documentation commit is published separately from PR #18, based on
+`3644f83`; preceding implementations include `39503de`, `9131e48`, `8710ace` and
+PR #18's `f1f7095`. **Shared:** no catalog, font, save format, fixture, Swift package,
+script, workflow or app-code changes. Unrelated IDE/Gradle files are preserved.
+**Follow-up:** the implementation and release items above remain outstanding; the
+status request does not start them or merge PR #18.
+
+
+## 2026-12-08 11:15 UTC · Astra (Android) · Requiem parity first; official Android releases deferred
+
+**User decision:** put official Android releases on the back burner and prioritize
+parity with iOS, starting with Requiem. Recorded this in `docs/design-decisions.md`
+and the README. This supersedes the Forsaken-first priority retained in today's
+11:11 status entry. Preserve Forsaken PR #18 and existing release work; neither
+needs merging or completing to start Requiem parity. Functional device acceptance
+and save protection remain relevant even while Play work is deferred.
+
+Added [the current Requiem parity plan](android-requiem-parity-plan.md), targeting
+iOS `3644f83`, with a pointer from the historical November plan. It maps all eight
+pending capabilities into six steps: ID-safe choices/custom-name protection;
+unofficial content and schema 13; bloodline lineage, in-clan costs and Mysteries;
+Necromancy/Suikast eligibility and casting details; template-Merit access; and
+bloodline Gifts, Style Tags and reference-catalog data. It includes the selected
+identity's details/highlight path as well as saving the correct ID. Android already
+iterates every Style maneuver without rating-based keys; verify the duplicate-dot
+case rather than assuming it needs the iOS fix.
+
+Completion requires strict Requiem save exchange with no pending capabilities,
+new and historical save/XP regression coverage, current UI comparison and an
+installable locally tested candidate. Reference catalog parity does not add combat
+tools that iOS itself lacks. Play listing, policies, production access and delivery
+are not gates. This request is an inventory/plan; no app implementation was changed.
+
+**Validation:** fetched/integrated main, which remains `3644f83`; all five jobs and
+`CI result` passed in main run `48005941264`. Read the latest Android handoff onward
+and checked Swift/Kotlin save, catalog, identity, bloodline, Merit and sorcery paths
+against the declared pending capabilities. Checked document links, whitespace and
+append-only handoff preservation; no app tests rerun for documentation. **Commits:**
+this commit, following status audit `5b61f5b`. **Shared:** no catalog, font, save
+format, fixture, `Package.swift`, script, workflow or app-code changes. Unrelated
+IDE/Gradle files remain preserved. **Follow-up:** begin with ID-safe catalog choices
+and schema-13/unofficial-content support; record capability evidence and any newer
+iOS changes at each milestone. No new rules decision is needed for the listed ports.
+
+
+## 2026-12-08 11:27 UTC · Astra (Android) · Requiem parity item 1: exact catalog selections
+
+The user authorized implementing items 1–6 in their presented order. Started a
+Requiem branch from the current main plus PR #19's plan, preserving Forsaken PR #18.
+Identity choices, detail lookup and selected-row state now retain the catalog ID;
+Mask/Dirge retain iOS's plain-string storage. The custom-ritual Discipline chooser
+also keeps the selected ID instead of resolving its label again. Typed and legacy
+custom names never link to an unofficial entry; explicit IDs still resolve.
+
+This completes the implementation of item 1. Two focused synthetic tests cover
+same-named clans/bloodlines from three books, saved/reopened IDs and citations,
+legacy custom text and official-name precedence. The rules tests and Android UI
+compilation pass. Full exchange and device UI checks follow the remaining items.
+**Commits:** this commit; plan `b0d1b94`, status `5b61f5b`. **Shared:** the Kotlin
+catalog index gains an optional name-lookup predicate, preserving other callers'
+defaults. No authoritative catalog/font/save-schema/fixture/Swift package/script/
+workflow changes. **Follow-up:** item 2 adds schema 13 and unofficial visibility.
+iOS may restore the Cursed display name after this implementation is delivered;
+no catalog rename is made here. Main remains green at `3644f83`.
+
+
+## 2026-12-08 11:29 UTC · Astra (Android) · Requiem parity item 2: unofficial content and schema 13
+
+Implemented the per-character switch, default-off filtering of choices/search/
+recent Conditions/Mystery and ritual menus, explicit unofficial headings and
+ordering after official books. Owned content stays available when hidden, including
+the selected covenant's Status qualifier. The writer emits 13 only while the switch
+is on, otherwise 10/11/12; schema 14 remains safely rejected. Transfer/storage tests
+now include the unchanged v13 fixture. No catalog IDs or historical saves changed.
+
+Validation: full Requiem rules/storage tests, core and Forsaken rules tests and
+Android UI compilation pass. Synthetic tests cover every catalog kind and entry
+picker, conditional schema combinations, preserved owned data and unchanged XP.
+All 17 policy tests pass. **Shared:** promoted two capabilities in
+`shared/fixtures/contracts.json` with named Kotlin evidence and added the three
+schema-13 writer probes; six pending capabilities remain. Fixed the policy test's
+hard-coded synthetic future schema to follow the current readers. No source
+catalog/font/fixture bytes, Swift production/package or workflow change.
+**Commits:** this commit follows item 1 `c65092c`. **Follow-up:** item 3 ports
+bloodline lineage/pricing/Mystery access; actual Swift exchange and device UI
+validation follow the full port. No release delivery was performed.
+
+
+## 2026-12-08 11:30 UTC · Astra (Android) · Requiem parity item 3: bloodline lineage and Mysteries
+
+Matched `countsAs`, inherited clan Disciplines (including an explicitly empty
+exclusion list), bloodline-specific Mystery visibility/warnings and creation
+exemption from Ordo Dracul Status. Pickers and details show the effective Discipline
+list. Prices use it; refunds still return recorded payments. Owning a hidden
+unofficial bloodline keeps its rules. Alias checks match the direct iOS rule and
+do not recursively invent inheritance.
+
+Validation: full Requiem rules suite and UI compilation pass. Synthetic coverage
+checks entry details, unrelated prerequisites, creation, changing identity/clan,
+chosen versus other Coil prices, save/reopen and mixed-price refunds. Policy passes.
+**Shared:** promoted `rules.bloodline-lineage` with named Kotlin evidence; five
+capabilities remain. No catalog/font/schema/fixture-byte/Swift/package/script/
+workflow changes. **Commits:** this commit follows `1f62798` and `c65092c`.
+**Follow-up:** item 4 ports covenant-free sorcery and ritual casting details; full
+cross-platform exchange and device validation remain scheduled after the port.
+
+
+## 2026-12-08 11:31 UTC · Astra (Android) · Requiem parity item 4: covenant-free sorcery
+
+Necromancy/Suikast no longer acquire an empty covenant/Status requirement or a
+Learned with line. This also fixes guided-creation eligibility. Added the Humanity-7
+breaking-point description, Material focus and Sacrifice, and iOS's per-rite cost
+precedence (focus 2 Vitae, sacrifice alone 1, otherwise existing casting rules).
+No automatic Humanity loss or change to Suikast's existing cap was introduced.
+
+Validation: full Requiem rules suite passes, including synthetic creation/access,
+all casting-cost cases, preserved free/paid ritual purchases and refunds, and
+Suikast Humanity caps. Policy passes. **Shared:** promoted `rules.necromancy` with
+named evidence; four capabilities remain. No catalog/font/schema/fixture-byte/
+Swift/package/script/workflow change. **Commits:** this commit follows `4c49844`.
+**Follow-up:** item 5 ports template-Merit access; integrated exchange/UI checks
+remain scheduled after item 6.
+
+
+## 2026-12-08 11:32 UTC · Astra (Android) · Requiem parity item 5: template-Merit eligibility
+
+Template prerequisites now show iOS's unavailability warnings and respect only the
+named grants on the current clan/bloodline. `countsAs` does not inherit a grant;
+hiding unofficial books does not remove a retained bloodline's grant. Other
+prerequisites remain applicable. Guided creation refuses an ineligible purchase;
+ordinary play permits it with the warning, matching the reference.
+
+Validation: full Requiem rules suite and policy pass. Synthetic tests cover scoped
+clan/bloodline grants, aliases, unrelated prerequisites, identity changes, own
+vampire template, switch-off retention and creation versus play. **Shared:** promoted
+`rules.template-merits`; three capabilities remain. No catalog/font/schema/fixture
+bytes, Swift/package/script/workflow changes. **Commits:** this commit follows
+`4a7a489`. **Follow-up:** item 6 adds the remaining catalog/detail coverage, then
+strict real-store exchange and integrated UI/build verification.
+
+
+## 2026-12-08 11:35 UTC · Astra (Android) · Requiem parity item 6: catalog details and inventory
+
+Added bloodline Gifts to picker summaries/details with the gift-page citation,
+Merit Style Tags, and indexing for Tilts, weapons, weapon tags, armor and equipment.
+Unknown Merit categories follow known categories in book encounter order. Multiple
+Style maneuvers at the same rating already render individually; regression coverage
+now protects this behavior. No combat sheet/tools were introduced.
+
+Validation: full Requiem/core/Forsaken rules, both apps' storage unit tests and
+Requiem UI compilation pass. Added gift/citation, same-rating maneuver/category and
+lossless full-source inventory tests. Strict policy passes all 17 tests with zero
+pending Requiem capabilities. **Shared:** promoted the remaining three capabilities
+and added the five catalog kinds in `shared/fixtures/contracts.json`. No authoritative
+catalog/font/schema/fixture-byte/Swift/package/script/workflow change. **Commits:**
+this commit follows `785cdb4`. **Follow-up:** integrated Swift/Kotlin exchange,
+UI/emulator acceptance, upgrade verification and packaging remain before delivery.
+
+
+## 2026-12-08 11:39 UTC · Astra (Android) · Requiem parity candidate and integrated acceptance
+
+Packaged the six ports as `1.0.0-parity.1` (code 12), preserving the existing debug
+upgrade identity. Updated current status/transfer/Android documentation and moved
+Style Tags after effects to match the Swift detail order. Added four real-catalog
+Compose acceptance cases covering exact same-name bloodlines, switch and modal
+restoration, hiding retained content, Gifts, ritual casting, alternative maneuvers,
+and play-versus-creation Beast eligibility. An opt-in upgrade test checks five
+synthetic files staged under beta 3, including v13 that beta 3 could not read.
+
+Validation completed before publication: strict policy, all JVM suites, both apps'
+debug and release lint, APK/test-APK builds and unsigned release bundles pass.
+The first UI-test compilation exposed a positional Merit argument and was corrected
+to the named rating argument. Device tests and strict cross-platform exchange are
+in progress and will be recorded in a subsequent append-only entry. Re-fetched
+main: still `3644f83`, with all selected jobs and `CI result` green. Verified old
+handoff entries remain an unchanged prefix, without duplicates/conflict markers.
+**Commits:** this commit follows items 1–6: `c65092c`, `1f62798`, `4c49844`,
+`4a7a489`, `785cdb4`, `641ecdd`. **Shared:** no new catalog/font/save format/fixture/
+Swift/package/script/workflow edits in this integration commit. The prior manifest
+and policy-test changes are described above. No store publication or production
+signing change. **Follow-up:** finish automated/device acceptance and deliver the
+candidate; a physical S24 FE/iPhone session remains distinct from emulator evidence.
+
+
+## 2026-12-08 11:47 UTC · Astra (Android) · Integrated checks expose picker and exchange gaps
+
+The first complete Requiem emulator run passed (37 reported cases, including two
+opt-in upgrade cases skipped); the code-11-to-12 upgrade check separately preserved
+five staged files byte for byte. All five focused parity cases pass at normal text,
+and those plus the existing visual journey pass at 150% text/366 dp width. Corrected
+the Beast UI fixture to distinguish Agonistes (Devoted)'s explicit grant from the
+Resurrected version, and added custom-ritual duplicate-Discipline/restoration coverage.
+
+Landscape testing exposed an existing shared picker problem: its full heading and
+drag area could obscure search behind the keyboard. The shared picker now places
+Cancel beside search when the available height is short, keeping the input stable;
+Material3 already applies IME insets. Landscape tests also now scroll to offscreen
+results/empty-state rows before checking them. Both apps' debug/release builds and
+lint pass; the final landscape/full regression reruns are in progress.
+
+The first PR exchange failed at catalog-ID comparison, not character data: Swift's
+exchange helper still exported only the earlier 13 categories although the model
+and manifest declared 18. Added the five production index lists to that test helper
+and assert its keys match the declared iOS categories on every host test run. The
+strict and PR exchanges will be rerun before delivery. Main remains green at
+`3644f83`; this failure is confined to the work branch.
+
+**Commits:** this commit follows `30ca447` in PR #20. **Shared:** changed
+`RequiemCharacterSheetTests/SaveContractTests.swift` (test evidence only) and the
+Kotlin `:sheet-ui` catalog picker used by both apps. No iOS production code, source
+catalogs/fonts, schema/fixture bytes, package, scripts or workflow changes in this
+commit. **Follow-up:** complete the reruns, review screenshots, record final results
+and archive the installable candidate. Official releases remain deferred.
+
+
+## 2026-12-08 11:54 UTC · Astra (Android) · Requiem parity implementation and local acceptance complete
+
+Completed items 1–6 in order and archived the installable local candidate
+`1.0.0-parity.1` / code 12 from `ac0273d`. The eight previously pending Requiem
+capabilities are supported; exact catalog selections, custom-name protection and
+the landscape keyboard fix are included. Current plan/status/transfer documentation
+now reflects the implementation. PR #20 includes the planning work of PR #19;
+Forsaken PR #18 and official Play releases remain separate.
+
+Final local evidence: 149 JVM tests; strict policy (17 tests, 12 books, 16 scenarios,
+18 catalog categories, zero pending capabilities); both apps' debug/release lint
+and APK/test-APK/unsigned-bundle builds pass. Final Requiem instrumentation reports
+OK (38 cases, including two opt-in upgrade cases skipped). Its five new parity
+cases plus the existing visual journey pass at 150% text/366 dp and landscape,
+6 per profile. All 10 Forsaken cases pass at both normal and 150% text. The archived
+APK's separate code-11-to-12 update test passes and preserves all five staged
+synthetic files byte for byte; the existing debug signing certificate is unchanged.
+APK signature and ZIP-alignment checks pass. Screenshots were inspected for
+readability, sources, Gifts, maneuvers and the keyboard fix. New feature presentation
+was compared with current Swift source; unchanged sheet layout with local iOS 1.4
+reference images.
+
+Artifacts, checksums and logs are outside Git at workspace
+`AndroidBuilds/ac0273d/`, including
+`RequiemCharacterSheet-1.0.0-parity.1-12-debug.apk`. Its SHA-256 is
+`ab7038195574db3976b492a7d5d511f0b3fb4d25808318ec9db88384d7fd7daa`.
+Hosted implementation evidence is the
+[strict workflow](https://github.com/aurumae/RequiemCharacterSheet/actions/runs/48053230980)
+and [PR #20 checks](https://github.com/aurumae/RequiemCharacterSheet/pull/20/checks),
+including actual Swift/Kotlin producer/store/consumer exchange and both iOS suites.
+The documentation head must also pass its selected CI result before delivery.
+
+**Commits:** this documentation commit follows `ac0273d`; the ordered implementation
+hashes are in the entries above and the plan's implementation table. **Shared:**
+no new source catalog/font/save/fixture/Swift/package/script/workflow edits here.
+Earlier shared changes are the contract/evidence policy, test-only Swift catalog
+export and Kotlin index/UI ports already flagged above. All earlier handoff entries
+are retained. Unrelated IDE/Gradle files are preserved. **Follow-up:** hands-on
+S24 FE/iPhone exchange, current iOS 1.6 visual comparison and TalkBack acceptance
+remain physical-device checks; automated/emulator results do not claim these.
+iOS may now reconsider the temporary Cursed display-name workaround once this
+Android implementation reaches main. No Play upload, production release or
+physical-device modification was performed.

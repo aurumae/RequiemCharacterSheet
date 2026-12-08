@@ -48,7 +48,7 @@ struct MeritPickerView<C: SheetCharacter>: View {
                 let entries = matchingEntries
                 // By book; within each, grouped by category, or while searching one list in relevance order
                 let groups = searchText.isEmpty
-                    ? character.meritCategoryOrder.map { category in
+                    ? categories(of: entries).map { category in
                         CatalogPickerGroup(character.meritCategoryTitle(category), entries.filter { $0.category == category })
                     }
                     : [CatalogPickerGroup("", entries)]
@@ -134,6 +134,16 @@ struct MeritPickerView<C: SheetCharacter>: View {
             }
         }
         .tint(theme.accent)
+    }
+
+    /// The game's categories in its order, then any others the books use, e.g. "beast" for the Merits of Beast: The
+    /// Primordial, in the order they are met.
+    private func categories(of entries: [MeritEntry]) -> [MeritEntry.Category] {
+        var categories = character.meritCategoryOrder
+        for entry in entries where !categories.contains(entry.category) {
+            categories.append(entry.category)
+        }
+        return categories
     }
 
     @ViewBuilder

@@ -1,5 +1,8 @@
 # Android parity with current iOS
 
+For the current work, see the [8 December Requiem parity follow-up](android-requiem-parity-plan.md).
+The plan below records the completed November baseline.
+
 Status: implementation delivered in `0ca595d` and `ad6bc35`, 13 November 2026.
 Automated acceptance is recorded in [beta-3 validation](android-beta3-validation.md);
 physical-device acceptance remains outstanding. The original plan and baseline follow.

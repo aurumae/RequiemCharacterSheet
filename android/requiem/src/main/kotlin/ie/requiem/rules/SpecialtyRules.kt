@@ -8,7 +8,7 @@ val CharacterSave.specialtyChoices: List<SpecialtyChoice> get() = coreSpecialtyC
 /** Null means free text; an empty list means there is no legal choice yet. */
 fun CharacterSave.qualifierChoices(entry: BookEntry, catalog: Catalog): List<String>? = when {
     entry.qualifierFromSpecialties -> specialtyChoices.map { it.specialty }
-    entry.qualifierFromCovenants -> catalog.names(CatalogKind.covenants).ifEmpty { entry.qualifierOptions }
+    entry.qualifierFromCovenants -> catalog.bookEntries(CatalogKind.covenants).filter { showsUnofficialContent || catalog.bookMetadata[it.bookId]?.official != false || it.source() == covenant }.map { it.name }.ifEmpty { entry.qualifierOptions }
     else -> entry.qualifierOptions.takeIf { it.isNotEmpty() }
 }
 fun CharacterSave.validQualifier(entry: BookEntry, value: String?, catalog: Catalog): Boolean =

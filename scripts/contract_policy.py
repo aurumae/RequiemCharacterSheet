@@ -177,7 +177,15 @@ def validate_catalogs(root, manifest, contract):
                 reference("clans" if "meritAccess" in e else "covenants", rule["inPlaceOf"], id)
                 for merit in rule.get("merits", []): reference("merits", merit, id)
             for coil in e.get("prerequisiteCoils", []): reference("mysteries", coil["mystery"], id)
-            if "ritualRules" in e: reference("covenants", e["ritualRules"]["covenant"], id)
+            # A Merit opened to a clan or bloodline must be one written for that kind of character
+            for rule in e.get("templateAccess", []):
+                for merit in rule["merits"]:
+                    reference("merits", merit, id)
+                    wanted = {"kind": "template", "id": rule["template"]}
+                    require(any(wanted.items() <= p.items() for p in entries["merits"][merit].get("prerequisites", [])),
+                            f"{merit} is not a {rule['template']} Merit: {id}")
+            # A Ritual Discipline no covenant keeps to itself names none, e.g. Necromancy
+            if "covenant" in e.get("ritualRules", {}): reference("covenants", e["ritualRules"]["covenant"], id)
     return {"books": list(books), **{k: list(entries.get(k, {})) for k in kinds}}
 
 

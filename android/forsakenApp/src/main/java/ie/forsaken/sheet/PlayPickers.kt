@@ -87,7 +87,7 @@ internal fun pickerTitle(type: String) = when(type) {
     }
     val search=CatalogSearch(query)
     val matches=options.filter { search.matches(it.entry.name) || search.matches(it.entry.summary) || search.matches(it.group) || search.matches(catalog.citation(it.entry)) }
-    CatalogPicker(pickerTitle(type),"Search names or rules",query,{query=it},"play-picker",dismiss,containerColor=SheetColors.band,plainHeading=true,compactSearchWhileTyping=true) {
+    CatalogPicker(pickerTitle(type),"Search names or rules",query,{query=it},"play-picker",dismiss,containerColor=SheetColors.band,plainHeading=true) {
         catalog.books.values.filter { it.official || c.showsUnofficialContent }.forEach { book ->
             val groups=matches.filter { it.entry.source.book==book.id }.groupBy { it.group }.entries.toList()
             groups.forEachIndexed { index,(group,rows) ->

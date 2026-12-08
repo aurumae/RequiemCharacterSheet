@@ -47,9 +47,11 @@ class RoutingTests(unittest.TestCase):
         self.assertIn("no platform build", ci.aggregate(self.needs(selected)))
         selected = ci.route(["android/app/Example.kt"])
         self.assertEqual("Selected checks passed", ci.aggregate(self.needs(selected)))
-        for result in ["skipped", "failure", "cancelled", None]:
+        # "abandoned" is what GitHub reports for a job it never gave a runner.
+        for result in ["skipped", "failure", "cancelled", "abandoned", None]:
             needs = self.needs(selected); needs["exchange"]["result"] = result
-            with self.assertRaises(ValueError): ci.aggregate(needs)
+            with self.assertRaises(ValueError) as raised: ci.aggregate(needs)
+            self.assertEqual(result in ("cancelled", "abandoned"), "nothing was tested" in str(raised.exception))
 
     def test_routing_failure_and_missing_outputs_cannot_pass(self):
         needs = self.needs(ci.route([], full=True))
@@ -77,25 +79,28 @@ class ContractTests(unittest.TestCase):
         self.m["platforms"]["android"]["pending"][cap] = {"owner": "Android", "handoff": "docs/handoff.md"}
         policy.validate_manifest(policy.ROOT, self.m)
         policy.validate_catalogs(policy.ROOT, self.m, self.catalog)
-        self.assertEqual({"android": {cap: self.m["platforms"]["android"]["pending"][cap]}}, policy.select(self.m)["pending"])
+        # main may already carry other pending ports, so look only for this one
+        self.assertEqual(self.m["platforms"]["android"]["pending"][cap], policy.select(self.m)["pending"]["android"][cap])
         with self.assertRaisesRegex(ValueError, "pending capabilities"): policy.select(self.m, True)
 
     def test_ios_first_schema_is_selected_locally_and_refused_by_older_android(self):
-        cap = "save.example-13"
+        schema = max(p["readSchema"] for p in self.m["platforms"].values()) + 1
+        cap = f"save.example-{schema}"
         self.m["capabilities"][cap] = {"tests": {}}
-        self.m["platforms"]["ios"]["readSchema"] = 13
+        self.m["platforms"]["ios"]["readSchema"] = schema
         self.m["platforms"]["ios"]["capabilities"].append(cap)
         self.m["platforms"]["android"]["pending"][cap] = {"owner": "Android", "handoff": "docs/handoff.md"}
-        path = "characters/v13-example.json"
-        self.m["scenarios"][path] = {"schema": 13, "requires": [cap], "roles": ["current", "transfer"]}
+        path = f"characters/v{schema}-example.json"
+        self.m["scenarios"][path] = {"schema": schema, "requires": [cap], "roles": ["current", "transfer"]}
         plan = policy.select(self.m)
         self.assertNotIn(path, plan["scenarios"])
         self.assertIn(path, plan["reject"]["android"])
         self.assertIn(path, plan["unexercised"])
         self.assertTrue(policy.supported(self.m["scenarios"][path], self.m["platforms"]["ios"]))
         with self.assertRaises(ValueError): policy.select(self.m, True)
-        self.m["platforms"]["android"]["readSchema"] = 13
-        self.m["platforms"]["android"]["capabilities"].append(cap)
+        # Once Android has ported everything iOS has, this one and whatever main still carries
+        self.m["platforms"]["android"]["readSchema"] = schema
+        self.m["platforms"]["android"]["capabilities"] = list(self.m["platforms"]["ios"]["capabilities"])
         self.m["platforms"]["android"]["pending"].clear()
         self.assertIn(path, policy.select(self.m, True)["scenarios"])
 
@@ -125,6 +130,12 @@ class ContractTests(unittest.TestCase):
     def catalog_snapshot(self, directory):
         root = Path(directory)
         shutil.copytree(policy.ROOT / "RequiemCharacterSheet/Catalogs", root / "RequiemCharacterSheet/Catalogs")
+        # While a port is pending, its fallback's test is looked up under the same root
+        for capability in self.m["capabilities"].values():
+            for fallback in capability.get("fallbacks", {}).values():
+                target = root / fallback["test"]["file"]
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(policy.ROOT / fallback["test"]["file"], target)
         return root
 
     def test_additive_book_is_accepted_but_new_fields_and_broken_references_fail(self):

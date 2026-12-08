@@ -174,7 +174,7 @@ struct RitualRowView: View {
     }
 }
 
-/// A catalog ritual's target, resistance, sacrament, and what casting it costs this character.
+/// A catalog ritual's target, resistance, sacrament or focus and sacrifice, and what casting it costs this character.
 struct RitualDetailView: View {
     let entry: RitualEntry
     let character: Character
@@ -208,6 +208,12 @@ struct RitualDetailView: View {
         if let sacrament = entry.sacrament {
             facts.append(DetailFact(label: "Sacrament", value: sacrament))
         }
+        if let focus = entry.focus {
+            facts.append(DetailFact(label: "Material focus", value: focus))
+        }
+        if let sacrifice = entry.sacrifice {
+            facts.append(DetailFact(label: "Sacrifice", value: sacrifice))
+        }
         if let rules = discipline?.ritualRules {
             facts.append(DetailFact(label: "Casting cost", value: castingCost(rules)))
             if let formula = rules.castingPool.formula(disciplineName: disciplineName) {
@@ -221,8 +227,11 @@ struct RitualDetailView: View {
         return facts
     }
 
-    /// Crúac costs a Vitae per dot of the rite; Theban costs a Willpower and the sacrament.
+    /// Crúac costs a Vitae per dot of the rite; Theban costs a Willpower and the sacrament. Necromancy costs 2 Vitae
+    /// with a material focus, or 1 with only a sacrifice (Bloodlines: The Resurrected p. 61).
     private func castingCost(_ rules: RitualRules) -> String {
+        if entry.focus != nil { return "2 Vitae" }
+        if entry.sacrifice != nil { return "1 Vitae" }
         if rules.castingCost.vitae == .varies {
             return "\(entry.dots) Vitae"
         }
