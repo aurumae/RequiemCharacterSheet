@@ -3337,3 +3337,31 @@ entries and unrelated IDE/Gradle files.
 font, save format, shared fixture, `Package.swift` or script changes. **Follow-up:**
 watch the PR through all selected checks, then verify the merged main run. Runner
 capacity remains external; an unstarted or cancelled job is never a test pass.
+
+
+## 2026-12-08 20:01 UTC · Astra (Android) · Keep iOS simulator checks on ARM in an alternate pool
+
+Correction to the 19:23 entry: the manual fourth attempt of main run `48109202388`
+also received no iOS runner. PR #22 run `48141560461` immediately acquired both
+Intel runners and passed policy, Android, Swift host tests and save exchange, but
+its iOS job exceeded the unchanged 30-minute limit during Requiem's Xcode step;
+Forsaken's Xcode step never started. GitHub then cancelled the job and did not retain
+its step logs, including in the run log ZIP. The annotation confirms the timeout,
+not its internal cause. This is not sufficient evidence to merge Intel iOS or to
+claim an app test failure. Xcode Cloud's archive check passed independently.
+
+This commit retains the proven `macos-15-intel` exchange runner and moves iOS to
+ARM `macos-15`. That pool ran exchange successfully on main's second attempt.
+GitHub's image manifest includes Xcode 26.3 and iOS 26 simulators, but defaults to
+Xcode 16.4 and also contains iOS 18. Set `DEVELOPER_DIR` to the installed Xcode 26.3
+and select an available iOS 26 iPhone explicitly, matching the project's 26.0
+deployment minimum. The iOS test commands, Requiem UI-test skip, 30-minute timeout,
+required results and retry limits remain unchanged. Updated the CI policy document
+to describe this final configuration rather than the unsuccessful Intel iOS trial.
+
+**Validation:** strict policy again passes 17 tests, 12 books, 16 scenarios and zero
+pending capabilities; whitespace checks pass. Main re-fetched unchanged at `6dbad46`.
+**Commits:** this revision follows `90374a5`. **Shared:** only workflow, CI policy
+documentation and append-only handoff changed; no app source, catalogs, fonts, save
+schema, fixtures, `Package.swift` or scripts changed. **Follow-up:** validate both
+simulator suites on the revised runner before merging PR #22, then verify main.

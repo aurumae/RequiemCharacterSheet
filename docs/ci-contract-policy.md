@@ -118,12 +118,14 @@ starts, with the annotation "The job was not acquired by Runner of type hosted e
 
 On 8 December, main run [48109202388](https://github.com/aurumae/RequiemCharacterSheet/actions/runs/48109202388)
 exhausted three attempts without an iOS runner. GitHub annotated the jobs with macOS ARM capacity constraints.
-The workflow now requests the standard Intel pools explicitly: `macos-15-intel` for exchange and
-`macos-26-intel` for iOS. The latter includes Xcode 26 and iOS 26 simulators; both are listed in
-[GitHub's supported runner labels](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
-The test commands, required checks and existing iOS UI-test exclusion are unchanged. This avoids dependence on
-the affected ARM pool, but does not guarantee runner availability. Revisit the labels when GitHub changes image
-support; do not remove checks or treat an unstarted job as a pass.
+Exchange now requests `macos-15-intel`, which passed the full exchange in validation. iOS stays on ARM using
+`macos-15`, with `DEVELOPER_DIR` selecting its installed Xcode 26.3 and the simulator selector requiring iOS 26
+(the app's deployment minimum). The image also has older Xcode and iOS versions, so its defaults are unsuitable.
+See [GitHub's supported runner labels](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+and [macOS 15 ARM image contents](https://github.com/actions/runner-images/blob/main/images/macos/macos-15-arm64-Readme.md).
+The test commands, required checks, 30-minute iOS timeout and existing UI-test exclusion are unchanged.
+This changes the requested pools but cannot guarantee capacity; revisit these settings when GitHub changes image
+support. Do not remove checks or treat an unstarted job as a pass.
 
 `.github/workflows/retry-unstarted-jobs.yml` runs after every "Character save contract" run and re-runs the failed
 jobs when `scripts/ci_retry.py` finds all of these:
