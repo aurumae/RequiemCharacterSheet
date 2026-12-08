@@ -27,16 +27,19 @@ fun CharacterSave.scaleCost(entry: BookEntry): Int = if (
     (entry.raw.str("anyCoil") != null && coils.any { it.rating >= entry.raw.int("anyCoil") }) ||
     entry.raw.objects("prerequisiteCoils").any { coilRating(it.str("mystery").orEmpty()) >= it.int("dots") }) 1 else 2
 fun BookEntry.ritualCovenants(catalog: Catalog): List<String> = raw.obj("ritualRules")?.let { rules ->
-    listOf(rules.str("covenant").orEmpty()) + catalog.bookEntries(CatalogKind.covenants).filter { id in it.raw.strings("teaches") }.map { it.id }
+    val covenant = rules.str("covenant") ?: return emptyList()
+    listOf(covenant) + catalog.bookEntries(CatalogKind.covenants).filter { id in it.raw.strings("teaches") }.map { it.id }
 }.orEmpty()
 fun BookEntry.ritualRequirementText(catalog: Catalog): String {
     val rules = raw.obj("ritualRules") ?: return ""
+    if (rules.str("covenant") == null) return ""
     val names = ritualCovenants(catalog).joinToString(" or ") { catalog.name(CatalogKind.covenants, TraitSource(catalog = it)) }
     val minimum = rules.int("covenantStatusMinimum", 1)
     return if (minimum == 0) "membership of $names" else "$names Status $minimum"
 }
 fun CharacterSave.hasRitualStatus(entry: BookEntry, catalog: Catalog): Boolean {
     val rules = entry.raw.obj("ritualRules") ?: return true
+    if (rules.str("covenant") == null) return true
     val minimum = rules.int("covenantStatusMinimum", 1)
     return entry.ritualCovenants(catalog).any { if (minimum == 0) belongsToCovenant(it, catalog) else covenantStatus(it, catalog) >= minimum }
 }

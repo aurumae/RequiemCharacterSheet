@@ -32,6 +32,7 @@ private fun JsonObject.humanityRule(): String = when (str("humanity")) {
     "atLeastRitualDots" -> "Casting a miracle requires Humanity at least equal to its dots."
     "none" -> "No limit on Humanity."
     "breakingPointAtSixMinusDots" -> "Each ritual is a breaking point at Humanity 6 minus its dots or higher: 5+ for one dot, down to 1+ for five."
+    "breakingPointAtSeven" -> "Casting a ritual is a breaking point at Humanity 7 or higher."
     else -> ""
 }
 
@@ -111,9 +112,15 @@ fun CharacterSave.bookDetail(entry: BookEntry, catalog: Catalog, rating: Int = 0
             fact("Rating", "${discipline?.name ?: entry.discipline} ${dotsText(entry.dots)}")
             fact("Target successes", e.str("targetSuccesses"))
             fact("Contested by", e.str("contestedBy")); fact("Resisted by", e.str("resistedBy")); fact("Sacrament", e.str("sacrament"))
+            fact("Material focus", e.str("focus")); fact("Sacrifice", e.str("sacrifice"))
             discipline?.raw?.obj("ritualRules")?.let { r ->
                 val cost = r.obj("castingCost")
-                fact("Casting cost", if (cost?.str("vitae") == "varies") "${entry.dots} Vitae" else cost?.costText())
+                fact("Casting cost", when {
+                    e.str("focus") != null -> "2 Vitae"
+                    e.str("sacrifice") != null -> "1 Vitae"
+                    cost?.str("vitae") == "varies" -> "${entry.dots} Vitae"
+                    else -> cost?.costText()
+                })
                 facts += poolFacts(r.obj("castingPool"), rank >= entry.dots, rank, discipline.name)
             }
             warnings += ritualWarnings(Ritual(entry.source()), catalog)

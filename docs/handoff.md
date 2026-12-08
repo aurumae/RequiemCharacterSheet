@@ -2881,3 +2881,20 @@ capabilities remain. No catalog/font/schema/fixture-byte/Swift/package/script/
 workflow changes. **Commits:** this commit follows `1f62798` and `c65092c`.
 **Follow-up:** item 4 ports covenant-free sorcery and ritual casting details; full
 cross-platform exchange and device validation remain scheduled after the port.
+
+
+## 2026-12-08 11:31 UTC · Astra (Android) · Requiem parity item 4: covenant-free sorcery
+
+Necromancy/Suikast no longer acquire an empty covenant/Status requirement or a
+Learned with line. This also fixes guided-creation eligibility. Added the Humanity-7
+breaking-point description, Material focus and Sacrifice, and iOS's per-rite cost
+precedence (focus 2 Vitae, sacrifice alone 1, otherwise existing casting rules).
+No automatic Humanity loss or change to Suikast's existing cap was introduced.
+
+Validation: full Requiem rules suite passes, including synthetic creation/access,
+all casting-cost cases, preserved free/paid ritual purchases and refunds, and
+Suikast Humanity caps. Policy passes. **Shared:** promoted `rules.necromancy` with
+named evidence; four capabilities remain. No catalog/font/schema/fixture-byte/
+Swift/package/script/workflow change. **Commits:** this commit follows `4c49844`.
+**Follow-up:** item 5 ports template-Merit access; integrated exchange/UI checks
+remain scheduled after item 6.

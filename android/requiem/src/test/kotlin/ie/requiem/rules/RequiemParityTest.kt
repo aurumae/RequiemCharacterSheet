@@ -5,6 +5,49 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class RequiemParityTest {
+    @Test fun covenantFreeSorceryMatchesCreationCastingFactsAndRecordedRitualPrices() {
+        val catalog = Catalog(mapOf("vtr2e-core.json" to """{
+          "format":"requiem-catalog","version":1,"book":{"id":"test","name":"Test"},
+          "disciplines":[{"id":"necro","name":"Necro","kind":"ritual","ritualRules":{
+            "humanity":"breakingPointAtSeven","castingCost":{"vitae":"varies"}}},
+            {"id":"suikast","name":"Suikast","kind":"ritual","ritualRules":{"humanity":"capAtTenMinusDots"}},
+            {"id":"restricted","name":"Restricted","kind":"ritual","ritualRules":{"covenant":"circle","covenantStatusMinimum":0}}],
+          "rituals":[{"id":"focus","name":"Focus","discipline":"necro","dots":1,"focus":"An urn"},
+            {"id":"sacrifice","name":"Sacrifice","discipline":"necro","dots":1,"sacrifice":"A memory"},
+            {"id":"both","name":"Both","discipline":"necro","dots":2,"focus":"Ash","sacrifice":"Blood"},
+            {"id":"plain","name":"Plain","discipline":"necro","dots":3}]
+        }"""))
+        val blank = CharacterSave()
+        for (id in listOf("necro", "suikast")) {
+            val entry = catalog.entry(CatalogKind.disciplines, id)!!
+            assertTrue(blank.hasRitualStatus(entry, catalog))
+            assertNull(blank.ritualLearningWarning(entry, catalog))
+            assertEquals("", entry.ritualRequirementText(catalog))
+            assertFalse(blank.bookDetail(entry, catalog).facts.any { it.label == "Learned with" })
+            assertNull(blank.copy(creation = CreationState()).creationEntryRejection(SheetEdit.AddEntry(EntryKind.Discipline, entry.source()), catalog))
+        }
+        assertFalse(blank.hasRitualStatus(catalog.entry(CatalogKind.disciplines, "restricted")!!, catalog))
+        assertEquals("Casting a ritual is a breaking point at Humanity 7 or higher.",
+            blank.bookDetail(catalog.entry(CatalogKind.disciplines, "necro")!!, catalog).facts.single { it.label == "Humanity" }.value)
+        for ((id, cost) in mapOf("focus" to "2 Vitae", "sacrifice" to "1 Vitae", "both" to "2 Vitae", "plain" to "3 Vitae")) {
+            val facts = blank.bookDetail(catalog.entry(CatalogKind.rituals, id)!!, catalog).facts
+            assertEquals(cost, facts.single { it.label == "Casting cost" }.value)
+            if (id == "both") {
+                assertEquals("Ash", facts.single { it.label == "Material focus" }.value)
+                assertEquals("Blood", facts.single { it.label == "Sacrifice" }.value)
+            }
+        }
+        assertEquals(8, blank.copy(disciplines = listOf(Discipline(TraitSource(catalog = "suikast"), 2))).humanityCap(catalog)!!.limit)
+        var play = blank.copy(xpMode = true).edit(SheetEdit.AddEntry(EntryKind.Discipline, TraitSource(catalog = "necro")), catalog)
+            .edit(SheetEdit.AddEntry(EntryKind.Ritual, TraitSource(catalog = "focus")), catalog)
+            .edit(SheetEdit.AddEntry(EntryKind.Ritual, TraitSource(catalog = "sacrifice")), catalog)
+        assertEquals(listOf(4, 0, 2), play.changeLog.map { it.experiences })
+        val codec = CharacterCodec(catalog)
+        play = codec.decode(codec.encode(play)).edit(SheetEdit.RemoveEntry(EntryKind.Ritual, play.rituals.last().id), catalog)
+        assertEquals(-2, play.changeLog.last().experiences)
+        assertEquals(7, play.humanity)
+    }
+
     @Test fun bloodlineLineagePreservesInheritanceAccessAndHistoricalPrices() {
         val catalog = Catalog(mapOf("vtr2e-core.json" to """{
           "format":"requiem-catalog","version":1,"book":{"id":"test","name":"Test"},

@@ -96,7 +96,8 @@
         "ui.book-sections",
         "save.unofficial-content",
         "catalog.unofficial-books",
-        "rules.bloodline-lineage"
+        "rules.bloodline-lineage",
+        "rules.necromancy"
       ],
       "pending": {
         "catalog.combat-reference": {
@@ -108,10 +109,6 @@
           "handoff": "docs/handoff.md#2026-11-30-0030-utc--claude-ios--hurt-locker-a-book-both-games-share-with-weapons-armor-and-tilts"
         },
         "catalog.bloodline-gifts": {
-          "owner": "Android",
-          "handoff": "docs/handoff.md#2026-11-30-1445-utc--claude-ios--unofficial-content-in-requiem-schema-13-and-bloodlines-the-resurrected"
-        },
-        "rules.necromancy": {
           "owner": "Android",
           "handoff": "docs/handoff.md#2026-11-30-1445-utc--claude-ios--unofficial-content-in-requiem-schema-13-and-bloodlines-the-resurrected"
         },
@@ -408,17 +405,13 @@
         "ios": {
           "file": "RequiemCharacterSheetTests/CatalogTests.swift",
           "name": "necromancyIsLearnedWithoutACovenant"
+        },
+        "android": {
+          "file": "android/requiem/src/test/kotlin/ie/requiem/rules/RequiemParityTest.kt",
+          "name": "covenantFreeSorceryMatchesCreationCastingFactsAndRecordedRitualPrices"
         }
       },
-      "fallbacks": {
-        "android": {
-          "behavior": "advisory-text",
-          "test": {
-            "file": "android/requiem/src/test/kotlin/ie/requiem/rules/CatalogFallbackTest.kt",
-            "name": "unknownCatalogFieldsAndRuleValuesRemainAdvisoryText"
-          }
-        }
-      }
+      "fallbacks": {}
     },
     "rules.template-merits": {
       "tests": {
