@@ -15,7 +15,7 @@ or release task, even when continuing an existing conversation:
 1. Inspect the branch and working tree. Preserve unrelated tracked and untracked work.
 2. Fetch the latest `origin/main` and integrate it before proceeding. On `main`, use a
    fast-forward pull; on a working branch, merge `origin/main` without discarding local work.
-3. Check the latest run on `main` (`gh run list --branch main --limit 1`). Wait for an
+3. Check the latest run on `main` (`gh run list --workflow save-contract.yml --branch main --limit 1`). Wait for an
    in-progress run to finish and verify `CI result` passed. If it failed, tell the
    user and address the failure before starting other work. A red `main` means
    something is broken, never that Android has not caught up with iOS.

@@ -116,7 +116,7 @@ the platforms.
 
 ## Continuous integration
 
-One GitHub workflow, [Character save contract](.github/workflows/save-contract.yml), runs on pull requests, on pushes
+The main GitHub workflow, [Character save contract](.github/workflows/save-contract.yml), runs on pull requests, on pushes
 to `main` and weekly:
 
 - **policy** checks the contracts against the code, catalogs and fixtures, then chooses which jobs the change needs.
@@ -125,6 +125,9 @@ to `main` and weekly:
 - **ios** runs `swift test`, then builds and tests both Xcode schemes in a simulator. Requiem's UI tests are skipped
   here, because the runner times out on UI queries; they run in Xcode Cloud and locally.
 - **CI result** passes only if every chosen job did.
+
+A second workflow, [Retry jobs that never got a runner](.github/workflows/retry-unstarted-jobs.yml), re-runs a run
+that failed only because GitHub had no macOS runner for one of its jobs. It never re-runs a job that ran and failed.
 
 Because iOS goes first, a feature can be on `main` before Android has it. The contract records it as pending for
 Android, and ordinary runs accept that. A red `main` means something is broken, never that Android hasn't caught up.

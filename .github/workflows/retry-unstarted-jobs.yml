@@ -1,0 +1,42 @@
+name: Retry jobs that never got a runner
+# GitHub sometimes has no macOS runner to give. The job is cancelled without starting and `CI result` fails, with
+# nothing tested. This re-runs such a run, up to three attempts in all; a job that ran and failed is never re-run.
+# See "When GitHub has no runner" in docs/ci-contract-policy.md. scripts/ci_retry.py makes the decision.
+on:
+  workflow_run:
+    workflows: [Character save contract]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: The "Character save contract" run to look at
+        required: true
+      attempt:
+        description: An earlier attempt of it (dry run only; blank for the latest)
+      dry_run:
+        description: Only say what would be done
+        type: boolean
+        default: true
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  retry:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # A workflow_run event checks out the default branch, never the code of the run it is about.
+      - uses: actions/checkout@v4
+      - name: Re-run the run if a job never got a runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id || github.event.workflow_run.id }}
+          ATTEMPT: ${{ inputs.attempt }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=("$RUN_ID" --wait 300)
+          if [[ -n "$ATTEMPT" ]]; then args+=(--attempt "$ATTEMPT"); fi
+          if [[ "$DRY_RUN" == true ]]; then args+=(--dry-run); fi
+          python3 scripts/ci_retry.py "${args[@]}"

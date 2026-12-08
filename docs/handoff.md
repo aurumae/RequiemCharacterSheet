@@ -2545,3 +2545,32 @@ matching; its save format and fixtures are unchanged.
 
 **Validation:** `scripts/check-save-contract` (Swift 290 + 84; `:core`, `:requiem`, `:app`; the exchange both ways);
 `android/gradlew -p android :forsaken:test`; Xcode's Requiem and Forsaken unit tests.
+
+## 2026-12-08 03:45 UTC · Claude (iOS) · CI re-runs a job that GitHub never gave a runner
+
+The user asked for the red `main` to be fixed and for it not to keep happening. Nothing was broken: the weekly runs
+of 30 November and 7 December failed because GitHub had no macOS runner for one job (`exchange`, then `ios`). After
+about 15 minutes the job is cancelled unstarted ("The job was not acquired by Runner of type hosted even after
+multiple attempts"), `CI result` reports `got abandoned`, and the run is red with nothing tested. The same happened
+to a push on 9 November. I re-ran the 7 December run by hand.
+
+**Shared: `.github/workflows/retry-unstarted-jobs.yml`**, new. It runs after every "Character save contract" run and
+re-runs the failed jobs only when the run failed, a job was cancelled with no runner and no steps, nothing else but
+`CI result` failed, the run has had fewer than three attempts, and no newer run exists on the branch or pull request
+(they share a concurrency group, so a re-run would cancel the newer one). It waits 5 minutes, then 10. A job that ran
+and failed is never re-run. "When GitHub has no runner" in `docs/ci-contract-policy.md` has the detail.
+
+**Shared: `scripts/ci_retry.py`**, new, makes that decision; `scripts/tests/test_ci_retry.py` covers it and runs with
+the policy tests. **`scripts/ci_policy.py`**: `CI result`'s message for a cancelled or abandoned job now says that
+nothing was tested and where to read about it. It still fails. `save-contract.yml` is unchanged.
+
+**Follow-up (Android):** the retry workflow's runs are listed on `main` too, so `gh run list --branch main --limit 1`
+can return one of them instead of the contract run. I changed that one command in step 3 of `AGENTS.md` to
+`gh run list --workflow save-contract.yml --branch main --limit 1`, and nothing else in the file. If `CI result`
+says `abandoned`, wait for the retry; after three attempts, `gh run rerun <run id> --failed`.
+
+No app code, catalog, font, save format or fixture changed.
+
+**Validation:** `scripts/check-policy` (17 tests); `scripts/ci_retry.py --dry-run` against the real runs of 9, 16 and
+30 November and 7 December gives the right answer for each. The re-run itself can only be proved by the next run
+that gets no runner; a dry run of the workflow on GitHub follows this push.

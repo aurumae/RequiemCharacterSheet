@@ -47,9 +47,11 @@ class RoutingTests(unittest.TestCase):
         self.assertIn("no platform build", ci.aggregate(self.needs(selected)))
         selected = ci.route(["android/app/Example.kt"])
         self.assertEqual("Selected checks passed", ci.aggregate(self.needs(selected)))
-        for result in ["skipped", "failure", "cancelled", None]:
+        # "abandoned" is what GitHub reports for a job it never gave a runner.
+        for result in ["skipped", "failure", "cancelled", "abandoned", None]:
             needs = self.needs(selected); needs["exchange"]["result"] = result
-            with self.assertRaises(ValueError): ci.aggregate(needs)
+            with self.assertRaises(ValueError) as raised: ci.aggregate(needs)
+            self.assertEqual(result in ("cancelled", "abandoned"), "nothing was tested" in str(raised.exception))
 
     def test_routing_failure_and_missing_outputs_cannot_pass(self):
         needs = self.needs(ci.route([], full=True))

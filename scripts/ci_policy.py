@@ -35,7 +35,9 @@ def aggregate(needs):
     for name, required in selected.items():
         result = needs.get(name, {}).get("result")
         if result != "success" and not (not required and result == "skipped"):
-            raise ValueError(f"{name}: expected {'success' if required else 'success or deliberate skip'}, got {result}")
+            # Not a pass, but not a test failure either: retry-unstarted-jobs.yml re-runs a job that got no runner.
+            hint = " (stopped or never given a runner, so nothing was tested; see 'When GitHub has no runner' in docs/ci-contract-policy.md)" if result in ("cancelled", "abandoned") else ""
+            raise ValueError(f"{name}: expected {'success' if required else 'success or deliberate skip'}, got {result}{hint}")
     return "Selected checks passed" if any(selected.values()) else "Documentation/metadata change: no platform build required"
 
 

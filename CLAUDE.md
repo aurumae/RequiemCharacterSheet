@@ -7,8 +7,10 @@ GPT-6 Astra.
 ## Before starting any work
 
 1. Fetch and merge `origin/main`.
-2. Check that CI passed on it: `gh run list --branch main --limit 1`. If it failed, that comes first: fix it if
-   iOS work caused it, and tell the user if it's Android's.
+2. Check that CI passed on it: `gh run list --workflow save-contract.yml --branch main --limit 1`. If it failed, that
+   comes first: fix it if iOS work caused it, and tell the user if it's Android's. If `CI result` says a job was
+   `abandoned`, GitHub had no runner for it and nothing is broken: a second workflow re-runs it up to twice, and after
+   that `gh run rerun <run id> --failed` does ("When GitHub has no runner" in `docs/ci-contract-policy.md`).
 3. Read `docs/handoff.md` from your own last entry onwards, and act on any **Question:** or **Follow-up:**
    addressed to iOS.
 4. When you finish a piece of work, append an entry to `docs/handoff.md` following the rules at its top.
