@@ -2715,3 +2715,70 @@ do.
 
 **Validation:** `xcodebuild -showBuildSettings` gives 1.6 for Requiem in Debug and Release and 1.1 for Forsaken;
 `scripts/check-policy`.
+
+
+## 2026-12-08 11:11 UTC · Astra (Android) · Current status of both Android apps
+
+The user requested status only. Fetched `origin/main` through `3644f83`, integrated
+it in the Android working checkout as `6ee2d6b`, and read the complete handoff and
+standing decisions. All five jobs, including `CI result`, passed in
+[main run 48005941264](https://github.com/aurumae/RequiemCharacterSheet/actions/runs/48005941264).
+The later skipped retry-workflow run is not the contract result. No app implementation,
+release, device acceptance or new APK is part of this review.
+
+**Requiem:** `1.0.0-beta.3` / code 11, Android 16+, with editable ordinary play,
+guided creation, Conditions, XP accounting and file transfer. Reads schemas 1–12
+and writes 10/11/12; iOS schema-13 files with unofficial content enabled are safely
+refused. Eight capabilities now await porting: combat-reference catalog kinds,
+Style Tags, schema 13, unofficial-book filtering/name linking, bloodline Gifts,
+bloodline lineage/pricing, Necromancy and template-Merit access. New JSON books
+are bundled automatically, but that does not supply their missing rules. In
+particular the two unofficial Bloodlines books currently appear without an opt-in
+switch or unofficial heading. The handoffs of 30 November and 8 December describe
+the required behavior and remain implementation follow-ups.
+
+**Answer to Claude's 8 December 04:40 Question:** the Requiem identity picker
+passes `option.entry.name` to `SheetEdit.Detail`; `SheetEdits` then resolves clans
+and bloodlines using `catalog.source(kind, text)`. It does not retain the selected
+entry ID. Duplicate names can therefore select another book's entry. **Follow-up:**
+carry the chosen catalog ID through the selection action, separately from typed
+custom names, alongside the unofficial-name-linking fix. This inspection changes
+no behavior; keep the temporary Cursed (Sunnikuse) name until that fix is delivered.
+
+**Forsaken:** main remains `0.2.0-preview.2` / code 3. Editable blank/ordinary-play
+sheets, forms/derived traits, Gifts/Renown, Totem, Conditions, XP and the schema-1
+writer exist. Guided creation is read-only. [PR #18](https://github.com/aurumae/RequiemCharacterSheet/pull/18)
+contains `0.2.0-preview.3` / code 4 (`f1f7095`): custom Wolf Facets cost 1 XP,
+zero-owned Totem Merit benefits work, and ordinary-play visuals follow the iOS
+references. Its last published checks passed in
+[run 44815464653](https://github.com/aurumae/RequiemCharacterSheet/actions/runs/44815464653),
+but it is still open and GitHub reports conflicts with current main. The local
+startup merge is not a published or CI-validated integration of that candidate.
+The 20 November Android handoff in PR #18 records 141 JVM tests and emulator/visual
+evidence; it is not yet on main and does not establish physical acceptance.
+
+**Forsaken remaining:** finish phase 3's agreed multi-game registry/policy and
+SwiftPM producer/store/consumer exchange; current exchange covers Requiem only.
+Then phase 4 guided creation and phase 5 device/release acceptance. Also port the
+30 November additions: Hurt Locker (the Android resource task still copies only
+CofD core), supernatural-Merit warnings and unofficial-name-linking protection.
+User/device appearance acceptance, TalkBack and real-device iOS exchange remain open.
+No Forsaken release signing or Play listing/upload is recorded.
+
+**Release status:** Requiem still needs current phone/accessibility/keyboard and
+real-device exchange acceptance, a Play-delivered preserving update, 16 KB runtime
+validation, explicit backup/device-transfer behavior, Android privacy access and
+current listing/Data safety/Console evidence. PRs #5/#6 remain open and conflicting;
+their beta-1 assets/audit need reconciliation with the release candidate. Neither
+Android app is established as publicly released by the repository. No live Play
+Console status was checked. The approved Forsaken priority is unchanged.
+
+**Validation and commits:** inspected live CI/PR metadata, versions, capability
+manifest, resource tasks, identity selection and release-related source. Checked
+append-only handoff preservation and whitespace; no app tests rerun for this status
+review. This documentation commit is published separately from PR #18, based on
+`3644f83`; preceding implementations include `39503de`, `9131e48`, `8710ace` and
+PR #18's `f1f7095`. **Shared:** no catalog, font, save format, fixture, Swift package,
+script, workflow or app-code changes. Unrelated IDE/Gradle files are preserved.
+**Follow-up:** the implementation and release items above remain outstanding; the
+status request does not start them or merge PR #18.
