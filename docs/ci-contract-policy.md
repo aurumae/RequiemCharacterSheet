@@ -137,7 +137,7 @@ Exchange now requests `macos-15-intel`, which passed the full exchange in valida
 type-checker complexity exposed while validating alternative Xcode images.
 See [GitHub's supported runner labels](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
 and [macOS 26 Intel image contents](https://github.com/actions/runner-images/blob/main/images/macos/macos-26-Readme.md).
-The test commands, required checks, 30-minute iOS timeout and existing UI-test exclusion are unchanged.
+The test commands, required checks and existing UI-test exclusion are unchanged.
 This changes the requested pools but cannot guarantee capacity; revisit these settings when GitHub changes image
 support. Do not remove checks or treat an unstarted job as a pass.
 
@@ -169,3 +169,10 @@ Java compiler annotations stay enabled explicitly. Runner pools, Java 21, the iO
 UI-test exclusion, required result aggregation and bounded infrastructure retries
 are retained. Review supported images/toolchains, action runtimes and timeout
 headroom with future build changes; do not broaden retries to mask test failures.
+
+The iOS job has a 45-minute limit. On 8 December, successful runs of unchanged app
+source took about 16 minutes ([48171039758](https://github.com/aurumae/RequiemCharacterSheet/actions/runs/48171039758))
+and 26½ minutes ([48174205787](https://github.com/aurumae/RequiemCharacterSheet/actions/runs/48174205787)).
+The latter left little headroom under the previous 30-minute limit. The longer
+allowance accommodates runner-speed variation without skipping tests or expanding
+automatic retries; the job still has a finite timeout.

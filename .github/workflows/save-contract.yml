@@ -126,7 +126,8 @@ jobs:
     if: needs.policy.outputs.ios == 'true'
     # Use the standard Intel pool to avoid the macOS ARM runner capacity shortage.
     runs-on: macos-26-intel
-    timeout-minutes: 30
+    # Full suites took 16–27 minutes on unchanged app source; leave shared-runner headroom.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Test host models and declared iOS capabilities

@@ -3592,3 +3592,25 @@ validate the final PR revision and merged main; record their run links and outco
 in the artifact's `validation.json`. The user will perform S24 FE, TalkBack,
 phone-to-iOS exchange and appearance acceptance. Official Play releases remain
 deferred; no release submission or signing-key change was made.
+
+
+## 2026-12-08 22:43 UTC · Astra (Android) · Give iOS CI measured timeout headroom
+
+The final handoff revision `b4f9938` passed every required check in run
+`48174205787`, including both iOS app suites and all save exchanges. GitHub's exact
+iOS job timings were 26m29s, versus 15m42s for unchanged app source in run
+`48171039758`. The slower successful run left only 3m31s under the 30-minute cap.
+To carry CI resilience forward, increase the iOS job limit to 45 minutes and record
+the measured evidence in `docs/ci-contract-policy.md`. All test commands, required
+gates, selected runner pools, iOS UI-test exclusion and bounded capacity retries
+remain intact. This is timeout headroom, not a bypass or retry of a failed test.
+
+**Validation:** all 24 policy tests and strict two-game contract policy pass;
+workflow diff inspection confirms only the timeout/comment changed. The APK at
+`../AndroidBuilds/a511202/` is unchanged and remains the tested candidate described
+above. **Commits:** this commit follows `b4f9938`, `a511202`, `d363efb` and `6b8b147`.
+**Shared:** `.github/workflows/save-contract.yml` and CI documentation changed;
+no app, catalog, font, save format, fixture, package or script changes. Unrelated
+local files are preserved. **Follow-up:** validate this final configuration and
+merged main, recording both outcomes in the artifact's `validation.json`; physical
+S24 FE/TalkBack/phone-to-iOS and appearance acceptance remain with the user.
