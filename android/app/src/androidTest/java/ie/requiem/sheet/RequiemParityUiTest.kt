@@ -36,6 +36,34 @@ class RequiemParityUiTest {
         return ui.onNodeWithTag("identity-option-$id")
     }
 
+    @Test fun customRitualKeepsTheChosenDisciplineIdAcrossRestorationAndRename() {
+        fun book(id: String, official: Boolean) = """{
+          "format":"requiem-catalog","version":1,"book":{"id":"$id","name":"$id","official":$official},
+          "disciplines":[{"id":"$id","name":"Same Sorcery","kind":"ritual","source":{"book":"$id"}}]
+        }"""
+        val sameNames = Catalog(mapOf("vtr2e-core.json" to book("Core", true), "fan.json" to book("Fan", false)))
+        var c by mutableStateOf(CharacterSave(showsUnofficialContent = true))
+        val restoration = StateRestorationTester(ui)
+        var route by mutableStateOf<String?>("customAdd|Ritual")
+        restoration.setContent { SheetTheme { SheetDialogs(route, c, sameNames, { c = c.edit(it, sameNames) }, { route = it }) } }
+        ui.onNodeWithTag("custom-name").performTextInput("My ritual")
+        ui.onNodeWithText("Choose Discipline:", substring = true).performClick()
+        ui.onNodeWithText("Fan (Unofficial)").assertExists()
+        ui.onAllNodes(hasText("Same Sorcery") and hasAnyAncestor(isPopup())).onLast().performClick()
+        restoration.emulateSavedInstanceStateRestore()
+        ui.onNodeWithText("Add").performClick()
+        ui.runOnIdle {
+            assertEquals("Fan", c.rituals.single().customDiscipline.catalog)
+            route = "customEdit|Ritual|${c.rituals.single().id}"
+        }
+        ui.onNodeWithTag("custom-name").performTextReplacement("Renamed ritual")
+        ui.onNodeWithText("Done").performClick()
+        ui.runOnIdle {
+            assertEquals("Fan", c.rituals.single().customDiscipline.catalog)
+            assertEquals("Renamed ritual", c.rituals.single().source.custom)
+        }
+    }
+
     @Test fun unofficialSwitchAndExactBloodlineSurviveRestorationAndHiding() {
         val codec = CharacterCodec(catalog)
         var current = CharacterSave(clan = TraitSource(catalog = "mekhet"))
@@ -49,6 +77,7 @@ class RequiemParityUiTest {
         capture("unofficial-switch")
         sheet(hasContentDescription("Bloodline")).performClick()
         ui.onNodeWithTag("identity-search").performTextInput("Agonistes")
+        ui.onNodeWithTag("identity-search").assertIsDisplayed()
         capture("identity-keyboard")
         restoration.emulateSavedInstanceStateRestore()
         ui.onNodeWithTag("identity-search").assertTextContains("Agonistes").performImeAction()
@@ -74,6 +103,7 @@ class RequiemParityUiTest {
         sheet(hasContentDescription("Bloodline")).performClick()
         ui.onNodeWithTag("identity-search").performTextInput("Agonistes")
         ui.onNodeWithTag("identity-search").performImeAction()
+        ui.onNodeWithTag("identity-options").performScrollToNode(hasText("No matching entries"))
         ui.onNodeWithText("No matching entries").assertExists()
     }
 
@@ -111,7 +141,9 @@ class RequiemParityUiTest {
         var c by mutableStateOf(CharacterSave(merits = listOf(Merit(TraitSource(catalog = "eidetic-memory"), rating = 1))))
         ui.setContent { SheetTheme { EntryPicker(EntryKind.Merit, c, catalog, false, {}, {}, {}, {}) } }
         ui.onNodeWithTag("catalog-search").performTextInput("Eidetic Memory (Advanced)")
+        ui.onNodeWithTag("catalog-search").assertIsDisplayed()
         ui.onNodeWithTag("catalog-search").performImeAction()
+        ui.onNodeWithTag("catalog-options").performScrollToNode(hasTestTag("catalog-eidetic-memory-advanced"))
         ui.onNodeWithTag("catalog-eidetic-memory-advanced").assertIsEnabled()
         ui.onNodeWithText("Only for Beasts", substring = true).assertExists()
         capture("beast-play-warning")
@@ -119,6 +151,8 @@ class RequiemParityUiTest {
         ui.onNodeWithTag("catalog-eidetic-memory-advanced").assertIsNotEnabled()
         capture("beast-creation-block")
         ui.runOnIdle { c = c.copy(bloodline = TraitSource(catalog = "agonistes")) }
+        ui.onNodeWithTag("catalog-eidetic-memory-advanced").assertIsNotEnabled()
+        ui.runOnIdle { c = c.copy(bloodline = TraitSource(catalog = "agonistes-bloodlines-the-devoted")) }
         ui.onNodeWithTag("catalog-eidetic-memory-advanced").assertIsEnabled()
         ui.onAllNodesWithText("Only for Beasts", substring = true).assertCountEquals(0)
     }

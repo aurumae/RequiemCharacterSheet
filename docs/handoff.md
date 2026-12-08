@@ -2958,3 +2958,34 @@ Swift/package/script/workflow edits in this integration commit. The prior manife
 and policy-test changes are described above. No store publication or production
 signing change. **Follow-up:** finish automated/device acceptance and deliver the
 candidate; a physical S24 FE/iPhone session remains distinct from emulator evidence.
+
+
+## 2026-12-08 11:47 UTC · Astra (Android) · Integrated checks expose picker and exchange gaps
+
+The first complete Requiem emulator run passed (37 reported cases, including two
+opt-in upgrade cases skipped); the code-11-to-12 upgrade check separately preserved
+five staged files byte for byte. All five focused parity cases pass at normal text,
+and those plus the existing visual journey pass at 150% text/366 dp width. Corrected
+the Beast UI fixture to distinguish Agonistes (Devoted)'s explicit grant from the
+Resurrected version, and added custom-ritual duplicate-Discipline/restoration coverage.
+
+Landscape testing exposed an existing shared picker problem: its full heading and
+drag area could obscure search behind the keyboard. The shared picker now places
+Cancel beside search when the available height is short, keeping the input stable;
+Material3 already applies IME insets. Landscape tests also now scroll to offscreen
+results/empty-state rows before checking them. Both apps' debug/release builds and
+lint pass; the final landscape/full regression reruns are in progress.
+
+The first PR exchange failed at catalog-ID comparison, not character data: Swift's
+exchange helper still exported only the earlier 13 categories although the model
+and manifest declared 18. Added the five production index lists to that test helper
+and assert its keys match the declared iOS categories on every host test run. The
+strict and PR exchanges will be rerun before delivery. Main remains green at
+`3644f83`; this failure is confined to the work branch.
+
+**Commits:** this commit follows `30ca447` in PR #20. **Shared:** changed
+`RequiemCharacterSheetTests/SaveContractTests.swift` (test evidence only) and the
+Kotlin `:sheet-ui` catalog picker used by both apps. No iOS production code, source
+catalogs/fonts, schema/fixture bytes, package, scripts or workflow changes in this
+commit. **Follow-up:** complete the reruns, review screenshots, record final results
+and archive the installable candidate. Official releases remain deferred.
